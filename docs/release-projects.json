@@ -1,0 +1,486 @@
+{
+  "repository": "zhihengdu/learning-lab",
+  "default_branch": "master",
+  "categories": [
+    {
+      "id": "dev-tools",
+      "title": "开发辅助工具",
+      "projects": [
+        "router-title-jump",
+        "api-debug-toolkit",
+        "vue-impact"
+      ]
+    },
+    {
+      "id": "qrcode",
+      "title": "二维码与数据传输工具",
+      "projects": [
+        "qrcode-multi-scanner-web",
+        "qrcode-multi-scanner",
+        "large-qrcode-transfer",
+        "qrcode-transfer-web"
+      ]
+    },
+    {
+      "id": "desktop",
+      "title": "桌面效率工具",
+      "projects": [
+        "instagram-downloader"
+      ]
+    },
+    {
+      "id": "games",
+      "title": "游戏与娱乐",
+      "projects": [
+        "cocos-big-watermelon"
+      ]
+    },
+    {
+      "id": "components",
+      "title": "前端组件及技术实践",
+      "projects": [
+        "fmac-front",
+        "fmac-front-main",
+        "front-vue-study",
+        "vueandreactcomponent",
+        "component-lab",
+        "react-admin-antd-node"
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "后端与运维",
+      "projects": [
+        "nginxManagement",
+        "java",
+        "mybatis-study",
+        "reactor-programming"
+      ]
+    },
+    {
+      "id": "tools-other",
+      "title": "其他工具及实验性项目",
+      "projects": [
+        "esp32-km-switch",
+        "tracekeep-android",
+        "my-electron-app",
+        "rust_lib",
+        "playwright_demo",
+        "agents_study",
+        "awesome-ai-learning",
+        "python-study",
+        "deepjavascript"
+      ]
+    }
+  ],
+  "projects": {
+    "router-title-jump": {
+      "name": "Router Title Jump",
+      "description": "VS Code 插件：按中文标题 / 拼音 / 首字母 / 路径搜索，AST 解析后跳转到 Vue 路由对应页面文件",
+      "platforms": "VS Code（Windows / macOS / Linux）",
+      "doc": "router-title-jump/README.md",
+      "first_release_order": 3,
+      "platform_in_title": false,
+      "releases": [
+        {
+          "tag": "router-title-jump-v1.1.0",
+          "version": "1.1.0"
+        }
+      ]
+    },
+    "api-debug-toolkit": {
+      "name": "API Debug Toolkit",
+      "description": "API 接口联调工具集：接口报错登记、一键解析 fetch/cURL、测试运行、人员 IP 管理、内置 nginx 代理管理",
+      "platforms": "Windows x86-64",
+      "doc": "api-debug-toolkit/README.md",
+      "platform_in_title": false,
+      "releases": [
+        {
+          "tag": "api-debug-toolkit-v1.0.0",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "vue-impact": {
+      "name": "Vue Impact",
+      "description": "Vue 项目路由级代码影响分析工具（Core + CLI + VS Code 扩展），输出回归测试范围",
+      "platforms": "VS Code 扩展 / Node.js 18+ CLI",
+      "doc": "vue-impact/README.md",
+      "platform_in_title": false,
+      "releases": [
+        {
+          "tag": "v0.2.0",
+          "version": "0.2.0"
+        }
+      ]
+    },
+    "qrcode-multi-scanner-web": {
+      "name": "二维码数据接收端",
+      "description": "完全离线的 Web 二维码数据接收端，兼容纯文本分片与 JSON 协议帧，提供离线 PWA 与单文件 HTML",
+      "platforms": "Web（PWA / 单文件 HTML）",
+      "doc": "qrcode-multi-scanner-web/README.md",
+      "platform_in_title": true,
+      "title_platform": "Web",
+      "releases": [
+        {
+          "tag": "qrcode-multi-scanner-web-v1.0.0",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "qrcode-multi-scanner": {
+      "name": "二维码扫描器",
+      "description": "Android 多二维码文本扫描工具：按顺序逐张扫描分片二维码并拼回完整文本，完全离线",
+      "platforms": "Android 8.0+",
+      "doc": "qrcode-multi-scanner/README.md",
+      "platform_in_title": true,
+      "title_platform": "Android",
+      "releases": [
+        {
+          "tag": "v0.1.0",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "large-qrcode-transfer": {
+      "name": "大容量二维码文本传输工具",
+      "description": "将任意长度文本自动分片为多个二维码、扫码还原原文（Electron 桌面端）",
+      "platforms": "macOS（Apple Silicon）/ Windows（x64）",
+      "doc": "large-qrcode-transfer/README.md",
+      "platform_in_title": false,
+      "releases": []
+    },
+    "qrcode-transfer-web": {
+      "name": "大容量二维码文本传输工具 · Web 单文件版",
+      "description": "轻量单文件网页版，单个约 40KB HTML 文件，双击浏览器即用，完全离线",
+      "platforms": "Web（单文件 HTML）",
+      "doc": "qrcode-transfer-web/README.md",
+      "platform_in_title": false,
+      "releases": [
+        {
+          "tag": "v1.0.0-web",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "instagram-downloader": {
+      "name": "Instagram Downloader",
+      "description": "macOS 原生 Instagram 图片/视频下载工具（Swift + SwiftUI），基于 gallery-dl，支持批量、统一目录保存与剪贴板自动下载",
+      "platforms": "macOS 15+（Apple Silicon）",
+      "doc": "instagram-downloader/README.md",
+      "platform_in_title": true,
+      "title_platform": "macOS",
+      "releases": [
+        {
+          "tag": "instagram-downloader-v1.1.0",
+          "version": "1.1.0"
+        },
+        {
+          "tag": "instagram-downloader-v1.0.0",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "cocos-big-watermelon": {
+      "name": "合成大西瓜",
+      "description": "Cocos Creator 实现的合成大西瓜（含 Android 离线单机版）",
+      "platforms": "Android 5.0+",
+      "doc": "cocos-big-watermelon/README.md",
+      "platform_in_title": true,
+      "title_platform": "Android",
+      "releases": [
+        {
+          "tag": "v1.0.4-android",
+          "version": "1.0.4"
+        }
+      ]
+    },
+    "fmac-front": {
+      "name": "FMAC Front",
+      "description": "企业级微前端平台（Vue 2 + qiankun + pnpm workspace）",
+      "platforms": "Web",
+      "doc": "fmac-front/README.md",
+      "releases": []
+    },
+    "fmac-front-main": {
+      "name": "fmac-front-main",
+      "description": "fmac-front 微前端平台的主应用基座与演示子应用",
+      "platforms": "Web",
+      "doc": "fmac-front-main/docs/",
+      "releases": []
+    },
+    "front-vue-study": {
+      "name": "front-vue-study",
+      "description": "基于 vue-pure-admin 精简版的 Vue 前端框架学习项目",
+      "platforms": "Web",
+      "doc": "front-vue-study/README.md",
+      "releases": []
+    },
+    "vueandreactcomponent": {
+      "name": "vueandreactcomponent",
+      "description": "Vue 2 + Element UI 业务模拟工程与 Vue/React 组件化对比",
+      "platforms": "Web",
+      "doc": "vueandreactcomponent/README.md",
+      "releases": []
+    },
+    "component-lab": {
+      "name": "Component Lab",
+      "description": "跨框架组件实验项目（Vue 2.7 + Vite）",
+      "platforms": "Web",
+      "doc": "component-lab/README.md",
+      "releases": []
+    },
+    "react-admin-antd-node": {
+      "name": "react-admin-antd-node",
+      "description": "React + Ant Design + Node（Koa + MySQL）前后端分离管理后台",
+      "platforms": "Web",
+      "doc": "react-admin-antd-node/README.md",
+      "releases": []
+    },
+    "nginxManagement": {
+      "name": "Nginx 可视化管理系统",
+      "description": "Vue 3 + Go 的 Nginx 配置可视化管理（代理配置、在线编辑、测试、重载、命令执行）",
+      "platforms": "Web / Go 服务",
+      "doc": "nginxManagement/README.md",
+      "releases": []
+    },
+    "java": {
+      "name": "java",
+      "description": "Java 练习集合：MinIO、MyBatis-Plus、Knife4j、Redis、租赁系统等",
+      "platforms": "JVM",
+      "doc": "java/",
+      "releases": []
+    },
+    "mybatis-study": {
+      "name": "mybatis-study",
+      "description": "MyBatis 框架学习练习",
+      "platforms": "JVM",
+      "doc": "mybatis-study/",
+      "releases": []
+    },
+    "reactor-programming": {
+      "name": "reactor-programming",
+      "description": "Java 响应式编程（Reactor）与 Stream 学习",
+      "platforms": "JVM",
+      "doc": "reactor-programming/readme.md",
+      "releases": []
+    },
+    "esp32-km-switch": {
+      "name": "ESP32-KM-Switch",
+      "description": "ESP32-S3 将 BLE 键鼠转发到 MacBook（BLE HID）或 Windows（USB HID）的固件",
+      "platforms": "ESP32-S3",
+      "doc": "esp32-km-switch/README.md",
+      "releases": []
+    },
+    "tracekeep-android": {
+      "name": "TraceKeep（证迹）",
+      "description": "Android 本地取证工具（尚未发布 Release，版本见 app/build.gradle.kts 0.1.6）",
+      "platforms": "Android 8.0+",
+      "doc": "tracekeep-android/docs/",
+      "releases": []
+    },
+    "my-electron-app": {
+      "name": "my-electron-app",
+      "description": "Electron 桌面应用入门学习",
+      "platforms": "桌面",
+      "doc": "my-electron-app/README.md",
+      "releases": []
+    },
+    "rust_lib": {
+      "name": "rust_lib",
+      "description": "Rust 库项目（WebAssembly 缩略图生成模块 wasm-bindgen + image）",
+      "platforms": "Rust / WebAssembly",
+      "doc": "rust_lib/",
+      "releases": []
+    },
+    "playwright_demo": {
+      "name": "playwright_demo",
+      "description": "Playwright 端到端自动化测试练习",
+      "platforms": "Node.js",
+      "doc": "playwright_demo/",
+      "releases": []
+    },
+    "agents_study": {
+      "name": "agents_study",
+      "description": "AI Agent 学习：Python 工具调用示例（天气查询、景点搜索等）",
+      "platforms": "Python",
+      "doc": "agents_study/",
+      "releases": []
+    },
+    "awesome-ai-learning": {
+      "name": "awesome-ai-learning",
+      "description": "AI 学习资源汇总（含 PyTorch 学习）",
+      "platforms": "文档 / Python",
+      "doc": "awesome-ai-learning/README.md",
+      "releases": []
+    },
+    "python-study": {
+      "name": "python-study",
+      "description": "Python 基础练习",
+      "platforms": "Python",
+      "doc": "python-study/README.md",
+      "releases": []
+    },
+    "deepjavascript": {
+      "name": "deepjavascript",
+      "description": "深入 JavaScript / 网络 / 前端设计学习笔记",
+      "platforms": "文档",
+      "doc": "deepjavascript/README.md",
+      "releases": []
+    }
+  },
+  "release_overrides": {
+    "v1.0.0": {
+      "mixed": true,
+      "title": "大容量二维码文本传输工具 + Router Title Jump · v1.0.0（历史混合发布）",
+      "note": "该历史 Release 同时包含多个独立子项目的产物，保留原始 Tag、附件与下载地址不变；自 v1.1.0 起每个子项目独立发布。",
+      "projects": {
+        "large-qrcode-transfer": {
+          "version": "1.0.0",
+          "assets": {
+            "large-qrcode-transfer.exe": {
+              "platform": "Windows x64",
+              "purpose": "免安装便携版（portable exe）",
+              "label": "Windows 便携版"
+            },
+            "LargeQRCodeTransfer-1.0.0-arm64-mac.zip": {
+              "platform": "macOS (Apple Silicon)",
+              "purpose": "ZIP 便携版",
+              "label": "macOS ZIP"
+            },
+            "LargeQRCodeTransfer-1.0.0-arm64.dmg": {
+              "platform": "macOS (Apple Silicon)",
+              "purpose": "DMG 安装包",
+              "label": "macOS DMG"
+            }
+          }
+        },
+        "router-title-jump": {
+          "version": "1.0.0",
+          "assets": {
+            "router-title-jump-1.0.0.vsix": {
+              "platform": "VS Code",
+              "purpose": "VS Code 插件安装包",
+              "label": "VSIX"
+            }
+          }
+        }
+      }
+    },
+    "v1.0.4-android": {
+      "assets": {
+        "big-watermelon-v1.0.4-debug.apk": {
+          "platform": "Android 5.0+",
+          "purpose": "Debug 包（arm64-v8a + armeabi-v7a，可直接安装）",
+          "label": "APK（debug）"
+        },
+        "big-watermelon-v1.0.4-release.apk": {
+          "platform": "Android 5.0+",
+          "purpose": "Release 包（minify + 自签名）",
+          "label": "APK（release）"
+        }
+      }
+    },
+    "v0.1.0": {
+      "assets": {
+        "qrcode-scanner-v0.1.0-debug.apk": {
+          "platform": "Android 8.0+",
+          "purpose": "Debug 签名的 APK（可直接安装）",
+          "label": "APK（debug）"
+        }
+      }
+    },
+    "v0.2.0": {
+      "assets": {
+        "vue-impact-0.2.0.vsix": {
+          "platform": "VS Code",
+          "purpose": "VS Code 扩展安装包（CLI 需源码安装）",
+          "label": "VSIX"
+        }
+      }
+    },
+    "v1.0.0-web": {
+      "assets": {
+        "qrcode-transfer-tool.html": {
+          "platform": "Web（单文件 HTML）",
+          "purpose": "单文件网页版，双击浏览器即用",
+          "label": "单文件 HTML"
+        }
+      }
+    },
+    "router-title-jump-v1.1.0": {
+      "assets": {
+        "router-title-jump-1.1.0.vsix": {
+          "platform": "VS Code",
+          "purpose": "VS Code 插件安装包",
+          "label": "VSIX"
+        }
+      }
+    },
+    "api-debug-toolkit-v1.0.0": {
+      "assets": {
+        "devtool-windows-amd64.zip": {
+          "platform": "Windows x86-64",
+          "purpose": "含 devtool.exe、web/dist 与 nginx 的压缩包（去敏版）",
+          "label": "Windows ZIP"
+        },
+        "SHA256SUMS.txt": {
+          "platform": "通用",
+          "purpose": "SHA-256 校验文件",
+          "label": "SHA256"
+        }
+      }
+    },
+    "instagram-downloader-v1.1.0": {
+      "assets": {
+        "InstagramDownloader-1.1.0.dmg": {
+          "platform": "macOS 15+ (Apple Silicon)",
+          "purpose": "DMG 安装包",
+          "label": "DMG"
+        },
+        "SHA256SUMS.txt": {
+          "platform": "通用",
+          "purpose": "SHA-256 校验文件",
+          "label": "SHA256"
+        }
+      }
+    },
+    "qrcode-multi-scanner-web-v1.0.0": {
+      "assets": {
+        "qrcode-multi-scanner-web-v1.0.0-dist.zip": {
+          "platform": "Web（PWA）",
+          "purpose": "标准离线 PWA 版（解压后静态服务打开）",
+          "label": "PWA ZIP"
+        },
+        "qrcode-multi-scanner-web-v1.0.0-single.html": {
+          "platform": "Web（单文件 HTML）",
+          "purpose": "单 HTML 自包含版（约 1.37 MB，双击打开）",
+          "label": "单文件 HTML"
+        },
+        "SHA256SUMS.txt": {
+          "platform": "通用",
+          "purpose": "SHA-256 校验文件",
+          "label": "SHA256"
+        }
+      }
+    }
+  },
+  "unreleased_tags": {
+    "instagram-downloader-v1.0.0": {
+      "project": "instagram-downloader",
+      "note": "旧预发布 tag，远端无对应 Release（v1.1.0 为最新发布版本）"
+    },
+    "v1.0.0-android": {
+      "project": "cocos-big-watermelon",
+      "note": "历史 Tag，无对应 Release"
+    },
+    "v1.0.2-android": {
+      "project": "cocos-big-watermelon",
+      "note": "历史 Tag，无对应 Release"
+    },
+    "v1.0.3-android": {
+      "project": "cocos-big-watermelon",
+      "note": "历史 Tag，无对应 Release"
+    }
+  }
+}

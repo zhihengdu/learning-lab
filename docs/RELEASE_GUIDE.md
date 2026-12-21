@@ -1,0 +1,151 @@
+# 发布与维护规范
+
+本仓库为 Monorepo，每个子项目独立维护版本号与发布节奏，不创建整个 Learning Lab 的全局版本号。本文档规定后续新增项目与发布版本的统一规范；历史 Tag 与历史 Release 保持不变。
+
+## 1. Tag 命名
+
+后续新版本统一使用：
+
+```text
+子项目目录名-vX.Y.Z
+```
+
+示例：
+
+- `router-title-jump-v1.2.0`
+- `instagram-downloader-v1.2.0`
+- `api-debug-toolkit-v1.1.0`
+- `qrcode-multi-scanner-web-v1.1.0`
+
+历史 Tag（如 `v0.1.0`、`v0.2.0`、`v1.0.0`、`v1.0.0-web`、`v1.0.4-android`）保持不变。
+
+## 2. 产物命名
+
+后续新产物优先采用：
+
+```text
+项目名-版本号-平台-架构.扩展名
+```
+
+对于 HTML、VSIX 等无需区分平台与架构的产物，可省略相应部分。
+
+不得为了符合新规范而重命名已经发布的历史产物。
+
+## 3. Release 标题
+
+统一格式：
+
+```text
+项目名称 · v主版本号.次版本号.修订号
+```
+
+需要区分平台时：
+
+```text
+项目名称 · 平台 · v主版本号.次版本号.修订号
+```
+
+项目名称以 `docs/release-projects.json` 中的 `name` 字段为准，必须在 Release 标题、根 README、子项目 README 与下载索引中保持一致。
+
+当前展示名称对照：
+
+| 子项目目录 | 展示名称 | 标题是否带平台 |
+|---|---|---|
+| `router-title-jump` | Router Title Jump | 否 |
+| `api-debug-toolkit` | API Debug Toolkit | 否 |
+| `vue-impact` | Vue Impact | 否 |
+| `qrcode-multi-scanner-web` | 二维码数据接收端 | 是（Web） |
+| `qrcode-multi-scanner` | 二维码扫描器 | 是（Android） |
+| `large-qrcode-transfer` | 大容量二维码文本传输工具 | 否 |
+| `qrcode-transfer-web` | 大容量二维码文本传输工具 · Web 单文件版 | 是（Web） |
+| `instagram-downloader` | Instagram Downloader | 是（macOS） |
+| `cocos-big-watermelon` | 合成大西瓜 | 是（Android） |
+
+## 4. Release 正文模板
+
+按以下顺序组织，不存在的小节可以省略：
+
+```markdown
+## 版本简介
+
+## 下载文件
+
+| 文件名称 | 支持平台 | 文件用途 | 下载 |
+|---|---|---|---|
+
+## 版本更新内容
+
+### 新增功能
+### 优化内容
+### 修复问题
+
+## 安装与使用
+
+## 兼容性与已知限制
+
+## 相关文档
+
+## 历史版本
+```
+
+要求：
+
+- 下载文件表格放在靠前位置，便于访问者快速找到产物。
+- 更新内容使用简明列表，不重复堆积完整项目说明书。
+- 保留重要的兼容性信息、安全限制、测试结果、未验证事项与安装要求。
+- 未验证的功能不得写成已验证，不得虚构更新记录。
+- 下载链接指向真实附件地址；校验文件单独列一行。
+
+## 5. 发布流程
+
+1. 确认子项目名称及版本号（展示名称与 `docs/release-projects.json` 一致）。
+2. 确认真实构建产物存在且可安装/打开。
+3. 创建独立 Tag：`<子项目目录名>-vX.Y.Z`。
+4. 创建对应的独立 Release（一个子项目的一个版本对应一个独立 Release）。
+5. 上传产物及校验文件（`SHA256SUMS.txt`，如有）。
+6. 使用统一的 Release 标题与正文模板。
+7. 更新根 README：在 `docs/release-projects.json` 的 `projects.<dir>.releases` 中登记新 Tag 与版本号。
+8. 更新 `docs/RELEASES.md`：执行 `python3 scripts/update-release-index.py`。
+9. 校验所有新增下载链接与 `SHA256SUMS.txt` 可访问。
+10. 提交文档变更（`docs/`、`README.md`、必要时 `docs/release-projects.json`）。
+
+不要统一提升所有子项目版本号，也不要创建整个 Learning Lab 的虚拟全局版本号。
+
+## 6. 项目映射配置
+
+`docs/release-projects.json` 是索引脚本的唯一配置来源，包含：
+
+- `categories`：根 README 的项目分类与顺序。
+- `projects`：子项目目录名 → 展示名称、简介、支持平台、文档路径、已知 Release 列表。
+- `release_overrides`：历史 Tag 的归属、版本号、产物平台与用途说明；历史混合 Release 通过 `mixed: true` 与 `projects` 子映射拆分到各自子项目。
+- `unreleased_tags`：存在但无对应 Release 的历史 Tag 说明。
+
+新增子项目时：
+
+1. 创建子项目目录与 README。
+2. 在 `projects` 中登记条目，并加入某个 `categories[].projects` 列表。
+3. 运行 `python3 scripts/update-release-index.py`。
+
+## 7. 索引脚本
+
+```bash
+# 使用 gh CLI 获取全部 Release（自动分页）并刷新 README.md 与 docs/RELEASES.md
+python3 scripts/update-release-index.py
+
+# 使用预先导出的 JSON（离线 / 可复现）
+gh api --paginate --slurp "repos/zhihengdu/learning-lab/releases?per_page=100" > /tmp/releases.json
+python3 scripts/update-release-index.py --releases-json /tmp/releases.json
+
+# 仅校验文档是否与 Release 同步（不同步返回退出码 1）
+python3 scripts/update-release-index.py --check
+```
+
+脚本只读取 GitHub Releases，不会上传、删除或修改任何远程 Release；不覆盖 README 中 `<!-- AUTO:...:START/END -->` 标记之外的内容；重复运行结果一致。
+
+## 8. 历史混合 Release
+
+历史 Release `v1.0.0` 同时包含 `large-qrcode-transfer` 与 `router-title-jump` 两个子项目的产物。处理原则：
+
+- 保留原始 Release、Tag 与全部附件，不删除、不拆分、不重新上传。
+- 在 Release 正文与 `docs/RELEASES.md` 中按实际归属项目分组记录。
+- 历史 Tag 保持不变；自后续版本起，每个子项目的一个版本对应一个独立 Release。

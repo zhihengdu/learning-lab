@@ -1,113 +1,155 @@
-# learning-lab
-由 `weicheng` 维护的学习与实践项目集合。
+# Learning Lab
 
-## 目录
-- [简介](#简介)
+由 `weicheng` 维护的学习与实践项目集合，采用 Monorepo 结构。仓库包含各类独立子项目：开发辅助工具、二维码与数据传输工具、桌面效率工具、游戏、前端组件实践、后端与运维以及实验性练习。每个子项目独立维护版本号、技术栈与发布产物。
+
+[![License](https://img.shields.io/github/license/zhihengdu/learning-lab)](LICENSE)
+[![Releases](https://img.shields.io/github/v/release/zhihengdu/learning-lab?label=releases&sort=semver)](https://github.com/zhihengdu/learning-lab/releases)
+[![Last commit](https://img.shields.io/github/last-commit/zhihengdu/learning-lab/master)](https://github.com/zhihengdu/learning-lab/commits/master)
+
+## 快速导航
+
+- [最新版本与下载](#最新版本与下载)
 - [项目列表](#项目列表)
-  - [前端工程](#前端工程)
-  - [后端 & 微服务](#后端-微服务)
-  - [全栈项目](#全栈项目)
-  - [桌面应用 & 工具](#桌面应用-工具)
-  - [AI & 数据](#ai-数据)
-  - [其他](#其他)
-- [使用说明](#使用说明)
-- [贡献说明](#贡献说明)
+- [版本下载中心](docs/RELEASES.md)
+- [全部历史版本](https://github.com/zhihengdu/learning-lab/releases)
+- [发布与维护规范](docs/RELEASE_GUIDE.md)
+- [仓库结构](#仓库结构)
+- [项目维护说明](#项目维护说明)
 - [许可证](#许可证)
 
-## 简介
-本仓库记录作者在前端、后端、桌面应用、AI 等多个方向上的学习与实践，涵盖 Java、TypeScript、Vue、React、Python、Go、Rust 等多种语言。子项目既包括独立的小练习，也包括完整的全栈应用和工具类项目。
+## 最新版本与下载
+
+每个子项目的最新稳定版本（如有预发布版本也会单独列出）。完整产物清单与历史版本见 [版本下载中心](docs/RELEASES.md)。
+
+<!-- AUTO:LATEST:START -->
+| 项目 | 版本 | 类型 | 发布日期 | 下载 |
+|---|---|---|---|---|
+| 二维码数据接收端 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) | 稳定版 | 2026-12-18 | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-dist.zip) [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-single.html) |
+| Router Title Jump | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/router-title-jump-v1.1.0) | 稳定版 | 2026-12-17 | [VSIX](https://github.com/zhihengdu/learning-lab/releases/download/router-title-jump-v1.1.0/router-title-jump-1.1.0.vsix) |
+| Instagram Downloader | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/instagram-downloader-v1.1.0) | 稳定版 | 2026-12-17 | [DMG](https://github.com/zhihengdu/learning-lab/releases/download/instagram-downloader-v1.1.0/InstagramDownloader-1.1.0.dmg) |
+| API Debug Toolkit | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/api-debug-toolkit-v1.0.0) | 稳定版 | 2026-12-04 | [Windows ZIP](https://github.com/zhihengdu/learning-lab/releases/download/api-debug-toolkit-v1.0.0/devtool-windows-amd64.zip) |
+| 合成大西瓜 | [v1.0.4](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.4-android) | 稳定版 | 2026-10-20 | [APK（debug）](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.4-android/big-watermelon-v1.0.4-debug.apk) [APK（release）](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.4-android/big-watermelon-v1.0.4-release.apk) |
+| 二维码扫描器 | [v0.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/v0.1.0) | 稳定版 | 2026-09-23 | [APK（debug）](https://github.com/zhihengdu/learning-lab/releases/download/v0.1.0/qrcode-scanner-v0.1.0-debug.apk) |
+| Vue Impact | [v0.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/v0.2.0) | 稳定版 | 2026-09-16 | [VSIX](https://github.com/zhihengdu/learning-lab/releases/download/v0.2.0/vue-impact-0.2.0.vsix) |
+| 大容量二维码文本传输工具 · Web 单文件版 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0-web) | 稳定版 | 2026-09-15 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0-web/qrcode-transfer-tool.html) |
+| 大容量二维码文本传输工具 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0) | 稳定版 | 2026-09-03 | [Windows 便携版](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/large-qrcode-transfer.exe) [macOS ZIP](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64-mac.zip) [macOS DMG](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64.dmg) |
+<!-- AUTO:LATEST:END -->
 
 ## 项目列表
 
-### 前端工程
+项目按功能分类。`最新版本` 链接到该子项目对应的真实 Release；尚未发布的子项目提供源码入口。详细的安装方式、功能说明与开发流程请查阅各子项目自己的 README。
 
-| 子项目 | 说明 |
-|---|---|
-| `fmac-front` | 企业级微前端平台。Vue 2 + qiankun + pnpm workspace，含框架核心、路由、状态管理、请求、权限等公共能力层，目标支持未来向 Vue 3 / React / Vite 平滑演进。 |
-| `fmac-front-main` | fmac-front 微前端平台的主应用基座与演示子应用，提供主布局和集成示例。 |
-| `front-vue-study` | 基于 vue-pure-admin 精简版的 Vue 前端框架学习项目。 |
-| `vueandreactcomponent` | Vue 与 React 组件化开发对比研究。 |
-| `component-lab` | 跨框架组件实验项目，当前包含 Vue 2.7 + Vite 子项目，用于实践和对比不同框架的组件设计模式。 |
-| `react-admin-antd-node` | 基于 React + Ant Design + Node（Koa + MySQL）的前后端分离管理后台，使用 IPv6 作为个人服务器。 |
-| `router-title-jump` | VS Code 插件：通过中文标题、拼音、首字母、路径等多维度搜索，快速跳转到 Vue2/Vue3 路由对应的页面文件。基于 AST 解析，支持 3000+ 条路由 <2ms 搜索。 |
+<!-- AUTO:PROJECTS:START -->
+### 开发辅助工具
 
-### 后端 & 微服务
+| 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
+|---|---|---|---|---|---|
+| [Router Title Jump](router-title-jump/) | VS Code 插件：按中文标题 / 拼音 / 首字母 / 路径搜索，AST 解析后跳转到 Vue 路由对应页面文件 | VS Code（Windows / macOS / Linux） | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/router-title-jump-v1.1.0) | [VSIX](https://github.com/zhihengdu/learning-lab/releases/download/router-title-jump-v1.1.0/router-title-jump-1.1.0.vsix) | [文档](router-title-jump/README.md) |
+| [API Debug Toolkit](api-debug-toolkit/) | API 接口联调工具集：接口报错登记、一键解析 fetch/cURL、测试运行、人员 IP 管理、内置 nginx 代理管理 | Windows x86-64 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/api-debug-toolkit-v1.0.0) | [Windows ZIP](https://github.com/zhihengdu/learning-lab/releases/download/api-debug-toolkit-v1.0.0/devtool-windows-amd64.zip) | [文档](api-debug-toolkit/README.md) |
+| [Vue Impact](vue-impact/) | Vue 项目路由级代码影响分析工具（Core + CLI + VS Code 扩展），输出回归测试范围 | VS Code 扩展 / Node.js 18+ CLI | [v0.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/v0.2.0) | [VSIX](https://github.com/zhihengdu/learning-lab/releases/download/v0.2.0/vue-impact-0.2.0.vsix) | [文档](vue-impact/README.md) |
 
-| 子项目 | 说明 |
-|---|---|
-| `java` | Java 练习集合，包含 MinIO 对象存储、MyBatis-Plus、Knife4j 接口文档、Redis 缓存、租赁系统等多个子模块。 |
-| `mybatis-study` | MyBatis 框架学习。 |
-| `reactor-programming` | Java 响应式编程（Reactor）学习，含 Stream 与 Reactor 实践。 |
-| `nginxManagement` | Nginx 可视化管理系统。前端 Vue 3 + Element Plus，后端 Go + Gin，支持代理配置管理、配置在线编辑/测试/重载、命令执行等功能。 |
+### 二维码与数据传输工具
 
-### 全栈项目
+| 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
+|---|---|---|---|---|---|
+| [二维码数据接收端](qrcode-multi-scanner-web/) | 完全离线的 Web 二维码数据接收端，兼容纯文本分片与 JSON 协议帧，提供离线 PWA 与单文件 HTML | Web（PWA / 单文件 HTML） | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-dist.zip) [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-single.html) | [文档](qrcode-multi-scanner-web/README.md) |
+| [二维码扫描器](qrcode-multi-scanner/) | Android 多二维码文本扫描工具：按顺序逐张扫描分片二维码并拼回完整文本，完全离线 | Android 8.0+ | [v0.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/v0.1.0) | [APK（debug）](https://github.com/zhihengdu/learning-lab/releases/download/v0.1.0/qrcode-scanner-v0.1.0-debug.apk) | [文档](qrcode-multi-scanner/README.md) |
+| [大容量二维码文本传输工具](large-qrcode-transfer/) | 将任意长度文本自动分片为多个二维码、扫码还原原文（Electron 桌面端） | macOS（Apple Silicon）/ Windows（x64） | [v1.0.0（历史混合发布）](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0) | [Windows 便携版](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/large-qrcode-transfer.exe) [macOS ZIP](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64-mac.zip) [macOS DMG](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64.dmg) | [文档](large-qrcode-transfer/README.md) |
+| [大容量二维码文本传输工具 · Web 单文件版](qrcode-transfer-web/) | 轻量单文件网页版，单个约 40KB HTML 文件，双击浏览器即用，完全离线 | Web（单文件 HTML） | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0-web) | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0-web/qrcode-transfer-tool.html) | [文档](qrcode-transfer-web/README.md) |
 
-| 子项目 | 说明 |
-|---|---|
-| `large-qrcode-transfer` | 大容量二维码文本传输工具（Electron + Vue 3）。将任意长度文本自动分片为多个二维码，扫码即可还原原文，支持自动播放、键盘快捷键、剪贴板读取、跨平台打包。 |
-| `qrcode-transfer-web` | 同款工具的轻量单文件网页版。构建产物仅约 40KB 的单个 HTML，双击浏览器即用，功能与桌面版一致，适合内网快速分发。 |
-| `qrcode-multi-scanner` | 上面两个工具的 Android 接收端（Kotlin + Compose + CameraX + ML Kit）。按顺序逐张扫描分片二维码，每张内容独立保存，最后拼回完整文本，可复制或导出 TXT。完全离线、无网络权限、无账号、无后端。 |
-| `qrcode-multi-scanner-web` | **二维码数据接收端 · Web 离线版**。上面两个生成端的浏览器接收端（纯 HTML5 + ES Modules + Vite + zxing-wasm，无前端框架、无后端、扫码数据仅在本机处理）。支持单次扫码与连续扫码自动合成、重复分片过滤、JSON 协议帧乱序/缺失补扫/MD5 校验/gzip 解压、图片扫码备用入口、进度与缺失分片展示；摄像头按实际视频分辨率采集，扫描框区域映射到原始视频坐标并自动回退整帧，适配高密度二维码。全部资源（含 WASM、Worker、图标）本地内联打包，提供离线 PWA（`dist/`）与约 1.4 MB 单文件 HTML 两种交付方式，兼容当前生成端的纯文本分片协议与文档中的 JSON 帧协议。<br>[在线扫码工具](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/) · [子项目文档](qrcode-multi-scanner-web/README.md) · [v1.0.0 下载](https://github.com/13837678992/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) |
+### 桌面效率工具
 
-### 桌面应用 & 工具
+| 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
+|---|---|---|---|---|---|
+| [Instagram Downloader](instagram-downloader/) | macOS 原生 Instagram 图片/视频下载工具（Swift + SwiftUI），基于 gallery-dl，支持批量、统一目录保存与剪贴板自动下载 | macOS 15+（Apple Silicon） | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/instagram-downloader-v1.1.0) | [DMG](https://github.com/zhihengdu/learning-lab/releases/download/instagram-downloader-v1.1.0/InstagramDownloader-1.1.0.dmg) | [文档](instagram-downloader/README.md) |
 
-| 子项目 | 说明 |
-|---|---|
-| `my-electron-app` | Electron 桌面应用入门学习。 |
-| `rust_lib` | Rust 库项目，包含 WebAssembly 缩略图生成模块（wasm-bindgen + image）。 |
-| `playwright_demo` | Playwright 端到端自动化测试练习。 |
-| `api-debug-toolkit` | **API Debug Toolkit — API 接口联调工具集**。内网前后端联调台账：登记接口报错与接口缺失、后端代发请求做「测试运行」、接口请求一键解析（fetch/cURL）、人员与 IP 管理、内置 nginx 前端代理可视化管理、代码块收藏、记录留言与 WebSocket 实时同步。前端 React 19 + TypeScript + Vite + Ant Design，后端 Go 标准库 + SQLite（纯 Go 驱动），单 exe 绿色分发。上游项目为 [DevTool](https://gitee.com/su-zihan12138/devtool)，源码来源与版权信息见 [UPSTREAM.md](api-debug-toolkit/UPSTREAM.md)。<br>[子项目文档](api-debug-toolkit/README.md) · [v1.0.0 下载](https://github.com/13837678992/learning-lab/releases/tag/api-debug-toolkit-v1.0.0) |
-| `instagram-downloader` | **Instagram Downloader**。轻量、免费、本地运行的 macOS 原生 Instagram 图片下载工具（Swift + SwiftUI，Apple Silicon / macOS 15+），使用 gallery-dl 作为下载引擎。支持单图、多图、批量链接与用户主页（确认范围与最大帖子数）下载，默认仅图片、保留原始画质；可选「统一目录保存」（`用户名_帖子ID_序号.扩展名`）与「剪贴板自动下载」（复制帖子链接即自动入队，严格校验域名、去重、系统通知）；串行队列、取消/重试、429 与登录失效暂停、下载历史、浏览器 Cookie 本地读取、日志脱敏、菜单栏控制。<br>[子项目文档](instagram-downloader/README.md) · [更新日志](instagram-downloader/CHANGELOG.md) · [最新版本 v1.1.0](https://github.com/13837678992/learning-lab/releases/tag/instagram-downloader-v1.1.0) · [历史版本 v1.0.0](https://github.com/13837678992/learning-lab/releases/tag/instagram-downloader-v1.0.0) |
+### 游戏与娱乐
 
-### AI & 数据
+| 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
+|---|---|---|---|---|---|
+| [合成大西瓜](cocos-big-watermelon/) | Cocos Creator 实现的合成大西瓜（含 Android 离线单机版） | Android 5.0+ | [v1.0.4](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.4-android) | [APK（debug）](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.4-android/big-watermelon-v1.0.4-debug.apk) [APK（release）](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.4-android/big-watermelon-v1.0.4-release.apk) | [文档](cocos-big-watermelon/README.md) |
 
-| 子项目 | 说明 |
-|---|---|
-| `agents_study` | AI Agent 学习，Python 编写的工具调用示例（天气查询、景点搜索等）。 |
-| `awesome-ai-learning` | AI 学习资源汇总。 |
-| `python-study` | Python 基础练习。 |
+### 前端组件及技术实践
 
-### 其他
+| 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
+|---|---|---|---|---|---|
+| [FMAC Front](fmac-front/) | 企业级微前端平台（Vue 2 + qiankun + pnpm workspace） | Web | — | [源码](fmac-front/) | [文档](fmac-front/README.md) |
+| [fmac-front-main](fmac-front-main/) | fmac-front 微前端平台的主应用基座与演示子应用 | Web | — | [源码](fmac-front-main/) | [文档](fmac-front-main/docs/) |
+| [front-vue-study](front-vue-study/) | 基于 vue-pure-admin 精简版的 Vue 前端框架学习项目 | Web | — | [源码](front-vue-study/) | [文档](front-vue-study/README.md) |
+| [vueandreactcomponent](vueandreactcomponent/) | Vue 2 + Element UI 业务模拟工程与 Vue/React 组件化对比 | Web | — | [源码](vueandreactcomponent/) | [文档](vueandreactcomponent/README.md) |
+| [Component Lab](component-lab/) | 跨框架组件实验项目（Vue 2.7 + Vite） | Web | — | [源码](component-lab/) | [文档](component-lab/README.md) |
+| [react-admin-antd-node](react-admin-antd-node/) | React + Ant Design + Node（Koa + MySQL）前后端分离管理后台 | Web | — | [源码](react-admin-antd-node/) | [文档](react-admin-antd-node/README.md) |
 
-| 子项目 | 说明 |
-|---|---|
-| `deepjavascript` | 深入 JavaScript 的学习笔记。 |
+### 后端与运维
 
-## 使用说明
-1. 克隆仓库：
-   ```bash
-   git clone https://github.com/13837678992/learning-lab.git 
-   ```
-2. 进入你感兴趣的子项目目录，例如：
-   ```bash 
-   cd learning-lab/front-vue-study 
-   ```
+| 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
+|---|---|---|---|---|---|
+| [Nginx 可视化管理系统](nginxManagement/) | Vue 3 + Go 的 Nginx 配置可视化管理（代理配置、在线编辑、测试、重载、命令执行） | Web / Go 服务 | — | [源码](nginxManagement/) | [文档](nginxManagement/README.md) |
+| [java](java/) | Java 练习集合：MinIO、MyBatis-Plus、Knife4j、Redis、租赁系统等 | JVM | — | [源码](java/) | [文档](java/) |
+| [mybatis-study](mybatis-study/) | MyBatis 框架学习练习 | JVM | — | [源码](mybatis-study/) | [文档](mybatis-study/) |
+| [reactor-programming](reactor-programming/) | Java 响应式编程（Reactor）与 Stream 学习 | JVM | — | [源码](reactor-programming/) | [文档](reactor-programming/readme.md) |
 
-3. 根据子项目的 README 或说明，安装依赖并运行。例如常见流程：
-   ```bash
-   npm install
-   npm run dev
-   ```
+### 其他工具及实验性项目
 
-4. 若子项目为 Java 或 Python 类型，则按照各自说明（例如 `mvn clean install`、`python main.py`）进行。
-5. 建议经常更新：
-   ```bash
-   git pull origin master
-   ```
+| 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
+|---|---|---|---|---|---|
+| [ESP32-KM-Switch](esp32-km-switch/) | ESP32-S3 将 BLE 键鼠转发到 MacBook（BLE HID）或 Windows（USB HID）的固件 | ESP32-S3 | — | [源码](esp32-km-switch/) | [文档](esp32-km-switch/README.md) |
+| [TraceKeep（证迹）](tracekeep-android/) | Android 本地取证工具（尚未发布 Release，版本见 app/build.gradle.kts 0.1.6） | Android 8.0+ | — | [源码](tracekeep-android/) | [文档](tracekeep-android/docs/) |
+| [my-electron-app](my-electron-app/) | Electron 桌面应用入门学习 | 桌面 | — | [源码](my-electron-app/) | [文档](my-electron-app/README.md) |
+| [rust_lib](rust_lib/) | Rust 库项目（WebAssembly 缩略图生成模块 wasm-bindgen + image） | Rust / WebAssembly | — | [源码](rust_lib/) | [文档](rust_lib/) |
+| [playwright_demo](playwright_demo/) | Playwright 端到端自动化测试练习 | Node.js | — | [源码](playwright_demo/) | [文档](playwright_demo/) |
+| [agents_study](agents_study/) | AI Agent 学习：Python 工具调用示例（天气查询、景点搜索等） | Python | — | [源码](agents_study/) | [文档](agents_study/) |
+| [awesome-ai-learning](awesome-ai-learning/) | AI 学习资源汇总（含 PyTorch 学习） | 文档 / Python | — | [源码](awesome-ai-learning/) | [文档](awesome-ai-learning/README.md) |
+| [python-study](python-study/) | Python 基础练习 | Python | — | [源码](python-study/) | [文档](python-study/README.md) |
+| [deepjavascript](deepjavascript/) | 深入 JavaScript / 网络 / 前端设计学习笔记 | 文档 | — | [源码](deepjavascript/) | [文档](deepjavascript/README.md) |
+<!-- AUTO:PROJECTS:END -->
 
-> 提示：每个子项目可能有不同的技术栈、目录结构及运行方式。请先查看该子项目目录下是否有 README 或说明文件。
+## 仓库结构
 
-## 贡献说明
+```text
+learning-lab/
+├── router-title-jump/          # 开发辅助工具：VS Code 路由标题跳转插件
+├── api-debug-toolkit/          # 开发辅助工具：API 接口联调工具集
+├── vue-impact/                 # 开发辅助工具：Vue 路由级代码影响分析
+├── qrcode-multi-scanner-web/   # 二维码工具：Web 离线数据接收端
+├── qrcode-multi-scanner/       # 二维码工具：Android 扫码接收端
+├── large-qrcode-transfer/      # 二维码工具：Electron 大容量文本传输
+├── qrcode-transfer-web/        # 二维码工具：Web 单文件生成端
+├── instagram-downloader/       # 桌面效率：macOS Instagram 下载工具
+├── cocos-big-watermelon/       # 游戏：合成大西瓜（含 Android 版）
+├── fmac-front/                 # 前端工程：企业级微前端平台
+├── fmac-front-main/            # 前端工程：微前端主应用基座与演示子应用
+├── front-vue-study/            # 前端工程：vue-pure-admin 学习项目
+├── vueandreactcomponent/       # 前端工程：Vue 2 + Element UI 业务模拟
+├── component-lab/              # 前端工程：跨框架组件实验
+├── react-admin-antd-node/      # 全栈工程：React + Koa + MySQL 管理后台
+├── nginxManagement/            # 后端与运维：Nginx 可视化管理
+├── java/ mybatis-study/ reactor-programming/  # 后端学习练习
+├── esp32-km-switch/            # 实验性项目：ESP32-S3 键鼠切换固件
+├── tracekeep-android/          # 实验性项目：Android 本地取证工具
+├── my-electron-app/ rust_lib/ playwright_demo/ # 工具与语言练习
+├── agents_study/ awesome-ai-learning/ python-study/ deepjavascript/ # AI 与学习笔记
+├── docs/                       # 版本下载中心与发布规范
+├── scripts/                    # 发布索引维护脚本
+└── .github/workflows/          # 现有 CI / GitHub Pages 配置
+```
 
-欢迎你为该仓库提交 issues 或 pull requests：
+## 项目维护说明
 
-+ 如果你发现某个子项目有错误、可以改进或需要完善，欢迎提交修复或增强。
-+ 若你有新的学习项目或练习，也可按现有目录结构新增子目录并提交。
-+ 提交 PR 前，请确保代码格式简洁、可读，并在 README 中附上使用说明。
+- 每个子项目独立维护版本号，不为整个仓库创建虚拟全局版本号。发布规范见 [docs/RELEASE_GUIDE.md](docs/RELEASE_GUIDE.md)。
+- 发布新版本后，执行 `python3 scripts/update-release-index.py` 自动刷新根目录 README 的项目表格与 [docs/RELEASES.md](docs/RELEASES.md)；脚本仅读取 GitHub Releases，不会修改远端数据。
+- 项目分类、展示名称与 Release 映射集中维护在 [docs/release-projects.json](docs/release-projects.json)。
+- 新增子项目时：创建目录与子项目 README，在 `docs/release-projects.json` 中登记分类、名称、平台与文档路径，然后重新运行索引脚本。
+- 欢迎提交 Issues 或 Pull Requests 修复问题、补充文档或新增子项目。
 
 ## 许可证
 
-本仓库采用 MIT License 开源协议。
-你可以自由使用、修改、分发，只需保留原始许可声明即可。
+本仓库采用 [MIT License](LICENSE)。
 
-感谢你关注并使用本项目！如果你有任何问题或建议，欢迎在 Issues 中提出。
+各子项目可能存在不同的第三方依赖与许可约束，详见对应子项目的 README 与说明文件：
+
+- `api-debug-toolkit` 源码来自上游 DevTool，上游未声明开源许可证，详见 [api-debug-toolkit/UPSTREAM.md](api-debug-toolkit/UPSTREAM.md)；内置 nginx 遵循其自带许可。
+- `cocos-big-watermelon` 美术与音频素材源自原版在线游戏，未获商用授权，仅用于个人学习。
+- `instagram-downloader` 使用 gallery-dl 作为下载引擎。
+- `front-vue-study` 基于 vue-pure-admin 精简版。
+- `qrcode-multi-scanner-web` 使用 zxing-wasm；`qrcode-multi-scanner` 使用 ML Kit Barcode Scanning。
