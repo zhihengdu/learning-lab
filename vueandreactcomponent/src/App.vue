@@ -13,6 +13,9 @@
       <el-tab-pane label="月度策略报告" name="report">
         <MonthlyStrategyReport v-if="activeTab === 'report'" />
       </el-tab-pane>
+      <el-tab-pane label="表单提取" name="form-extract">
+        <FormExtractAdd v-if="activeTab === 'form-extract'" />
+      </el-tab-pane>
     </el-tabs>
   </div>
 </template>
@@ -21,10 +24,11 @@
 import MonthlyStrategyReport from './components/MonthlyStrategyReport.vue'
 import WhitelistCrud from './views/WhitelistCrud.vue'
 import WhitelistElement from './views/WhitelistElement.vue'
+import FormExtractAdd from './views/FormExtractAdd.vue'
 
 export default {
   name: 'App',
-  components: { MonthlyStrategyReport, WhitelistCrud, WhitelistElement },
+  components: { MonthlyStrategyReport, WhitelistCrud, WhitelistElement, FormExtractAdd },
   data() {
     return { activeTab: 'crud' }
   },

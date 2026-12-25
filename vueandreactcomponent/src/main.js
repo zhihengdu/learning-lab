@@ -34,6 +34,9 @@ if (!VueModule.mergeProps) {
   VueModule.mergeProps = Vue.config.globalProperties.$mergeProps
 }
 
+const showFormExtractDemo = new URLSearchParams(window.location.search).get('demo') === 'form-extract'
+const Root = showFormExtractDemo ? () => import('./views/FormExtractAdd.vue') : App
+
 new Vue({
-  render: h => h(App),
+  render: h => h(Root),
 }).$mount('#app')
