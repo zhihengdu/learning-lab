@@ -6,7 +6,7 @@ import java.nio.charset.*
 
 object TextIndex {
     val encodings=listOf("UTF-8","GB18030","GBK","UTF-16LE","UTF-16BE")
-    private val heading=Regex("""^(?:第[零〇一二三四五六七八九十百千万两壹贰叁肆伍陆柒捌玖拾\d０-９]+[卷章节回部篇集]|卷[零〇一二三四五六七八九十百千万两\d]+|序章|序言|楔子|番外[一二三四五六七八九十\d]*|尾声|Chapter\s+\d+)(?:[\s　:：、.·—～\-].{0,50})?$""",RegexOption.IGNORE_CASE)
+    private val heading=Regex("""^(?:第[零〇一二三四五六七八九十百千万两壹贰叁肆伍陆柒捌玖拾\d０-９]+[卷章节回部篇集]|卷[零〇一二三四五六七八九十百千万两\d]+|序章|序言|引子|前言|后记|终章|楔子|番外[一二三四五六七八九十\d]*|尾声|Chapter\s+\d+)(?:[\s　:：、.·—～\-].{0,50})?$""",RegexOption.IGNORE_CASE)
     fun title(s:String)=s.trim().let { it.length<=60 && heading.matches(it) }
     fun detect(bytes:ByteArray):String {
         fun starts(vararg b:Int)=b.indices.all { bytes.getOrNull(it)?.toInt()?.and(255)==b[it] }

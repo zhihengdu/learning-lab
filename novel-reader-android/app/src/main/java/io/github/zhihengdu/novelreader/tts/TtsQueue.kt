@@ -11,7 +11,9 @@ object SentenceSplitter {
             var start=0
             fun emit(end:Int) {
                 while(start<end) {
-                    val next=boundary(b.text,minOf(start+220,end)).takeIf { it>start } ?: end
+                    val limit=minOf(start+96,end)
+                    val comma=if(limit<end)b.text.lastIndexOfAny(charArrayOf('，',',','、'),limit-1) else -1
+                    val next=boundary(b.text,if(comma>start+28)comma+1 else limit).takeIf { it>start } ?: end
                     val s=b.text.substring(start,next)
                     if(s.isNotBlank())add(Sentence(Anchor(body.bookId,body.contentVersion,body.chapterId,b.id,start,mode="listen",paragraphIndex=i),s))
                     start=next

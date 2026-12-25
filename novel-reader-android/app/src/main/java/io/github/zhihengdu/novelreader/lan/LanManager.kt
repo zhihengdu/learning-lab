@@ -32,7 +32,7 @@ class LanManager(private val c:AppContainer) {
                 Regex("^(rmnet|ccmni|pdp|tun|ppp|v4-|wg|ipsec|clat)").containsMatchIn(net.name)) return@flatMap emptyList()
             val label=when { cap?.hasTransport(TRANSPORT_WIFI)==true -> "Wi-Fi";cap?.hasTransport(TRANSPORT_ETHERNET)==true -> "以太网";else -> "热点 / 局域网" }
             net.inetAddresses.toList().filterIsInstance<Inet4Address>().filter { it.isSiteLocalAddress || it.isLinkLocalAddress }.map { LocalAddress(net.name,it.hostAddress.orEmpty(),label) }
-        }.sortedBy { if(it.ip==ip && it.nic==nic) 0 else if(it.nic==nic) 1 else 2 }
+        }.sortedBy { if(it.ip==ip && it.nic==nic) 0 else if(it.nic==nic) 1 else if(it.label=="Wi-Fi" || it.nic.startsWith("ap")) 2 else 3 }
         candidates.value=found;return found
     }
     fun start(requested:Int) {
@@ -43,8 +43,8 @@ class LanManager(private val c:AppContainer) {
                 try {
                     while(isActive) {
                         val list=runCatching { scan() }.getOrDefault(emptyList())
-                        val selected=list.find { it.nic==nic } ?: list.firstOrNull()?.takeIf { nic.isBlank() }
-                        if(bound!=selected?.ip) {
+                        val selected=list.find { it.nic==nic && it.ip==ip } ?: list.find { it.nic==nic } ?: list.firstOrNull()?.takeIf { nic.isBlank() }
+                        if(bound!=selected?.ip.orEmpty() || (selected==null && last.isEmpty())) {
                             server.stop();bound=""
                             status.value=LanStatus(true,message="网络已断开，等待原网卡恢复或选择其他地址")
                             if(selected!=null) try {
@@ -57,7 +57,7 @@ class LanManager(private val c:AppContainer) {
                                 }
                                 ensureActive();bound=host;target=actual;port=actual;nic=selected.nic;ip=host
                                 val url="http://$host:$actual/"
-                                status.value=LanStatus(true,url,if(last.isNotEmpty() && last!=url) "地址已变，请重新扫码" else "正在共享 · ${selected.nic}")
+                                status.value=LanStatus(true,url,if(last.isNotEmpty() && last!=url) "地址已变，请重新扫码" else if(actual!=requested) "端口占用，已改用 $actual · ${selected.nic}" else "正在共享 · ${selected.nic}")
                                 last=url
                             } catch(e:Exception) { ensureActive();server.stop();status.value=LanStatus(true,message="连接失败，检查热点隔离或切换地址：${e.message}") }
                         }

@@ -54,6 +54,7 @@ class LanService : Service() {
             .addAction(0, "停止服务", stop)
             .build()
     }
+    private var statusJob:Job?=null
     override fun onStartCommand(intent:Intent?, flags:Int, startId:Int):Int {
         when(intent?.action) {
             ACTION_START -> {
@@ -64,7 +65,8 @@ class LanService : Service() {
                     startForeground(NOTIFICATION_ID, notification(text), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
                 else startForeground(NOTIFICATION_ID, notification(text))
                 manager.start(port)
-                scope.launch { manager.status.collect { state ->
+                statusJob?.cancel()
+                statusJob=scope.launch { manager.status.collect { state ->
                     if(state.active) getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID,notification(state.message+" "+state.address))
                 } }
             }

@@ -6,7 +6,7 @@ import io.github.zhihengdu.novelreader.reader.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.Serializable
 
-@Serializable data class SpeechOptions(val voice:String="",val rate:Float=1f,val timer:Int=0,val auto:Boolean=true)
+@Serializable data class SpeechOptions(val voice:String="",val rate:Float=1f,val pitch:Float=1f,val timer:Int=0,val auto:Boolean=true)
 @Serializable data class SpeechState(val book:String="",val state:String="idle",val message:String="",val at:Anchor?=null,val length:Int=0)
 object TtsController {
     val state=MutableStateFlow(SpeechState())

@@ -26,8 +26,8 @@ class LocalApi(private val context:Context,private val lib:Library) {
     private suspend fun route(path:String,method:String,data:String,shared:Boolean):Reply {
         if(!path.startsWith("/api/v1/")) {
             val name=path.removePrefix("/").ifEmpty { "index.html" }
-            if(method!="GET" || !name.matches(Regex("(?:[a-z]+/)?[a-zA-Z-]+\\.(html|js|css)"))) throw Missing("页面不存在")
-            val mime=when(name.substringAfterLast('.')) { "js"->"text/javascript"; "css"->"text/css";else->"text/html" }
+            if(method!="GET" || name!="book.svg" && !name.matches(Regex("(?:[a-z]+/|vendor/foliate-js/)?[a-zA-Z-]+\\.(html|js|css)"))) throw Missing("页面不存在")
+            val mime=when(name.substringAfterLast('.')) { "js"->"text/javascript"; "css"->"text/css";"svg"->"image/svg+xml";else->"text/html" }
             return Reply(context.assets.open("web/$name").use { it.readBytes() },mime)
         }
         val p=path.removePrefix("/api/v1/").split('/')

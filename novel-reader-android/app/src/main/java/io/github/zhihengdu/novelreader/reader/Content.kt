@@ -10,7 +10,7 @@ val codec = Json { encodeDefaults=true; ignoreUnknownKeys=true }
     val ordinal:Int,val title:String,val blocks:List<Block>)
 @Serializable data class Entry(val chapterId:String,val title:String,val ordinal:Int,val chars:Int)
 @Serializable data class Summary(val bookId:String,val title:String,val author:String?,val cover:Boolean,
-    val contentVersion:Int,val createdAt:Long,val updatedAt:Long,val percent:Float,val kind:String)
+    val contentVersion:Int,val createdAt:Long,val updatedAt:Long,val percent:Float,val kind:String,val chapter:String="")
 @Serializable data class Anchor(val bookId:String,val contentVersion:Int,val chapterId:String,
     val blockId:String="",val charOffset:Int=0,val anchorText:String="",val chapterRatio:Double=0.0,
     val mode:String="read",val revision:Long=0,val baseRevision:Long=revision,val operationId:String="",

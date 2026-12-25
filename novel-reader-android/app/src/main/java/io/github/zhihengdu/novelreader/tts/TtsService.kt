@@ -30,6 +30,7 @@ class TtsService:Service() {
     private var options=SpeechOptions();private var saved:Anchor?=null
     private var loading:Job?=null;private var sleep:Job?=null;private var pending:Anchor?=null
     private var focusHeld=false
+    private var pendingDelta=0;private var pendingLast=false
     override fun onBind(intent:Intent?):IBinder?=null
     override fun onCreate(){
         super.onCreate()
@@ -88,7 +89,7 @@ class TtsService:Service() {
         else if(intent?.getStringExtra("book")?.let { it!=book }!=true)when(cmd){
             "pause"->pause();"resume"->resume();"stop"->finish("已停止")
             "next"->step(1);"prev"->step(-1);"nextChapter"->step(1,chapter=true);"prevChapter"->step(-1,chapter=true)
-            "settings"->{val before=options;options=codec.decodeFromString(args);if(before.timer!=options.timer)timer();if(playing&&(options.rate!=before.rate||options.voice!=before.voice))speak()}
+            "settings"->{val before=options;options=codec.decodeFromString(args);if(before.timer!=options.timer)timer();if(playing&&(options.pitch!=before.pitch||options.rate!=before.rate||options.voice!=before.voice))speak()}
         }
         return START_NOT_STICKY
     }
@@ -97,7 +98,7 @@ class TtsService:Service() {
         if(options.timer in listOf(15,30,60))sleep=scope.launch {delay(options.timer*60000L);finish("定时结束")}
     }
     private fun load(a:Anchor,delta:Int=0,last:Boolean=false){
-        interrupt();pending=a
+        interrupt();pending=a;pendingDelta=delta;pendingLast=last
         loading=scope.launch {
             try{
                 val b=lib.book(book);val toc=lib.toc(b);var i=toc.indexOfFirst { it.chapterId==a.chapterId }
@@ -111,7 +112,7 @@ class TtsService:Service() {
                         val pos=if(a.chapterId==body.chapterId)a else Anchor(book,b.contentVersion,item.chapterId)
                         queue.set(sentences,pos,last);pending=null;loading=null;speak();return@launch
                     }
-                    if(!options.auto&&delta==0)break
+                    if((!options.auto||options.timer==-1)&&delta==0)break
                     i+=if(delta<0)-1 else 1
                 }
                 finish(if(delta<0)"已是开篇" else "朗读结束")
@@ -126,7 +127,8 @@ class TtsService:Service() {
         if(!focusHeld)focusHeld=audio.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED
         if(!focusHeld)return pause()
         if(engine.setVoice(voice)!=TextToSpeech.SUCCESS || engine.voice?.isNetworkConnectionRequired!=false)return finish("本地声音不可用")
-        engine.setSpeechRate(options.rate.coerceIn(.5f,2f))
+        engine.setPitch(options.pitch.coerceIn(.5f,2f))
+        engine.setSpeechRate(options.rate.coerceIn(.5f,2.5f))
         if(engine.speak(text,TextToSpeech.QUEUE_FLUSH,null,queue.token())!=TextToSpeech.SUCCESS)finish("无法朗读，请检查语音包")
     }
     private val saves=kotlinx.coroutines.sync.Mutex()
@@ -140,6 +142,7 @@ class TtsService:Service() {
                 val result=lib.save(a.copy(operationId=UUID.randomUUID().toString(),baseRevision=revision))
                 if(current!=session)return@launch
                 saved=result;revision=result.revision
+                if(!playing && TtsController.state.value.state=="idle")return@launch
                 if(playing)publish("playing","正在朗读 · 第 ${a.paragraphIndex+1} 段") else publish("paused","已暂停")
             }catch(e:Conflict){if(current==session)finish("另一设备已更新，请选择阅读位置")}
             catch(e:CancellationException){throw e}catch(e:Exception){if(current==session)finish("进度未保存，请检查书籍")}
@@ -161,7 +164,7 @@ class TtsService:Service() {
         if(testing)return finish("试听结束")
         playing=false;interrupt();release();publish("paused","已暂停")
     }
-    private fun resume(){if(!playing){playing=true;pending?.let { load(it) }?:speak()}}
+    private fun resume(){if(!playing){playing=true;pending?.let { load(it,pendingDelta,pendingLast) }?:speak()}}
     private fun finish(message:String){
         playing=false;interrupt();release();sleep?.cancel();TtsController.state.value=SpeechState(book,"idle",message,saved)
         stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()

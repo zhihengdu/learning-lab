@@ -12,6 +12,10 @@ import java.net.URI
 import java.util.zip.*
 
 object Epub {
+    // XML mode does not reliably mark XHTML paragraph and heading tags as blocks.
+    private val blocks = setOf("body", "section", "article", "div", "p", "li", "blockquote", "pre",
+        "h1", "h2", "h3", "h4", "h5", "h6", "figure", "figcaption", "td", "tr", "dt", "dd")
+    private fun Element.boundary() = isBlock || normalName() in blocks
     data class Meta(val title:String,val author:String?,val cover:String?)
     private fun resolve(base:String,href:String):String {
         val uri=URI(href.replace(" ","%20"))
@@ -101,7 +105,7 @@ object Epub {
                     override fun head(node:Node,depth:Int) {
                         if(node is TextNode) pending.append(node.wholeText)
                         if(node !is Element) return
-                        if(node.isBlock || node.tagName() in listOf("br","hr","img","image")) text()
+                        if(node.boundary() || node.tagName() in listOf("br","hr","img","image")) text()
                         if(node.id().isNotEmpty()) titles[src to node.id()]?.let { text();flush();title=it }
                         when(node.tagName()) {
                             "h1","h2","h3","h4","h5","h6" -> heading=true
@@ -114,7 +118,7 @@ object Epub {
                         }
                     }
                     override fun tail(node:Node,depth:Int) {
-                        if(node is Element && node.isBlock) { text();heading=false }
+                        if(node is Element && node.boundary()) { text();heading=false }
                     }
                 },body)
                 text();flush()

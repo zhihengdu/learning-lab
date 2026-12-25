@@ -20,7 +20,7 @@ class Library(val db:ReaderDb, val root:File) {
     suspend fun book(id:String)=dao.book(id)?.takeIf { it.kind!=Kind.ONLINE } ?: throw Missing("书籍不存在")
     suspend fun summary(b:Book):Summary {
         val p=dao.position(b.id)
-        return Summary(b.id,b.title,b.author,b.coverPath!=null,b.contentVersion,b.createdAt,p?.updatedAt?:0,p?.percent?:0f,b.kind.name)
+        return Summary(b.id,b.title,b.author,b.coverPath!=null,b.contentVersion,b.createdAt,p?.updatedAt?:0,p?.percent?:0f,b.kind.name,p?.let { dao.chapter(it.chapterId)?.title }.orEmpty())
     }
     suspend fun toc(b:Book)=(if(b.kind==Kind.CACHE) dao.cached(b.activeSourceId) else dao.chapters(b.activeSourceId)).mapIndexed { index,c -> Entry(c.id,c.title,index,c.chars) }
     suspend fun chapter(b:Book,id:String):Chapter = dao.chapter(id)?.takeIf { it.sourceId==b.activeSourceId } ?: throw Missing("章节不存在")
