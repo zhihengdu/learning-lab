@@ -67,6 +67,9 @@ class LocalTest {
             val toc=lib.toc(b);assertEquals(listOf("上","下","第三节"),toc.map { it.title })
             val blocks=lib.body(b,toc[0].chapterId).blocks
             assertEquals(listOf("前","","后"),blocks.map { it.text });assertEquals(19,blocks[1].width)
+            val tail=lib.body(b,toc[2].chapterId).blocks
+            assertEquals(listOf("heading", "paragraph"),tail.map { it.type })
+            assertEquals(listOf("第三节", "尾"),tail.map { it.text })
             assertEquals("末",lib.body(b,toc[1].chapterId).blocks.single().text)
         }
     }
