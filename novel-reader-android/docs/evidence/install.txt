@@ -1,0 +1,11 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.zhihengdu.novelreader/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.zhihengdu.novelreader/.MainActivity
+TotalTime: 1563
+WaitTime: 1599
+Complete
+
+[('拾阅', '[44,169][198,280]'), ('· 书架', '[349,208][448,263]'), ('历史', '[639,208][717,263]'), ('设置', '[917,208][995,263]'), ('导入书籍', '[110,373][265,428]'), ('局域网传书', '[419,373][612,428]'), ('书架还是空的，可导入 TXT 或 EPUB。', '[44,532][1036,598]')]

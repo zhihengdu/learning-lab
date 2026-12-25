@@ -1,0 +1,30 @@
+unit 0 BUILD SUCCESSFUL in 1s
+lint 0 BUILD SUCCESSFUL in 6s
+debug 0 BUILD SUCCESSFUL in 599ms
+release 0 BUILD SUCCESSFUL in 6s
+device 0 BUILD SUCCESSFUL in 7s
+L8 0 BUILD SUCCESSFUL in 609ms
+TEST-SpeechTest.xml {'tests': '2', 'skipped': '0', 'failures': '0', 'errors': '0', 'time': '0.038'}
+  lateCallbacks
+  offsets
+TEST-io.github.zhihengdu.novelreader.CioTest.xml {'tests': '2', 'skipped': '0', 'failures': '0', 'errors': '0', 'time': '0.254'}
+  occupiedPort
+  healthStopAndRebind
+TEST-io.github.zhihengdu.novelreader.IndexTest.xml {'tests': '4', 'skipped': '0', 'failures': '0', 'errors': '0', 'time': '0.034'}
+  encodingsAndPreamble
+  titles
+  noBom
+  longParagraph
+TEST-wmtest(AVD) - 13-_app-.xml {'tests': '10', 'skipped': '0', 'failures': '0', 'errors': '0', 'time': '1.58'}
+  occupiedPort
+  healthStopAndRebind
+  removedBooksStayInLocalHistoryOnly
+  epubSpineAndAnchors
+  originalAndUndo
+  fullDatabaseRollsBackImport
+  large
+  recoverInterruptedImport
+  interruptedAndBroken
+  preserveCacheAndReadingState
+0 errors, 35 warnings
+{'AndroidGradlePluginVersion': 3, 'GradleDependency': 16, 'DataExtractionRules': 1, 'UseTomlInstead': 15}

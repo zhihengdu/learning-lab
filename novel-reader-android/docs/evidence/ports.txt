@@ -1,0 +1,8 @@
+
+io.github.zhihengdu.novelreader.CioTest:..
+io.github.zhihengdu.novelreader.LocalTest:....
+io.github.zhihengdu.novelreader.MigrationTest:.
+
+Time: 1.064
+
+OK (7 tests)

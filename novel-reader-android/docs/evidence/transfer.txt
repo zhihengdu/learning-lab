@@ -1,0 +1,8 @@
+chromium EPUB loaded { x: 22, y: 135.34375, width: 346, height: 194.625 } { x: 22, y: 135.34375, width: 346, height: 194.625 }
+202 http://127.0.0.1:18888/api/v1/imports?name=%E6%92%A4%E9%94%80%E6%B5%8B%E8%AF%951798173131677.txt
+200 http://127.0.0.1:18888/api/v1/imports?cancel=4c245770-1725-4358-bc93-7029abae8c4a true
+200 http://127.0.0.1:18888/api/v1/imports/4c245770-1725-4358-bc93-7029abae8c4a {"jobId":"4c245770-1725-4358-bc93-7029abae8c4a","state":"cancelled","result":null,"error":null}
+202 http://127.0.0.1:18888/api/v1/imports?name=%E6%92%A4%E9%94%80%E6%B5%8B%E8%AF%951798173131677.txt {"jobId":"7141af30-5258-4270-a8d9-930ac0398307","state":"parsing","result":null,"error":null}
+200 http://127.0.0.1:18888/api/v1/imports/7141af30-5258-4270-a8d9-930ac0398307 {"jobId":"7141af30-5258-4270-a8d9-930ac0398307","state":"success","result":{"bookId":"33f71bc7e154c37cfa3ea0fee50fb4ca8327fb1017447b50aa8189a377594370","title":"撤销测试1798173131677","chapters":1,"duplicate":false},"error":null}
+cancel during 30 MiB parsing; retry after offline OK
+webkit EPUB loaded { x: 22, y: 135.34375, width: 346, height: 194.625 } { x: 22, y: 135.34375, width: 346, height: 194.625 }

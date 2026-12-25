@@ -1,0 +1,35 @@
+chromium [
+  'Tingting',
+  'Eddy (中文（中国大陆）)',
+  'Eddy (中文（台湾）)',
+  'Flo (中文（中国大陆）)',
+  'Flo (中文（台湾）)',
+  'Grandma (中文（中国大陆）)',
+  'Grandma (中文（台湾）)',
+  'Grandpa (中文（中国大陆）)',
+  'Grandpa (中文（台湾）)',
+  'Li-Mu',
+  'Meijia',
+  'Reed (中文（中国大陆）)',
+  'Reed (中文（台湾）)',
+  'Rocko (中文（中国大陆）)',
+  'Rocko (中文（台湾）)',
+  'Sandy (中文（中国大陆）)',
+  'Sandy (中文（台湾）)',
+  'Shelley (中文（中国大陆）)',
+  'Shelley (中文（台湾）)',
+  'Sinji',
+  'Yu-shu'
+]
+offline 正在朗读 [ 1, true ]
+after 已暂停 · 点击继续从本句开始
+webkit [
+  'Eddy',    'Shelley',
+  'Grandma', 'Reed',
+  'Grandpa', 'Rocko',
+  'Flo',     'Tingting',
+  'Sandy',   'Sinji',
+  'Meijia'
+]
+offline 正在朗读 [ 1, true ]
+after 已暂停 · 点击继续从本句开始

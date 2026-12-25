@@ -1,0 +1,8 @@
+chromium 1 { pages: 63, units: 20959, last: 455 }
+chromium 2 { pages: 6, units: 1538, last: 154 }
+chromium 3 { pages: 6, units: 1536, last: 154 }
+chromium 3s timer, 8px/s scroll, tap to pause OK
+webkit 1 { pages: 63, units: 20959, last: 455 }
+webkit 2 { pages: 6, units: 1538, last: 154 }
+webkit 3 { pages: 6, units: 1536, last: 154 }
+webkit 3s timer, 8px/s scroll, tap to pause OK

@@ -1,0 +1,23 @@
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: d418d1b96cab1821dac47dcc83c819fb3409ef1d4cbba3962dcd018e8beeb99c
+Signer #1 certificate SHA-1 digest: 603ba7b52e6d2475212b6aced3c24e3ce824b145
+Signer #1 certificate MD5 digest: cc6b5538921153a838879aa7289dca4a
+package: name='io.github.zhihengdu.novelreader' versionCode='1' versionName='0.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'26'
+targetSdkVersion:'35'
+application-label:'拾阅'
+cbca197b88cd9bd2c1ec446d1d3a3761f93bd3bc91d2116597b42b27616af76c  app/build/outputs/apk/debug/app-debug.apk
+52621ed86ccd535157248d05d1ce9d7e36f8655d47ec43094cbd7cc1874d5c08  app/build/outputs/apk/release/app-release-unsigned.apk
+assets/web/index.html
+assets/web/reader/ui.js
+assets/web/adapters/source.js
+assets/web/reader/shelf.js
+assets/web/reader/upload.js
+assets/web/sync/connection.js
+assets/web/reader/controls.js
+assets/web/reader/flow.js
+assets/web/reader/style.js
+assets/web/styles/book.css
+assets/web/app.js
+assets/web/speech/controller.js
+assets/web/sync/progress.js

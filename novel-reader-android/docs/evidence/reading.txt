@@ -1,0 +1,5 @@
+HTTP gzip / ETag 304 / 404 / progress no-store OK
+chromium preloaded cross chapter ms 9
+chromium OK 20+20, requests=3, chapter boundary, keyboard, selection, bookmark, dual, font, rotate x4, reload, history l19-0 0
+webkit preloaded cross chapter ms 9
+webkit OK 20+20, requests=3, chapter boundary, keyboard, selection, bookmark, dual, font, rotate x4, reload, history l19-0 0

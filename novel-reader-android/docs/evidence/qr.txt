@@ -1,0 +1,2 @@
+http://10.0.2.16:8080/
+http://10.0.2.16:8080/?book=b9334a435669a70251465d4849ad9ebf000bdca9256ff014bbe70beb0b135acd&resume=1

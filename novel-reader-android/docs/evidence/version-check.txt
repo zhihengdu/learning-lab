@@ -1,0 +1,5 @@
+novel-reader-android-v0.1.0 exit=0 expected=0
+novel-reader-android-v0.1.1 exit=1 expected=1
+novel-reader-android-v0.1.0-alpha exit=1 expected=1
+other-v0.1.0 exit=1 expected=1
+Index + README + RELEASES OK; no release invoked

@@ -1,0 +1,13 @@
+before: 3 books; revision 1 offset 1 bookmark 上灯影。
+pending: ['upload-3109679168292893248.part']
+stopped while upload in flight
+Starting: Intent { cmp=io.github.zhihengdu.novelreader/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.zhihengdu.novelreader/.MainActivity
+TotalTime: 1592
+WaitTime: 1596
+Complete
+
+[('拾阅', '[44,169][198,280]'), ('书架', '[358,208][436,263]'), ('历史', '[638,208][716,263]'), ('设置', '[917,208][995,263]'), ('‹ 返回书架', '[77,373][253,428]'), ('局域网传书', '[44,466][374,562]'), ('同一网络内能连到此地址的设备均可访问书架', '[44,584][953,650]'), ('正在共享 · wlan0 · Android 15 后台共享每日限时 6 小时', '[44,672][1036,804]'), ('✓ Wi-Fi · wlan0 · 10.0.2.16', '[77,865][538,920]'), ('8080', '[44,980][814,1156]'), ('端口', '[88,978][158,1026]'), ('停止共享', '[110,1217][265,1272]'), ('http://10.0.2.16:8080/', '[44,1332][510,1398]'), ('复制地址', '[77,1459][232,1514]'), ('扫码打开书架', '[44,1574][318,1640]'), ('扫码打开书架', '[44,1662][616,2234]'), ('继续阅读', '[44,2256][227,2274]')]
+PASS restarted Android app + sharing: no partial file or book, identical chapters, position, revision and bookmark ID.
