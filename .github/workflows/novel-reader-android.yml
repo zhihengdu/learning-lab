@@ -1,0 +1,222 @@
+name: novel-reader-android CI
+
+# 仅在 novel-reader-android 子项目或本工作流变更时触发，不影响仓库内其他项目。
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'novel-reader-android/**'
+      - '.github/workflows/novel-reader-android.yml'
+    tags:
+      - 'novel-reader-android-v*'
+  pull_request:
+    paths:
+      - 'novel-reader-android/**'
+      - '.github/workflows/novel-reader-android.yml'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: '仅验证（不要手动填 true，发布请用 Tag 触发）'
+        required: false
+        default: 'verify'
+
+concurrency:
+  group: novel-reader-android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: novel-reader-android
+
+jobs:
+  verify:
+    name: 单元测试 / lint / 构建 Debug
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Configure local.properties
+        run: |
+          rm -f local.properties
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "sdk.dir=$sdk" > local.properties
+
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Lint
+        run: ./gradlew :app:lintDebug --stacktrace
+
+      - name: Assemble Debug
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: novel-reader-android-debug-apk
+          path: |
+            novel-reader-android/app/build/outputs/apk/debug/app-debug.apk
+            novel-reader-android/app/build/reports/lint-results-debug.html
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: 发布 Release（仅 novel-reader-android-v* Tag）
+    if: startsWith(github.ref, 'refs/tags/novel-reader-android-v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Strict SemVer tag check
+        id: semver
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          # 必须完整三段 SemVer，不接受预发布/构建后缀
+          if ! [[ "$tag" =~ ^novel-reader-android-v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Tag 不符合 novel-reader-android-vX.Y.Z：$tag" >&2
+            exit 1
+          fi
+          version="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}"
+          gradle_version="$(grep -E '^[[:space:]]*versionName[[:space:]]*=' app/build.gradle.kts | head -1 | sed -E 's/.*=[[:space:]]*"([^"]+)".*/\1/')"
+          if [ "$version" != "$gradle_version" ]; then
+            echo "::error::Tag 版本 $version 与 Gradle versionName $gradle_version 不一致" >&2
+            exit 1
+          fi
+          if ! [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::版本号不是规范 SemVer 三段" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore signing keystore
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.NOVEL_READER_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.NOVEL_READER_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.NOVEL_READER_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.NOVEL_READER_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::缺少发布签名 Secrets（NOVEL_READER_KEYSTORE_BASE64 / NOVEL_READER_STORE_PASSWORD / NOVEL_READER_KEY_ALIAS / NOVEL_READER_KEY_PASSWORD）" >&2
+            exit 1
+          fi
+          rm -f local.properties
+          echo "sdk.dir=${ANDROID_SDK_ROOT:-$ANDROID_HOME}" > local.properties
+          keystore_path="$RUNNER_TEMP/novel-reader-release.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          echo "keystore_path=$keystore_path" >> "$GITHUB_OUTPUT"
+
+      - name: Test then build signed Release
+        env:
+          KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          STORE_PASSWORD: ${{ secrets.NOVEL_READER_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.NOVEL_READER_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.NOVEL_READER_KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:testDebugUnitTest --stacktrace
+          ./gradlew :app:assembleRelease --stacktrace \
+            -PnovelReaderStoreFile="$KEYSTORE_PATH" \
+            -PnovelReaderStorePassword="$STORE_PASSWORD" \
+            -PnovelReaderKeyAlias="$KEY_ALIAS" \
+            -PnovelReaderKeyPassword="$KEY_PASSWORD"
+
+      - name: Verify signature, rename, checksum
+        id: asset
+        run: |
+          version="${{ steps.semver.outputs.version }}"
+          apk_dir="app/build/outputs/apk/release"
+          apk_name="novel-reader-android-v${version}-release.apk"
+          sha_name="${apk_name}.sha256"
+          # 选择签名后的 release APK（排除 unsigned）
+          apk=$(ls "$apk_dir"/app-release.apk 2>/dev/null || ls "$apk_dir"/*-release.apk 2>/dev/null | grep -v unsigned | head -1)
+          if [ -z "$apk" ] || [ ! -f "$apk" ]; then
+            echo "::error::未找到签名后的 release APK" >&2
+            exit 1
+          fi
+          if [[ "$apk" == *unsigned* ]]; then
+            echo "::error::只能发布已签名 APK，拒绝 unsigned 产物" >&2
+            exit 1
+          fi
+          apksigner="$(find "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools" -name apksigner | sort -V | tail -1)"
+          if [ -z "$apksigner" ]; then echo "::error::找不到 apksigner" >&2; exit 1; fi
+          "$apksigner" verify --print-certs "$apk"
+          pkg="$(find "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools" -name aapt2 | sort -V | tail -1)"
+          if command -v "$pkg" >/dev/null 2>&1; then "$pkg" dump badging "$apk" | grep -E "^package:" ; fi
+          mkdir -p dist
+          cp "$apk" "dist/$apk_name"
+          (cd dist && shasum -a 256 "$apk_name" > "$sha_name")
+          echo "apk=dist/$apk_name" >> "$GITHUB_OUTPUT"
+          echo "sha=dist/$sha_name" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$apk_name" >> "$GITHUB_OUTPUT"
+
+      - name: Check duplicate Release (no overwrite)
+        id: dup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.semver.outputs.tag }}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::error::Release $tag 已存在，拒绝覆盖" >&2
+            exit 1
+          fi
+          echo "exists=false" >> "$GITHUB_OUTPUT"
+
+      - name: Validate tag matches repository release convention
+        run: |
+          # 仓库规范：Tag 为 子项目目录名-vX.Y.Z；Release 标题为“项目名称 · vX.Y.Z”
+          grep -q '"novel-reader-android"' ../docs/release-projects.json
+          grep -q '"name": "拾阅（Novel Reader）"' ../docs/release-projects.json
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.semver.outputs.tag }}"
+          version="${{ steps.semver.outputs.version }}"
+          gh release create "$tag" \
+            "${{ steps.asset.outputs.apk }}" "${{ steps.asset.outputs.sha }}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "拾阅（Novel Reader） · v${version}" \
+            --generate-notes
+
+      - name: Cleanup signing material
+        if: always()
+        run: |
+          rm -f "${{ steps.signing.outputs.keystore_path }}" local.properties
+          rm -rf dist

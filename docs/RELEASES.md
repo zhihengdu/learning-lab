@@ -27,6 +27,7 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 - [reactor-programming](#reactor-programming) — 暂无 Release（源码入口）
 - [ESP32-KM-Switch](#esp32-km-switch) — 暂无 Release（源码入口）
 - [TraceKeep（证迹）](#tracekeep-android) — 暂无 Release（源码入口）
+- [拾阅（Novel Reader）](#novel-reader-android) — 暂无 Release（源码入口）
 - [my-electron-app](#my-electron-app) — 暂无 Release（源码入口）
 - [rust_lib](#rust_lib) — 暂无 Release（源码入口）
 - [playwright_demo](#playwright_demo) — 暂无 Release（源码入口）
@@ -362,6 +363,17 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 - 最新稳定版本：暂无
 - 最新预发布版本：无
 - 文档：[tracekeep-android/docs/](../tracekeep-android/docs/)
+
+该项目尚未发布 Release，请从子项目目录获取源码与构建说明。
+
+## novel-reader-android
+
+**拾阅（Novel Reader）** — Android 本地小说阅读器：TXT/EPUB 导入、中文排版、局域网直连传书、跨设备进度同步与本机听书（尚未发布 Release，版本见 app/build.gradle.kts 0.1.0）
+
+- 支持平台：Android 8.0+
+- 最新稳定版本：暂无
+- 最新预发布版本：无
+- 文档：[novel-reader-android/README.md](../novel-reader-android/README.md)
 
 该项目尚未发布 Release，请从子项目目录获取源码与构建说明。
 

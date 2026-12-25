@@ -63,6 +63,7 @@
       "projects": [
         "esp32-km-switch",
         "tracekeep-android",
+        "novel-reader-android",
         "my-electron-app",
         "rust_lib",
         "playwright_demo",
@@ -270,6 +271,13 @@
       "description": "ESP32-S3 将 BLE 键鼠转发到 MacBook（BLE HID）或 Windows（USB HID）的固件",
       "platforms": "ESP32-S3",
       "doc": "esp32-km-switch/README.md",
+      "releases": []
+    },
+    "novel-reader-android": {
+      "name": "拾阅（Novel Reader）",
+      "description": "Android 本地小说阅读器：TXT/EPUB 导入、中文排版、局域网直连传书、跨设备进度同步与本机听书（尚未发布 Release，版本见 app/build.gradle.kts 0.1.0）",
+      "platforms": "Android 8.0+",
+      "doc": "novel-reader-android/README.md",
       "releases": []
     },
     "tracekeep-android": {

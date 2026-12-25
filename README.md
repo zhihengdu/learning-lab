@@ -94,6 +94,7 @@
 | 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
 |---|---|---|---|---|---|
 | [ESP32-KM-Switch](esp32-km-switch/) | ESP32-S3 将 BLE 键鼠转发到 MacBook（BLE HID）或 Windows（USB HID）的固件 | ESP32-S3 | — | [源码](esp32-km-switch/) | [文档](esp32-km-switch/README.md) |
+| [拾阅（Novel Reader）](novel-reader-android/) | Android 本地小说阅读器：TXT/EPUB 导入、中文排版、局域网直连传书、跨设备进度同步与本机听书 | Android 8.0+ | — | [源码](novel-reader-android/) | [文档](novel-reader-android/README.md) |
 | [TraceKeep（证迹）](tracekeep-android/) | Android 本地取证工具（尚未发布 Release，版本见 app/build.gradle.kts 0.1.6） | Android 8.0+ | — | [源码](tracekeep-android/) | [文档](tracekeep-android/docs/) |
 | [my-electron-app](my-electron-app/) | Electron 桌面应用入门学习 | 桌面 | — | [源码](my-electron-app/) | [文档](my-electron-app/README.md) |
 | [rust_lib](rust_lib/) | Rust 库项目（WebAssembly 缩略图生成模块 wasm-bindgen + image） | Rust / WebAssembly | — | [源码](rust_lib/) | [文档](rust_lib/) |
@@ -127,6 +128,7 @@ learning-lab/
 ├── java/ mybatis-study/ reactor-programming/  # 后端学习练习
 ├── esp32-km-switch/            # 实验性项目：ESP32-S3 键鼠切换固件
 ├── tracekeep-android/          # 实验性项目：Android 本地取证工具
+├── novel-reader-android/       # 实验性项目：Android 小说阅读器（拾阅）
 ├── my-electron-app/ rust_lib/ playwright_demo/ # 工具与语言练习
 ├── agents_study/ awesome-ai-learning/ python-study/ deepjavascript/ # AI 与学习笔记
 ├── docs/                       # 版本下载中心与发布规范
