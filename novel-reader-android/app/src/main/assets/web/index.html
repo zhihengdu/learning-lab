@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';object-src 'none';frame-src 'none';base-uri 'none'">
+<title>拾阅</title><link rel="stylesheet" href="/styles/book.css"></head>
+<body><main id="library" hidden>
+<header><div><strong class="brand">拾阅</strong><span class="sub">本地书架</span></div><button id="upload" class="accent">＋ 导入书籍</button></header>
+<input type="file" accept=".txt,.epub" multiple hidden id="files"><section id="jobs"></section>
+<section id="resume"></section><header><h2 id="count">我的书架</h2><div><select id="sort" aria-label="排序"><option>最近阅读</option><option>导入时间</option><option>书名</option></select><button id="grid">列表</button></div></header>
+<section id="shelf"></section><p id="drop">拖放 TXT 或 EPUB 到这里，存入手机书架</p></main>
+<main id="reader" hidden>
+<div id="running"></div><div id="viewport"><article id="paper"></article></div><div id="folio"></div>
+<div id="tools"><header id="top"><button id="back">‹ 书架</button><b id="title"></b><button id="mark">＋ 书签</button></header>
+<nav id="bottom"><input type="range" id="progress" min="0" max="1000" aria-label="全书进度"><div class="row"><button id="toc">目录</button><button id="prev">上章</button><button id="next">下章</button><button id="layout">排版</button><button id="listen">听书</button><button id="full">全屏</button></div></nav></div>
+<aside hidden id="drawer"><header><b id="panelTitle"></b><button id="close" aria-label="关闭">关闭 ×</button></header><div id="panel"></div></aside>
+<button hidden id="follow">回到朗读位置</button><button hidden id="from">从这里听</button>
+<div id="remote" hidden></div></main>
+<div id="notice" hidden role="status"></div><div id="connection" hidden></div>
+<script type="module" src="/app.js"></script></body></html>

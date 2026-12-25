@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">拾阅</string>
+    <string name="channel_lan_name">局域网阅读服务</string>
+    <string name="channel_tts_name">听书播放</string>
+</resources>
