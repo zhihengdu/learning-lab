@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2027-01-01T13:58:27.316639+00:00",
+  "commit": "8dbddd610926dd68151ecf57cb87747f70ef9a66",
+  "actions": "https://github.com/zhihengdu/learning-lab/actions/runs/53146146105",
+  "releases": [
+    {
+      "project": "qrcode-transfer-web",
+      "version": "1.1.0",
+      "tag": "qrcode-transfer-web-v1.1.0",
+      "tagObject": "d94b306ebdcae129008853786f5db829187c15fb",
+      "tagCommit": "8dbddd610926dd68151ecf57cb87747f70ef9a66",
+      "url": "https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0",
+      "publishedAt": "2027-01-01T13:47:52Z",
+      "assets": [
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 193,
+          "sha256": "eab6de51e16a6f445b22e5375b912a15fea3c67d4b866170914ffade48244bdf",
+          "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/SHA256SUMS.txt",
+          "downloadMethod": "Unauthenticated HTTPS GET"
+        },
+        {
+          "name": "qrcode-transfer-web-1.1.0.html",
+          "size": 181472,
+          "sha256": "dc6a1222b01ec6f8d67542b4a7bfb26f5c809f193337d201d44bc17558440a99",
+          "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.html",
+          "downloadMethod": "Unauthenticated HTTPS GET"
+        },
+        {
+          "name": "qrcode-transfer-web-1.1.0.zip",
+          "size": 63760,
+          "sha256": "e341a2ec3a7f3dace6b4bafe79b156fcc7ef4490bdc3f2ec33d3064457cd4e98",
+          "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.zip",
+          "downloadMethod": "Unauthenticated HTTPS GET"
+        }
+      ]
+    },
+    {
+      "project": "qrcode-multi-scanner-web",
+      "version": "1.2.0",
+      "tag": "qrcode-multi-scanner-web-v1.2.0",
+      "tagObject": "b2ae3aecdce8cbd638270ce35d4dc993e3c474cd",
+      "tagCommit": "8dbddd610926dd68151ecf57cb87747f70ef9a66",
+      "url": "https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0",
+      "publishedAt": "2027-01-01T13:47:55Z",
+      "assets": [
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 207,
+          "sha256": "58e7830689bb5229d60c78d329cd4677fcfe63ff3383438681dcb89517580a88",
+          "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/SHA256SUMS.txt",
+          "downloadMethod": "Unauthenticated HTTPS GET"
+        },
+        {
+          "name": "qrcode-multi-scanner-web-1.2.0-pwa.zip",
+          "size": 1221652,
+          "sha256": "85a28ec1514ecace408ced9da56598dfebf7513e20f6b52c8a2a27ff6de150d1",
+          "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0-pwa.zip",
+          "downloadMethod": "GitHub CLI (published Release)"
+        },
+        {
+          "name": "qrcode-multi-scanner-web-1.2.0.html",
+          "size": 1521185,
+          "sha256": "ac9508fccc4be6ee9e1593f29cd7e6d022ebe95fff5f2ccb7e288bb259a7569a",
+          "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0.html",
+          "downloadMethod": "Unauthenticated HTTPS GET"
+        }
+      ]
+    }
+  ],
+  "downloadChecks": {
+    "downloadedAssets": 6,
+    "sha256Passed": 6,
+    "matchedCiBytes": 6,
+    "directHttpsGetPassed": 5,
+    "githubCliDownloadPassed": 1
+  },
+  "packagedRuntimeValidation": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "networkObservation": "接收端 PWA ZIP 的公开直链在当前网络经过有限重试仍超时（包含 HTTP/1.1）；已使用 gh release download 从正式 Release 完整下载并验证 SHA256。其他 5 个附件使用未认证 HTTPS GET 下载。后续 github.com Git HTTPS 查询也超时，改用 GitHub API 核对 tag 的实际 commit；未将直链超时报告成通过。"
+}

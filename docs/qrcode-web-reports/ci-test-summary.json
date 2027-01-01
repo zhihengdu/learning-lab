@@ -1,0 +1,209 @@
+{
+  "node": "v22.23.5",
+  "platform": "linux",
+  "jobs": [
+    {
+      "name": "generator-unit",
+      "command": "npm test",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1268
+    },
+    {
+      "name": "receiver-unit",
+      "command": "npm test",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 241
+    },
+    {
+      "name": "generator-build",
+      "command": "npm run build",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1026
+    },
+    {
+      "name": "receiver-build",
+      "command": "npm run build",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1526
+    },
+    {
+      "name": "artifact-audit",
+      "command": "node scripts/check-qrcode-artifacts.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 52
+    },
+    {
+      "name": "generator-smoke",
+      "command": "npm run test:smoke",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 4830
+    },
+    {
+      "name": "receiver-image",
+      "command": "npm run test:e2e",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 8719
+    },
+    {
+      "name": "legacy-generator",
+      "command": "npm run test:real-generator",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 2074
+    },
+    {
+      "name": "camera-simulation",
+      "command": "npm run test:camera",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 24216
+    },
+    {
+      "name": "permission",
+      "command": "npm run test:permission",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 890
+    },
+    {
+      "name": "single-html",
+      "command": "npm run test:single",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1730
+    },
+    {
+      "name": "offline-pwa",
+      "command": "npm run test:offline",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1503
+    },
+    {
+      "name": "compression-browsers",
+      "command": "node tests/e2e/compression.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 64,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 54969
+    },
+    {
+      "name": "benchmark",
+      "command": "npm run benchmark",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 2518
+    },
+    {
+      "name": "pages-build",
+      "command": "node scripts/build-qrcode-pages.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1972
+    },
+    {
+      "name": "pages-offline",
+      "command": "node tests/e2e/offline.mjs --pages",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1381
+    },
+    {
+      "name": "pages-camera",
+      "command": "node tests/e2e/camera.mjs --pages",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 22780
+    },
+    {
+      "name": "pages-update",
+      "command": "node tests/e2e/lifecycle.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1891
+    },
+    {
+      "name": "package",
+      "command": "node scripts/package-qrcode-web.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 185
+    },
+    {
+      "name": "packaged-validation",
+      "command": "node scripts/verify-qrcode-release.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 2960
+    }
+  ],
+  "passed": 344,
+  "failed": 0,
+  "skipped": 0
+}

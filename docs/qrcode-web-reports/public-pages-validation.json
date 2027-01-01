@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2027-01-01T13:43:20.743Z",
+  "base": "https://zhihengdu.github.io/learning-lab/",
+  "sourceBytes": 7142,
+  "qrCount": 4,
+  "scopes": [
+    "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/"
+  ],
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "Public endpoints HTTP 200",
+      "ok": true
+    },
+    {
+      "name": "Generator 1.1.0 and smart default on",
+      "ok": true
+    },
+    {
+      "name": "Scanner 1.2.0",
+      "ok": true
+    },
+    {
+      "name": "Public raw DEFLATE selected",
+      "ok": true
+    },
+    {
+      "name": "Public real PNG unordered deduplicated lossless",
+      "ok": true
+    },
+    {
+      "name": "Scanner Service Worker exact scope",
+      "ok": true
+    },
+    {
+      "name": "Public PWA offline restart and PNG decode",
+      "ok": true
+    },
+    {
+      "name": "No uncaught errors or third-party requests",
+      "ok": true
+    }
+  ]
+}

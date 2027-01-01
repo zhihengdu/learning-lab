@@ -40,4 +40,10 @@
 
 没有 Android/iOS 真机。摄像头授权、后置镜头、相册 HEIC/旋转、Safari 主屏幕安装、系统缓存回收、系统分享、Android WebView、Windows Chrome/Edge 和长时间运行/发热仍需验证。桌面 WebKit 自动化不等于真实 iOS 设备通过。
 
-远端 Actions 与实际公开 Pages 的结果将在发布后记录到开发接力文档。
+## 远端与公开入口
+
+- [Actions 53146146105](https://github.com/zhihengdu/learning-lab/actions/runs/53146146105) 对提交 8dbddd610926dd68151ecf57cb87747f70ef9a66 的 verify 和 deploy 均成功。Ubuntu 24.04 / Node v22.23.5，20 步骤、344 通过、0 失败、0 跳过；见 [CI 原始摘要](ci-test-summary.json) 与 [CI benchmark](ci-benchmark.md)。
+- 从成功运行下载 qrcode-web-release artifact，再执行 verify-qrcode-release.mjs：8 项通过（4 个附件 SHA256、默认压缩、附件真实 PNG 跨端、PWA ZIP 断网运行、无外部请求或异常）。
+- 公开 Pages 再验证 8 项通过：HTTP 200、生成端 1.1.0/默认压缩、接收端 1.2.0、实际压缩、7,142 B 生成 4 张 QR 的乱序/去重/无损恢复、正确 SW 作用域、断网重启解码、无异常或第三方请求。见 [公开入口证据](public-pages-validation.json)。
+- 两个 Release 使用上述成功 CI 的原附件，草稿附件回读后与 CI 逐字节一致。正式公开下载、实际大小、SHA256、Tag 指向等证据见 [发布核验记录](release-validation.json)。
+- 必要测试成功后才部署和发布。GitHub 平台对旧版 Actions 的 Node 20 运行时发出弃用提示并自动改用 Node 24；没有阻塞测试或部署。应用测试用 Node 22。

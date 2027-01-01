@@ -26,14 +26,14 @@
 <!-- AUTO:LATEST:START -->
 | 项目 | 版本 | 类型 | 发布日期 | 下载 |
 |---|---|---|---|---|
-| 二维码数据接收端 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) | 稳定版 | 2026-12-18 | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-dist.zip) [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-single.html) |
+| 二维码数据接收端 | [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | 稳定版 | 2027-01-01 | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0-pwa.zip) [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0.html) |
+| 大容量二维码文本传输工具 · Web 单文件版 | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0) | 稳定版 | 2027-01-01 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.html) [HTML ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.zip) |
 | Router Title Jump | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/router-title-jump-v1.1.0) | 稳定版 | 2026-12-17 | [VSIX](https://github.com/zhihengdu/learning-lab/releases/download/router-title-jump-v1.1.0/router-title-jump-1.1.0.vsix) |
 | Instagram Downloader | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/instagram-downloader-v1.1.0) | 稳定版 | 2026-12-17 | [DMG](https://github.com/zhihengdu/learning-lab/releases/download/instagram-downloader-v1.1.0/InstagramDownloader-1.1.0.dmg) |
 | API Debug Toolkit | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/api-debug-toolkit-v1.0.0) | 稳定版 | 2026-12-04 | [Windows ZIP](https://github.com/zhihengdu/learning-lab/releases/download/api-debug-toolkit-v1.0.0/devtool-windows-amd64.zip) |
 | 合成大西瓜 | [v1.0.4](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.4-android) | 稳定版 | 2026-10-20 | [APK（debug）](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.4-android/big-watermelon-v1.0.4-debug.apk) [APK（release）](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.4-android/big-watermelon-v1.0.4-release.apk) |
 | 二维码扫描器 | [v0.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/v0.1.0) | 稳定版 | 2026-09-23 | [APK（debug）](https://github.com/zhihengdu/learning-lab/releases/download/v0.1.0/qrcode-scanner-v0.1.0-debug.apk) |
 | Vue Impact | [v0.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/v0.2.0) | 稳定版 | 2026-09-16 | [VSIX](https://github.com/zhihengdu/learning-lab/releases/download/v0.2.0/vue-impact-0.2.0.vsix) |
-| 大容量二维码文本传输工具 · Web 单文件版 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0-web) | 稳定版 | 2026-09-15 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0-web/qrcode-transfer-tool.html) |
 | 大容量二维码文本传输工具 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0) | 稳定版 | 2026-09-03 | [Windows 便携版](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/large-qrcode-transfer.exe) [macOS ZIP](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64-mac.zip) [macOS DMG](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64.dmg) |
 <!-- AUTO:LATEST:END -->
 
@@ -54,10 +54,10 @@
 
 | 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
 |---|---|---|---|---|---|
-| [二维码数据接收端](qrcode-multi-scanner-web/) | 完全离线的 Web 二维码数据接收端，兼容纯文本分片与 JSON 协议帧，提供离线 PWA 与单文件 HTML | Web（PWA / 单文件 HTML） | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-dist.zip) [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-single.html) | [文档](qrcode-multi-scanner-web/README.md) |
+| [二维码数据接收端](qrcode-multi-scanner-web/) | 本地二维码接收端，自动解压与完整性校验，兼容历史协议，支持图片识别、离线 PWA 与单文件 HTML | Web（PWA / 单文件 HTML） | [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0-pwa.zip) [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0.html) | [文档](qrcode-multi-scanner-web/README.md) |
 | [二维码扫描器](qrcode-multi-scanner/) | Android 多二维码文本扫描工具：按顺序逐张扫描分片二维码并拼回完整文本，完全离线 | Android 8.0+ | [v0.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/v0.1.0) | [APK（debug）](https://github.com/zhihengdu/learning-lab/releases/download/v0.1.0/qrcode-scanner-v0.1.0-debug.apk) | [文档](qrcode-multi-scanner/README.md) |
 | [大容量二维码文本传输工具](large-qrcode-transfer/) | 将任意长度文本自动分片为多个二维码、扫码还原原文（Electron 桌面端） | macOS（Apple Silicon）/ Windows（x64） | [v1.0.0（历史混合发布）](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0) | [Windows 便携版](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/large-qrcode-transfer.exe) [macOS ZIP](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64-mac.zip) [macOS DMG](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0/LargeQRCodeTransfer-1.0.0-arm64.dmg) | [文档](large-qrcode-transfer/README.md) |
-| [大容量二维码文本传输工具 · Web 单文件版](qrcode-transfer-web/) | 轻量单文件网页版，单个约 40KB HTML 文件，双击浏览器即用，完全离线 | Web（单文件 HTML） | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0-web) | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0-web/qrcode-transfer-tool.html) | [文档](qrcode-transfer-web/README.md) |
+| [大容量二维码文本传输工具 · Web 单文件版](qrcode-transfer-web/) | 本地智能压缩与会话分片的二维码生成端，支持旧版兼容模式、循环播放与完全离线单文件 HTML | Web（单文件 HTML） | [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0) | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.html) [HTML ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.zip) | [文档](qrcode-transfer-web/README.md) |
 
 ### 桌面效率工具
 
@@ -96,8 +96,8 @@
 | 项目名称 | 功能简介 | 支持平台 | 最新版本 | 下载 | 文档 |
 |---|---|---|---|---|---|
 | [ESP32-KM-Switch](esp32-km-switch/) | ESP32-S3 将 BLE 键鼠转发到 MacBook（BLE HID）或 Windows（USB HID）的固件 | ESP32-S3 | — | [源码](esp32-km-switch/) | [文档](esp32-km-switch/README.md) |
-| [拾阅（Novel Reader）](novel-reader-android/) | Android 本地小说阅读器：TXT/EPUB 导入、中文排版、局域网直连传书、跨设备进度同步与本机听书 | Android 8.0+ | — | [源码](novel-reader-android/) | [文档](novel-reader-android/README.md) |
 | [TraceKeep（证迹）](tracekeep-android/) | Android 本地取证工具（尚未发布 Release，版本见 app/build.gradle.kts 0.1.6） | Android 8.0+ | — | [源码](tracekeep-android/) | [文档](tracekeep-android/docs/) |
+| [拾阅（Novel Reader）](novel-reader-android/) | Android 本地小说阅读器：TXT/EPUB 导入、中文排版、局域网直连传书、跨设备进度同步与本机听书（尚未发布 Release，版本见 app/build.gradle.kts 0.1.0） | Android 8.0+ | — | [源码](novel-reader-android/) | [文档](novel-reader-android/README.md) |
 | [my-electron-app](my-electron-app/) | Electron 桌面应用入门学习 | 桌面 | — | [源码](my-electron-app/) | [文档](my-electron-app/README.md) |
 | [rust_lib](rust_lib/) | Rust 库项目（WebAssembly 缩略图生成模块 wasm-bindgen + image） | Rust / WebAssembly | — | [源码](rust_lib/) | [文档](rust_lib/) |
 | [playwright_demo](playwright_demo/) | Playwright 端到端自动化测试练习 | Node.js | — | [源码](playwright_demo/) | [文档](playwright_demo/) |

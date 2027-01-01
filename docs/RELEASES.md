@@ -9,10 +9,10 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 - [Router Title Jump](#router-title-jump) — 最新稳定版 v1.1.0（共 2 个版本）
 - [API Debug Toolkit](#api-debug-toolkit) — 最新稳定版 v1.0.0（共 1 个版本）
 - [Vue Impact](#vue-impact) — 最新稳定版 v0.2.0（共 1 个版本）
-- [二维码数据接收端](#qrcode-multi-scanner-web) — 最新稳定版 v1.0.0（共 1 个版本）
+- [二维码数据接收端](#qrcode-multi-scanner-web) — 最新稳定版 v1.2.0（共 2 个版本）
 - [二维码扫描器](#qrcode-multi-scanner) — 最新稳定版 v0.1.0（共 1 个版本）
 - [大容量二维码文本传输工具](#large-qrcode-transfer) — 最新稳定版 v1.0.0（共 1 个版本）
-- [大容量二维码文本传输工具 · Web 单文件版](#qrcode-transfer-web) — 最新稳定版 v1.0.0（共 1 个版本）
+- [大容量二维码文本传输工具 · Web 单文件版](#qrcode-transfer-web) — 最新稳定版 v1.1.0（共 2 个版本）
 - [Instagram Downloader](#instagram-downloader) — 最新稳定版 v1.1.0（共 1 个版本）
 - [合成大西瓜](#cocos-big-watermelon) — 最新稳定版 v1.0.4（共 1 个版本）
 - [FMAC Front](#fmac-front) — 暂无 Release（源码入口）
@@ -26,8 +26,8 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 - [mybatis-study](#mybatis-study) — 暂无 Release（源码入口）
 - [reactor-programming](#reactor-programming) — 暂无 Release（源码入口）
 - [ESP32-KM-Switch](#esp32-km-switch) — 暂无 Release（源码入口）
-- [TraceKeep（证迹）](#tracekeep-android) — 暂无 Release（源码入口）
 - [拾阅（Novel Reader）](#novel-reader-android) — 暂无 Release（源码入口）
+- [TraceKeep（证迹）](#tracekeep-android) — 暂无 Release（源码入口）
 - [my-electron-app](#my-electron-app) — 暂无 Release（源码入口）
 - [rust_lib](#rust_lib) — 暂无 Release（源码入口）
 - [playwright_demo](#playwright_demo) — 暂无 Release（源码入口）
@@ -104,10 +104,10 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 ## qrcode-multi-scanner-web
 
-**二维码数据接收端** — 完全离线的 Web 二维码数据接收端，兼容纯文本分片与 JSON 协议帧，提供离线 PWA 与单文件 HTML
+**二维码数据接收端** — 本地二维码接收端，自动解压与完整性校验，兼容历史协议，支持图片识别、离线 PWA 与单文件 HTML
 
 - 支持平台：Web（PWA / 单文件 HTML）
-- 最新稳定版本：[v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0)（发布于 2026-12-18）
+- 最新稳定版本：[v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0)（发布于 2027-01-01）
 - 最新预发布版本：无
 - 文档：[qrcode-multi-scanner-web/README.md](../qrcode-multi-scanner-web/README.md)
 
@@ -115,12 +115,16 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 | 版本 | 发布日期 | 文件 | 平台或用途 | 下载 |
 |---|---|---|---|---|
+| [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | 2027-01-01 | `qrcode-multi-scanner-web-1.2.0-pwa.zip`（1.2 MB） | Web（PWA） · 标准离线 PWA，解压后部署至 HTTPS 或 localhost | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0-pwa.zip) |
+| [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | 2027-01-01 | `qrcode-multi-scanner-web-1.2.0.html`（1.5 MB） | Web（单文件 HTML） · 全部运行时依赖内嵌，支持离线使用 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0.html) |
+| [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | 2027-01-01 | `SHA256SUMS.txt`（207 B） | 通用 · SHA-256 校验文件 | [SHA256](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/SHA256SUMS.txt) |
 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) | 2026-12-18 | `qrcode-multi-scanner-web-v1.0.0-dist.zip`（1.1 MB） | Web（PWA） · 标准离线 PWA 版（解压后静态服务打开） | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-dist.zip) |
 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) | 2026-12-18 | `qrcode-multi-scanner-web-v1.0.0-single.html`（1.4 MB） | Web（单文件 HTML） · 单 HTML 自包含版（约 1.37 MB，双击打开） | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/qrcode-multi-scanner-web-v1.0.0-single.html) |
 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) | 2026-12-18 | `SHA256SUMS.txt`（217 B） | 通用 · SHA-256 校验文件 | [SHA256](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.0.0/SHA256SUMS.txt) |
 
 ### 历史版本
 
+- [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) — Tag `qrcode-multi-scanner-web-v1.2.0`
 - [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) — Tag `qrcode-multi-scanner-web-v1.0.0`
 
 历史 Release 列表：[全部 Release](https://github.com/zhihengdu/learning-lab/releases) · [本项目的 Tags](https://github.com/zhihengdu/learning-lab/tags)
@@ -171,10 +175,10 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 ## qrcode-transfer-web
 
-**大容量二维码文本传输工具 · Web 单文件版** — 轻量单文件网页版，单个约 40KB HTML 文件，双击浏览器即用，完全离线
+**大容量二维码文本传输工具 · Web 单文件版** — 本地智能压缩与会话分片的二维码生成端，支持旧版兼容模式、循环播放与完全离线单文件 HTML
 
 - 支持平台：Web（单文件 HTML）
-- 最新稳定版本：[v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0-web)（发布于 2026-09-15）
+- 最新稳定版本：[v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0)（发布于 2027-01-01）
 - 最新预发布版本：无
 - 文档：[qrcode-transfer-web/README.md](../qrcode-transfer-web/README.md)
 
@@ -182,10 +186,14 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 | 版本 | 发布日期 | 文件 | 平台或用途 | 下载 |
 |---|---|---|---|---|
+| [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0) | 2027-01-01 | `qrcode-transfer-web-1.1.0.html`（177 KB） | Web（单文件 HTML） · 全部运行时依赖内嵌，支持离线使用 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.html) |
+| [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0) | 2027-01-01 | `qrcode-transfer-web-1.1.0.zip`（62 KB） | Web（单文件 HTML） · 单文件 HTML 与第三方许可证 | [HTML ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.zip) |
+| [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0) | 2027-01-01 | `SHA256SUMS.txt`（193 B） | 通用 · SHA-256 校验文件 | [SHA256](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/SHA256SUMS.txt) |
 | [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0-web) | 2026-09-15 | `qrcode-transfer-tool.html`（39 KB） | Web（单文件 HTML） · 单文件网页版，双击浏览器即用 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/v1.0.0-web/qrcode-transfer-tool.html) |
 
 ### 历史版本
 
+- [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0) — Tag `qrcode-transfer-web-v1.1.0`
 - [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0-web) — Tag `v1.0.0-web`
 
 历史 Release 列表：[全部 Release](https://github.com/zhihengdu/learning-lab/releases) · [本项目的 Tags](https://github.com/zhihengdu/learning-lab/tags)
@@ -355,17 +363,6 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 该项目尚未发布 Release，请从子项目目录获取源码与构建说明。
 
-## tracekeep-android
-
-**TraceKeep（证迹）** — Android 本地取证工具（尚未发布 Release，版本见 app/build.gradle.kts 0.1.6）
-
-- 支持平台：Android 8.0+
-- 最新稳定版本：暂无
-- 最新预发布版本：无
-- 文档：[tracekeep-android/docs/](../tracekeep-android/docs/)
-
-该项目尚未发布 Release，请从子项目目录获取源码与构建说明。
-
 ## novel-reader-android
 
 **拾阅（Novel Reader）** — Android 本地小说阅读器：TXT/EPUB 导入、中文排版、局域网直连传书、跨设备进度同步与本机听书（尚未发布 Release，版本见 app/build.gradle.kts 0.1.0）
@@ -374,6 +371,17 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 - 最新稳定版本：暂无
 - 最新预发布版本：无
 - 文档：[novel-reader-android/README.md](../novel-reader-android/README.md)
+
+该项目尚未发布 Release，请从子项目目录获取源码与构建说明。
+
+## tracekeep-android
+
+**TraceKeep（证迹）** — Android 本地取证工具（尚未发布 Release，版本见 app/build.gradle.kts 0.1.6）
+
+- 支持平台：Android 8.0+
+- 最新稳定版本：暂无
+- 最新预发布版本：无
+- 文档：[tracekeep-android/docs/](../tracekeep-android/docs/)
 
 该项目尚未发布 Release，请从子项目目录获取源码与构建说明。
 

@@ -117,12 +117,16 @@
     },
     "qrcode-multi-scanner-web": {
       "name": "二维码数据接收端",
-      "description": "完全离线的 Web 二维码数据接收端，兼容纯文本分片与 JSON 协议帧，提供离线 PWA 与单文件 HTML",
+      "description": "本地二维码接收端，自动解压与完整性校验，兼容历史协议，支持图片识别、离线 PWA 与单文件 HTML",
       "platforms": "Web（PWA / 单文件 HTML）",
       "doc": "qrcode-multi-scanner-web/README.md",
       "platform_in_title": true,
       "title_platform": "Web",
       "releases": [
+        {
+          "tag": "qrcode-multi-scanner-web-v1.2.0",
+          "version": "1.2.0"
+        },
         {
           "tag": "qrcode-multi-scanner-web-v1.0.0",
           "version": "1.0.0"
@@ -153,11 +157,15 @@
     },
     "qrcode-transfer-web": {
       "name": "大容量二维码文本传输工具 · Web 单文件版",
-      "description": "轻量单文件网页版，单个约 40KB HTML 文件，双击浏览器即用，完全离线",
+      "description": "本地智能压缩与会话分片的二维码生成端，支持旧版兼容模式、循环播放与完全离线单文件 HTML",
       "platforms": "Web（单文件 HTML）",
       "doc": "qrcode-transfer-web/README.md",
       "platform_in_title": false,
       "releases": [
+        {
+          "tag": "qrcode-transfer-web-v1.1.0",
+          "version": "1.1.0"
+        },
         {
           "tag": "v1.0.0-web",
           "version": "1.0.0"
@@ -469,6 +477,44 @@
           "platform": "通用",
           "purpose": "SHA-256 校验文件",
           "label": "SHA256"
+        }
+      }
+    },
+    "qrcode-transfer-web-v1.1.0": {
+      "assets": {
+        "qrcode-transfer-web-1.1.0.html": {
+          "platform": "Web（单文件 HTML）",
+          "purpose": "全部运行时依赖内嵌，支持离线使用",
+          "label": "单文件 HTML"
+        },
+        "SHA256SUMS.txt": {
+          "platform": "通用",
+          "purpose": "SHA-256 校验文件",
+          "label": "SHA256"
+        },
+        "qrcode-transfer-web-1.1.0.zip": {
+          "platform": "Web（单文件 HTML）",
+          "purpose": "单文件 HTML 与第三方许可证",
+          "label": "HTML ZIP"
+        }
+      }
+    },
+    "qrcode-multi-scanner-web-v1.2.0": {
+      "assets": {
+        "qrcode-multi-scanner-web-1.2.0.html": {
+          "platform": "Web（单文件 HTML）",
+          "purpose": "全部运行时依赖内嵌，支持离线使用",
+          "label": "单文件 HTML"
+        },
+        "SHA256SUMS.txt": {
+          "platform": "通用",
+          "purpose": "SHA-256 校验文件",
+          "label": "SHA256"
+        },
+        "qrcode-multi-scanner-web-1.2.0-pwa.zip": {
+          "platform": "Web（PWA）",
+          "purpose": "标准离线 PWA，解压后部署至 HTTPS 或 localhost",
+          "label": "PWA ZIP"
         }
       }
     }
