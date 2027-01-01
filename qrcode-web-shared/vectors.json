@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "oracle": "Node zlib.deflateRawSync level 6",
+  "vectors": [
+    {
+      "text": "",
+      "utf8Hex": "",
+      "size": 0,
+      "crc32": "00000000",
+      "rawBase64URL": "",
+      "deflateRawHex": "0300",
+      "deflateBase64URL": "AwA",
+      "uncompressedFrame": "QRT:1|0123456789abcdef|n|u|1|1|0|00000000|",
+      "compressedFrame": "QRT:1|0123456789abcdef|d|u|1|1|0|00000000|AwA"
+    },
+    {
+      "text": "123456789",
+      "utf8Hex": "313233343536373839",
+      "size": 9,
+      "crc32": "cbf43926",
+      "rawBase64URL": "MTIzNDU2Nzg5",
+      "deflateRawHex": "33343236313533b7b00400",
+      "deflateBase64URL": "MzQyNjE1M7ewBAA",
+      "uncompressedFrame": "QRT:1|0123456789abcdef|n|u|1|1|9|cbf43926|MTIzNDU2Nzg5",
+      "compressedFrame": "QRT:1|0123456789abcdef|d|u|1|1|9|cbf43926|MzQyNjE1M7ewBAA"
+    },
+    {
+      "text": " 你好，世界😀\r\n\tEND ",
+      "utf8Hex": "20e4bda0e5a5bdefbc8ce4b896e7958cf09f98800d0a09454e4420",
+      "size": 27,
+      "crc32": "ecd39dd8",
+      "rawBase64URL": "IOS9oOWlve-8jOS4lueVjPCfmIANCglFTkQg",
+      "deflateRawHex": "011b00e4ff20e4bda0e5a5bdefbc8ce4b896e7958cf09f98800d0a09454e4420",
+      "deflateBase64URL": "ARsA5P8g5L2g5aW977yM5LiW55WM8J-YgA0KCUVORCA",
+      "uncompressedFrame": "QRT:1|0123456789abcdef|n|u|1|1|r|ecd39dd8|IOS9oOWlve-8jOS4lueVjPCfmIANCglFTkQg",
+      "compressedFrame": "QRT:1|0123456789abcdef|d|u|1|1|r|ecd39dd8|ARsA5P8g5L2g5aW977yM5LiW55WM8J-YgA0KCUVORCA"
+    }
+  ]
+}

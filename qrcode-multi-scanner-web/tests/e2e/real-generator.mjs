@@ -45,9 +45,11 @@ async function main() {
     // 约 6KB 混合文本（中文 + emoji + 换行 + 英文），每片 ≤1200 字节 → 6 片左右
     const unit = '离线传输Line-123😀中文测试\n'
     let sourceText = ''
-    while (Buffer.byteLength(sourceText, 'utf8') < 6000) sourceText += unit
+    while (Buffer.byteLength(sourceText, 'utf8') < 6000) sourceText += unit + sourceText.length + '\n'
     sourceText += '结束标记-END'
 
+    await genPage.check('#legacy-mode')
+    await genPage.selectOption('#capacity-mode', 'high')
     await genPage.fill('#text-input', sourceText)
     await genPage.click('#btn-generate')
     await genPage.waitForSelector('#qr-display:not([hidden])', { timeout: 60000 })
@@ -63,7 +65,10 @@ async function main() {
       const p = path.join(tmpDir, `gen-${String(i + 1).padStart(3, '0')}.png`)
       fs.writeFileSync(p, buf)
       pngPaths.push(p)
-      if (i < total - 1) await genPage.click('#btn-next')
+      if (i < total - 1) {
+        await genPage.click('#btn-next')
+        await genPage.waitForFunction(n => document.querySelector('#qr-index').textContent === String(n), i + 2)
+      }
     }
     // 校验生成的 PNG 尺寸（默认 500px）
     const pngSize = fs.statSync(pngPaths[0]).size

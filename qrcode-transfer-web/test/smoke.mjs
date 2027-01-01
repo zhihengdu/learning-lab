@@ -35,6 +35,15 @@ check('标题渲染', (await page.locator('h1').textContent()).includes('大容�
 check('初始占位符可见', await page.locator('#placeholder').isVisible())
 check('初始控制面板隐藏', await page.locator('#control-panel').isHidden())
 
+check('智能压缩首次默认开启', await page.locator('#smart-compression').isChecked())
+await page.fill('#text-input', '中文😀'.repeat(1000))
+await page.click('#btn-generate')
+await page.waitForSelector('#qr-display:not([hidden])')
+check('可压缩文本实际减少二维码', Number(await page.locator('#chunk-total').textContent()) === 1)
+check('界面显示实际采用 raw DEFLATE', (await page.locator('#transfer-stats').textContent()).includes('raw DEFLATE'))
+await page.check('#legacy-mode')
+await page.selectOption('#capacity-mode', 'high')
+check('旧模式禁用智能压缩', await page.locator('#smart-compression').isDisabled())
 // 生成多张二维码（约 9000 字符，每张 ≤1200 字节，必然分片）
 const longText = '中文测试内容ABC123😀\n'.repeat(600)
 await page.fill('#text-input', longText)
@@ -49,6 +58,7 @@ const expected = Math.ceil(new Blob([longText]).size / 1200)
 check(`分片数量符合预期（${total} ≈ ${expected}）`, total === expected)
 
 // 上下张与键盘方向键
+await page.locator('#btn-next').focus()
 await page.click('#btn-next')
 check('下一张按钮', (await page.locator('#qr-index').textContent()) === '2')
 await page.keyboard.press('ArrowRight')

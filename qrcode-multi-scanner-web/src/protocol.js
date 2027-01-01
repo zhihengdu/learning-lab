@@ -1,4 +1,8 @@
 import pako from 'pako'
+import { parseFrame, createProtocol, inflateBounded, MAX_ORIGINAL_BYTES, MAX_PARTS, MAX_FRAME_BYTES } from '../../qrcode-web-shared/protocol.js'
+export const newProtocol = createProtocol(pako)
+export const KIND_QRT = 'qrt'
+
 
 /**
  * 二维码内容协议解析。
@@ -38,7 +42,12 @@ export const PLAIN_CHUNK_MAX_BYTES = 1200
  *   frame.error 非空表示「看起来是协议帧但字段不合法 / 版本不支持」。
  */
 export function parseQrPayload(raw) {
-  const text = String(raw)
+  if (typeof raw !== 'string' || raw.length > MAX_FRAME_BYTES || new TextEncoder().encode(raw).length > MAX_FRAME_BYTES) return { kind: KIND_FRAME, frame: {}, error: '二维码内容类型错误或超过安全上限' }
+  const text = raw
+  if (text.startsWith('QRT:')) {
+    try { return { kind: KIND_QRT, frame: parseFrame(text), error: null } }
+    catch (error) { return { kind: KIND_QRT, frame: {}, error: error.message } }
+  }
   const trimmed = text.trim()
 
   // 只有长得像 JSON 才尝试解析；普通文本（哪怕以 { 开头但不闭合）一律原样当纯文本。
@@ -65,12 +74,12 @@ export function validateFrame(frame) {
   if (frame.app !== FRAME_APP) return '未知的应用标识'
   if (typeof frame.version !== 'string') return '缺少协议版本'
   if (frame.version !== FRAME_VERSION) return `不支持的协议版本：${frame.version}（仅支持 ${FRAME_VERSION}）`
-  if (typeof frame.id !== 'string' || frame.id.length === 0) return '缺少传输任务标识 id'
+  if (typeof frame.id !== 'string' || frame.id.length === 0 || frame.id.length > 128) return '缺少传输任务标识 id'
   if (!Number.isInteger(frame.index) || frame.index < 1) return '分片编号 index 不合法'
-  if (!Number.isInteger(frame.total) || frame.total < 1) return '分片总数 total 不合法'
+  if (!Number.isInteger(frame.total) || frame.total < 1 || frame.total > MAX_PARTS) return '分片总数 total 不合法'
   if (frame.index > frame.total) return '分片编号 index 超出 total 范围'
-  if (typeof frame.checksum !== 'string' || frame.checksum.length === 0) return '缺少 checksum'
-  if (typeof frame.data !== 'string') return '缺少 data 字段'
+  if (typeof frame.checksum !== 'string' || frame.checksum.length === 0 || frame.checksum.length > 128) return '缺少 checksum'
+  if (typeof frame.data !== 'string' || frame.data.length > MAX_FRAME_BYTES) return '缺少 data 字段'
   return null
 }
 
@@ -217,7 +226,7 @@ export function recoverFrameText(joinedBase64, expectedChecksum) {
 
   let decompressed
   try {
-    decompressed = pako.ungzip(compressed)
+    decompressed = inflateBounded(pako, compressed, { limit: MAX_ORIGINAL_BYTES })
   } catch (err) {
     return {
       ok: false,
@@ -228,7 +237,7 @@ export function recoverFrameText(joinedBase64, expectedChecksum) {
   }
 
   try {
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(decompressed)
+    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(decompressed)
     return { ok: true, text, bytes: decompressed, checksumActual, checksumVerified: true }
   } catch {
     return {

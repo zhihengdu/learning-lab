@@ -1,7 +1,10 @@
+import { MAX_RECEIVED_BYTES, MAX_ENCODED_BYTES, MAX_ORIGINAL_BYTES, MAX_SESSIONS } from '../../qrcode-web-shared/protocol.js'
 import {
   parseQrPayload,
   recoverFrameText,
   KIND_FRAME,
+  KIND_QRT,
+  newProtocol,
   KIND_PLAIN,
 } from './protocol.js'
 
@@ -54,6 +57,7 @@ function emptyTask(id, kind, extra = {}) {
     duplicates: 0,
     invalid: 0,
     updates: 0,
+    receivedBytes: 0,
     createdAt: Date.now(),
     updatedAt: Date.now(),
     recovery: null,
@@ -67,6 +71,26 @@ export class ScanSession {
     this.tasks = new Map()
     /** 当前正在进行的任务 id；null 表示还没有任何任务。 */
     this.activeTaskId = null
+  }
+
+  receivedBytes() { return [...this.tasks.values()].reduce((sum, task) => sum + task.receivedBytes, 0) }
+
+  /** Only validated wire fragments are persisted; never store decompressed text. */
+  snapshot() {
+    return { version: 1, active: this.activeTaskId, frames: this.listTasks().filter(task => task.kind === TASK_KIND_FRAME && task.recovery?.status !== RECOVERY_OK).flatMap(task => [...task.parts].map(([index, data]) => task.protocol === 'qrt'
+      ? ['QRT:1', task.id.slice(4), task.compression, 'u', index.toString(36), task.total.toString(36), task.originalSize.toString(36), task.checksum, data].join('|')
+      : JSON.stringify({ app: 'large-qrcode-transfer', version: '1.0', id: task.wireId, index, total: task.total, checksum: task.checksum, data }))) }
+  }
+
+  restore(snapshot) {
+    if (!snapshot || snapshot.version !== 1 || !Array.isArray(snapshot.frames) || snapshot.frames.length > 32768) throw new Error('恢复记录无效')
+    const next = new ScanSession()
+    for (const frame of snapshot.frames) {
+      const result = next.accept(frame)
+      if (![ACCEPT_ADDED, ACCEPT_OTHER_TASK, ACCEPT_DUPLICATE].includes(result.status)) throw new Error('恢复记录校验失败')
+    }
+    this.tasks = next.tasks
+    this.activeTaskId = this.tasks.has(snapshot.active) ? snapshot.active : next.activeTaskId
   }
 
   /** 当前活动任务；没有则返回 null。 */
@@ -87,6 +111,11 @@ export class ScanSession {
 
   setActiveTask(id) {
     if (this.tasks.has(id)) this.activeTaskId = id
+  }
+
+  removeTask(id = this.activeTaskId) {
+    this.tasks.delete(id)
+    if (this.activeTaskId === id) this.activeTaskId = this.tasks.keys().next().value ?? null
   }
 
   /** 清空全部任务。 */
@@ -113,8 +142,11 @@ export class ScanSession {
     if (parsed.kind === KIND_PLAIN) {
       return this.#acceptPlain(parsed.text, options)
     }
+    if (parsed.kind === KIND_QRT) {
+      return this.#acceptFrame({ ...parsed.frame, id: 'qrt:' + parsed.frame.id, protocol: 'qrt' }, parsed.error)
+    }
     if (parsed.kind === KIND_FRAME) {
-      return this.#acceptFrame(parsed.frame, parsed.error)
+      return this.#acceptFrame({ ...parsed.frame, protocol: 'legacy-json' }, parsed.error)
     }
 
     return { status: ACCEPT_INVALID, reason: '无法识别的二维码内容' }
@@ -125,6 +157,7 @@ export class ScanSession {
     const wasActive = this.activeTaskId
     let task = this.tasks.get(taskId)
     if (!task) {
+      if (this.tasks.size >= MAX_SESSIONS) return { status: ACCEPT_INVALID, reason: '接收任务数量超过安全上限（4）' }
       task = emptyTask(taskId, TASK_KIND_PLAIN, { lastText: null, seenTexts: new Set() })
       this.tasks.set(taskId, task)
     }
@@ -142,6 +175,8 @@ export class ScanSession {
     }
 
     const bytes = encoder.encode(text).length
+    if (task.receivedBytes + bytes > MAX_ORIGINAL_BYTES || this.receivedBytes() + bytes > MAX_RECEIVED_BYTES) return { status: ACCEPT_INVALID, reason: '累计接收数据超过安全上限' }
+    task.receivedBytes += bytes
     task.chunks.push({ text, bytes, receivedAt: Date.now() })
     task.seenTexts.add(text)
     task.lastText = text
@@ -174,12 +209,19 @@ export class ScanSession {
       return { status: ACCEPT_INVALID, reason: error }
     }
 
-    const taskId = frame.id
+    const reserved = frame.id === PLAIN_TASK_ID || /^(qrt:|legacy:)/.test(frame.id)
+    const taskId = frame.protocol !== 'qrt' && reserved ? 'legacy:' + frame.id : frame.id
     let task = this.tasks.get(taskId)
     if (!task) {
+      if (this.tasks.size >= MAX_SESSIONS) return { status: ACCEPT_INVALID, reason: '接收任务数量超过安全上限（4）' }
       task = emptyTask(taskId, TASK_KIND_FRAME, {
         total: frame.total,
         checksum: frame.checksum,
+        protocol: frame.protocol || 'legacy-json',
+        wireId: frame.id,
+        compression: frame.protocol === 'qrt' ? frame.compression : 'gzip',
+        originalSize: frame.size,
+        encoding: frame.encoding,
       })
       this.tasks.set(taskId, task)
     }
@@ -206,6 +248,9 @@ export class ScanSession {
       }
     }
 
+    if ((task.protocol === 'qrt') !== (frame.protocol === 'qrt') || (task.protocol === 'qrt' && (task.compression !== frame.compression || task.originalSize !== frame.size || task.encoding !== frame.encoding))) {
+      return { status: ACCEPT_CONFLICT, taskId, task, reason: '会话元数据冲突' }
+    }
     const existing = task.parts.get(frame.index)
     if (existing !== undefined) {
       if (existing === frame.data) {
@@ -233,6 +278,8 @@ export class ScanSession {
       }
     }
 
+    if (task.receivedBytes + frame.data.length > MAX_ENCODED_BYTES || this.receivedBytes() + frame.data.length > MAX_RECEIVED_BYTES) return { status: ACCEPT_INVALID, reason: '累计接收数据超过安全上限' }
+    task.receivedBytes += frame.data.length
     const wasActive = this.activeTaskId
     task.parts.set(frame.index, frame.data)
     task.updates += 1
@@ -268,10 +315,11 @@ export class ScanSession {
       pieces.push(task.parts.get(i))
     }
     const joinedBase64 = pieces.join('')
-    const result = recoverFrameText(joinedBase64, task.checksum)
+    const result = task.protocol === 'qrt'
+      ? newProtocol.recover({ id: task.id.slice(4), compression: task.compression, size: task.originalSize, checksum: task.checksum }, joinedBase64)
+      : recoverFrameText(joinedBase64, task.checksum)
     task.recovery = {
       status: result.ok ? RECOVERY_OK : RECOVERY_FAILED,
-      joinedBase64,
       text: result.text ?? null,
       bytes: result.bytes ?? null,
       checksumExpected: task.checksum,

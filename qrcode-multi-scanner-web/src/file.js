@@ -107,6 +107,7 @@ export async function copyText(text) {
  *   避免一次申请过多内存。
  */
 export async function imageFileToImageData(file, options = {}) {
+  if (file.size > 32 * 1024 * 1024) throw new Error('图片超过 32 MiB 安全上限')
   const maxSide = options.maxSide || 6000
   let bitmap
   try {
@@ -119,7 +120,7 @@ export async function imageFileToImageData(file, options = {}) {
   const srcH = bitmap.height
   let w = srcW
   let h = srcH
-  const scale = Math.min(1, maxSide / Math.max(srcW, srcH))
+  const scale = Math.min(1, maxSide / Math.max(srcW, srcH), Math.sqrt(12000000 / (srcW * srcH)))
   if (scale < 1) {
     w = Math.max(1, Math.round(srcW * scale))
     h = Math.max(1, Math.round(srcH * scale))
@@ -146,9 +147,17 @@ function loadImageElement(file) {
       URL.revokeObjectURL(url)
       resolve(img)
     }
+    let dataFallback = false
     img.onerror = () => {
       URL.revokeObjectURL(url)
-      reject(new Error('图片无法解码'))
+      if (dataFallback) { reject(new Error('图片无法解码')); return }
+      // Some WebKit file:// contexts reject blob: image loads while offline.
+      // FileReader keeps this fallback entirely local, without a fetch.
+      dataFallback = true
+      const reader = new FileReader()
+      reader.onload = () => { img.src = reader.result }
+      reader.onerror = () => reject(new Error('图片读取失败'))
+      reader.readAsDataURL(file)
     }
     img.src = url
   })

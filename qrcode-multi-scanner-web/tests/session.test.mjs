@@ -254,3 +254,47 @@ test('结果与原文逐字节一致（SHA-256）', () => {
   assert.equal(h1, h2)
   assert.deepEqual(Buffer.from(res.bytes), Buffer.from(text, 'utf8'))
 })
+
+test('清空当前任务保留其他会话，可释放会话配额', () => {
+  const s = new ScanSession()
+  s.accept('plain')
+  const other=frames('other',20,'keep-other')
+  s.accept(other.frames[0])
+  s.removeTask()
+  assert.equal(s.tasks.has(PLAIN_TASK_ID),false)
+  assert.equal(s.activeTaskId,'keep-other')
+  assert.equal(s.tasks.size,1)
+})
+
+test('历史 JSON 的保留 id 不与纯文本或新协议内部任务冲突', () => {
+  for(const id of ['__plain__','qrt:0123456789abcdef','legacy:__plain__']) {
+    for(const plainFirst of [true,false]) {
+      const s=new ScanSession(),legacy=frames('legacy text',2,id)
+      if(plainFirst) s.accept('ordinary text')
+      for(const frame of legacy.frames) s.accept(frame)
+      if(!plainFirst) s.accept('ordinary text')
+      assert.equal(s.tasks.size,2)
+      assert.equal(s.getResult(PLAIN_TASK_ID).text,'ordinary text')
+      const task=s.listTasks().find(t=>t.kind===TASK_KIND_FRAME)
+      assert.equal(s.getResult(task.id).text,'legacy text')
+    }
+  }
+})
+test('历史 JSON 的额外 protocol 字段不能伪装成 QRT/1', () => {
+  const s=new ScanSession()
+  // Construct from the actual historical frame, retaining its MD5/gzip semantics.
+  const historical=JSON.parse(frames('仍是历史 gzip',200,'original').frames[0])
+  s.accept(JSON.stringify({...historical,protocol:'qrt',compression:'d',size:1}))
+  assert.equal(s.activeTask.protocol,'legacy-json')
+  assert.equal(s.getResult().text,'仍是历史 gzip')
+})
+
+test('历史保留 id 的未完成缓存恢复仍保留原始 wire id', () => {
+  const fs=frames('pending legacy text',2,'__plain__').frames
+  const s=new ScanSession();s.accept(fs[0]);const snapshot=s.snapshot()
+  assert.equal(JSON.parse(snapshot.frames[0]).id,'__plain__')
+  const next=new ScanSession();next.restore(snapshot)
+  assert.equal(next.activeTaskId,s.activeTaskId)
+  for(const f of fs.slice(1)) next.accept(f)
+  assert.equal(next.getResult().text,'pending legacy text')
+})

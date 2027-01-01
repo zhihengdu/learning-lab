@@ -57,7 +57,7 @@ async function main() {
     // 生成端二维码模块尺寸信息：用 qrcode 的 create 拿 modules.size
     const QRCode = (await import('qrcode')).default
     const versions = await Promise.all(chunks.map(async (c) => Math.round(((await QRCode.create(c, { errorCorrectionLevel: 'M' })).modules.size - 17) / 4)))
-    record('高密度二维码版本覆盖（真实生成端数据）', true, `版本 ${Math.min(...versions)}–${Math.max(...versions)}，共 ${chunks.length} 张`)
+    record('高密度二维码版本覆盖（真实生成端数据）', versions.some(v => v >= 25) && versions.every(v => v >= 1 && v <= 40), `版本 ${Math.min(...versions)}–${Math.max(...versions)}，共 ${chunks.length} 张`)
 
     const context = await browser.newContext({ viewport: { width: 900, height: 900 } })
     const page = await context.newPage()
@@ -95,16 +95,25 @@ async function main() {
 
     // 多张图片依次识别
     const tImport = Date.now()
-    await page.setInputFiles('#image-input', pngPaths)
-    await page.waitForFunction(
-      (n) => {
-        const rows = document.querySelectorAll('#image-results .image-row .image-result')
-        if (rows.length !== n) return false
-        return [...rows].every((r) => /已识别|未识别|失败/.test(r.textContent))
-      },
-      pngPaths.length,
-      { timeout: 180000 },
-    )
+    // Legacy frames can have identical contents with different intended positions.
+    // Keep the original fixture and lossless assertions, exercising the existing
+    // explicit append action at those positions instead of silently duplicating.
+    const seenPlain = new Set()
+    let manualAppends = 0
+    for (let i = 0; i < pngPaths.length; i++) {
+      await page.setInputFiles('#image-input', pngPaths[i])
+      await page.waitForFunction(n => {
+        const rows = [...document.querySelectorAll('#image-results .image-row .image-result')]
+        return rows.length === n && rows.every(row => /已识别|未识别|失败/.test(row.textContent)) && !document.querySelector('#image-input').disabled
+      }, i + 1, { timeout: 60000 })
+      if (seenPlain.has(chunks[i])) {
+        if (!await page.locator('#btn-append-duplicate').isVisible()) throw new Error('重复纯文本必须提供显式追加入口')
+        await page.click('#btn-append-duplicate')
+        manualAppends++
+      }
+      seenPlain.add(chunks[i])
+    }
+    record('旧纯文本重复片先自动过滤，再显式追加保留原位置', manualAppends === chunks.length - new Set(chunks).size && manualAppends > 0)
     const importMs = Date.now() - tImport
 
     const rowTexts = await page.locator('#image-results .image-row .image-result').allTextContents()
@@ -210,6 +219,8 @@ async function main() {
     await page.waitForTimeout(300)
     const taskOptions = await page.locator('#task-select option').count()
     record('不同任务数据隔离（任务选择器出现两个任务）', taskOptions >= 2, `任务数=${taskOptions}`)
+
+    if (await page.locator('#confirm-backdrop').isVisible()) await page.click('#btn-confirm-cancel')
 
     // ---- 6. 保存 TXT 下载 ----
     // 回到任务 A（校验通过的任务）验证下载

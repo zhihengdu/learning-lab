@@ -43,7 +43,8 @@ export function buildVideoConstraints(deviceId, facingMode = 'environment', reso
 /** 列出可用摄像头设备（需要先获得权限，label 才有意义）。 */
 export async function listCameras() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return []
-  const devices = await navigator.mediaDevices.enumerateDevices()
+  let devices
+  try { devices = await navigator.mediaDevices.enumerateDevices() } catch { return [] }
   const cams = devices
     .filter((d) => d.kind === 'videoinput')
     .map((d, i) => ({
@@ -73,6 +74,7 @@ export class CameraController {
     this.track = null
     this.devices = []
     this.currentDeviceId = null
+    this.requestToken = 0
     this.zoomRange = null
     this.torchSupported = false
     this.torchOn = false
@@ -100,7 +102,9 @@ export class CameraController {
       err.name = 'NotSupportedError'
       throw err
     }
-    await this.stop()
+    const token = ++this.requestToken
+    await this.stop(false)
+    if (token !== this.requestToken) throw Object.assign(new Error('摄像头启动已取消'), { name: 'AbortError' })
 
     let constraints = buildVideoConstraints(opts.deviceId, opts.facingMode || 'environment', opts.resolution || 'auto')
     let stream
@@ -119,6 +123,10 @@ export class CameraController {
       }
     }
 
+    if (token !== this.requestToken) {
+      for (const track of stream.getTracks()) track.stop()
+      throw Object.assign(new Error('摄像头启动已取消'), { name: 'AbortError' })
+    }
     this.stream = stream
     this.track = stream.getVideoTracks()[0] || null
     this.lastResolution = opts.resolution || 'auto'
@@ -128,7 +136,9 @@ export class CameraController {
     this.video.setAttribute('playsinline', '')
     this.video.setAttribute('muted', '')
 
-    await this.#waitForVideoFrame()
+    try { await this.#waitForVideoFrame() }
+    catch (error) { if (token === this.requestToken) await this.stop(); throw error }
+    if (token !== this.requestToken) throw Object.assign(new Error('摄像头启动已取消'), { name: 'AbortError' })
 
     const settings = this.track && this.track.getSettings ? this.track.getSettings() : {}
     this.currentDeviceId = settings.deviceId || opts.deviceId || null
@@ -263,7 +273,8 @@ export class CameraController {
   }
 
   /** 停止摄像头并释放轨道。 */
-  async stop() {
+  async stop(invalidate = true) {
+    if (invalidate) this.requestToken++
     if (this.stream) {
       for (const track of this.stream.getTracks()) track.stop()
     }

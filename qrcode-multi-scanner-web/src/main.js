@@ -1,3 +1,4 @@
+import { saveProgress, loadProgress, clearProgress } from './storage.js'
 import { setupOffline } from './offline.js'
 import './styles.css'
 import { CameraController, describeCameraError, listCameras } from './camera.js'
@@ -14,7 +15,7 @@ import {
   RECOVERY_OK,
   RECOVERY_FAILED,
 } from './session.js'
-import { parseQrPayload, formatIndexRanges, KIND_FRAME } from './protocol.js'
+import { parseQrPayload, formatIndexRanges, KIND_FRAME, KIND_QRT } from './protocol.js'
 import {
   txtFileName,
   textBlob,
@@ -96,6 +97,8 @@ const els = {
   settingVibrate: $('setting-vibrate'),
   settingBeep: $('setting-beep'),
   settingDebug: $('setting-debug'),
+  settingResume: $('setting-resume'),
+  btnClearCache: $('btn-clear-cache'),
 
   infoBackdrop: $('info-backdrop'),
   infoTitle: $('info-title'),
@@ -123,6 +126,7 @@ const defaultSettings = {
   vibrate: true,
   beep: false,
   debug: false,
+  resume: false,
 }
 
 function loadSettings() {
@@ -162,6 +166,9 @@ const state = {
   framesDecoded: 0,
   sessionVersion: 0,
   confirmResolve: null,
+  switchPrompted: new Set(),
+  persistTimer: null,
+  resumeCleared: false,
   toastTimer: null,
   captureCanvas: null,
   captureCtx: null,
@@ -306,9 +313,11 @@ async function initDecoder() {
   try {
     if (!state.scanner) state.scanner = new Scanner()
     await state.scanner.init()
-    status.textContent = '已就绪'
+    status.textContent = state.scanner.mainThread ? '已就绪（本地主线程兼容模式）' : '已就绪'
   } catch (error) {
     status.textContent = '失败：' + error.message
+    state.scanner?.destroy()
+    state.scanner = null
     throw error
   }
 }
@@ -621,10 +630,8 @@ function handleDecoded(rawText, source) {
     return
   }
 
-  // 连续模式（或来自图片的结果）进入会话。
-  // 图片是用户明确逐张选择的，等同 Android 端手动「扫描下一张」，因此纯文本分片强制追加，
-  // 不做内容去重（否则原文中内容相同的多张分片会被误丢）；协议帧仍按 index 去重。
-  const result = state.session.accept(rawText, source === 'image' ? { force: true } : {})
+  // All sources deduplicate automatically; explicit append remains available for ambiguous legacy text.
+  const result = state.session.accept(rawText)
   reactToAcceptResult(result, rawText, source)
 }
 
@@ -633,13 +640,19 @@ function reactToAcceptResult(result, rawText, source = 'camera') {
     state.lastDuplicatePlain = null
     feedbackSuccess()
     if (result.status === ACCEPT_OTHER_TASK) {
-      toast(`收到其他任务的分片（${result.total ? `${result.index}/${result.total}` : '纯文本'}）`)
+      toast('收到其他任务分片，已隔离保存')
+      if (!state.switchPrompted.has(result.taskId) && !state.confirmResolve) {
+        state.switchPrompted.add(result.taskId)
+        confirmDialog('切换接收任务？', '检测到其他传输会话，数据已单独保存，不会混入当前任务。是否切换查看？', '切换任务').then(ok => {
+          if (ok) { state.session.setActiveTask(result.taskId); renderSession(); persistProgress() }
+        })
+      }
     }
   } else if (result.status === ACCEPT_DUPLICATE) {
     // 快速判定并跳过后续合并：不触发 flash / 震动，只更新状态文字。
     // 纯文本协议没有编号，内容相同也可能确实是一片新分片（例如原文有重复内容）——
     // 这时用户可以在下方点「追加刚识别的重复分片」手动追加（仅摄像头来源需要）。
-    if (source === 'camera' && result.taskId === '__plain__') {
+    if (result.taskId === '__plain__') {
       state.lastDuplicatePlain = rawText
     }
     setStatus(result.reason || '重复分片，已自动忽略')
@@ -651,6 +664,7 @@ function reactToAcceptResult(result, rawText, source = 'camera') {
   }
 
   renderSession()
+  if ([ACCEPT_ADDED, ACCEPT_OTHER_TASK].includes(result.status)) persistProgress()
 
   if (result.recovery && result.recovery.status === RECOVERY_OK) {
     setStatus('所有分片已接收，校验通过，数据已恢复')
@@ -693,7 +707,7 @@ function renderSinglePanel() {
   addMeta(els.singleMeta, '接收时间', sr.at.toLocaleTimeString())
 
   els.singleExtra.textContent = ''
-  if (sr.parsed.kind === KIND_FRAME) {
+  if ([KIND_FRAME, KIND_QRT].includes(sr.parsed.kind)) {
     const frame = sr.parsed.frame
     const err = sr.parsed.error
     if (err) {
@@ -701,7 +715,7 @@ function renderSinglePanel() {
       addMeta(els.singleMeta, '协议帧', '字段不合法', 'bad')
       addMeta(els.singleMeta, '原因', err, 'bad')
     } else {
-      addMeta(els.singleMeta, '协议', 'JSON 帧 v' + frame.version)
+      addMeta(els.singleMeta, '协议', sr.parsed.kind === KIND_QRT ? 'QRT/1 · ' + (frame.compression === 'd' ? 'raw DEFLATE' : '无压缩') : 'JSON 帧 v' + frame.version)
       addMeta(els.singleMeta, '分片', `${frame.index} / ${frame.total}`)
       if (frame.total === 1) {
         // 单片即可恢复
@@ -709,7 +723,9 @@ function renderSinglePanel() {
         const res = tmp.accept(sr.rawText)
         const out = tmp.getResult(res.taskId)
         if (out.ok) {
-          els.singleExtra.textContent = `单帧完整数据，已校验并恢复原文：\n\n${out.text}`
+          els.singleContent.textContent = out.text
+          sr.copyText = out.text
+          els.singleExtra.textContent = '单帧完整数据，已自动解码、解压并校验原文。'
           els.singleExtra.style.whiteSpace = 'pre-wrap'
         } else {
           els.singleExtra.textContent = `恢复失败：${out.error || '未知原因'}`
@@ -722,7 +738,7 @@ function renderSinglePanel() {
   } else {
     addMeta(els.singleMeta, '协议', '纯文本分片（无头部）')
     els.singleExtra.textContent =
-      '当前生成端输出的二维码是纯文本分片，没有编号和校验。要合并多张，请使用「连续扫码」模式按顺序扫描。'
+      '旧版生成端的二维码是纯文本分片，没有编号和校验。要合并多张，请使用「连续扫码」模式按顺序扫描。'
   }
 }
 
@@ -782,7 +798,7 @@ function renderSession() {
     els.progressFill.classList.remove('complete')
     els.progressNote.textContent =
       progress.received > 0
-        ? `已接收 ${progress.received} 个纯文本分片，累计 ${formatSize(progress.receivedBytes || 0)}。当前生成端协议没有分片编号，只能按扫描顺序拼接；确认全部扫完后可直接保存结果。`
+        ? `已接收 ${progress.received} 个纯文本分片，累计 ${formatSize(progress.receivedBytes || 0)}。旧版纯文本协议没有分片编号，只能按扫描顺序拼接；确认全部扫完后可直接保存结果。`
         : '尚未接收任何分片。请对准生成端屏幕上的第一个二维码。'
     els.plainActions.hidden = progress.received === 0
     els.btnAppendDuplicate.hidden = !state.lastDuplicatePlain
@@ -796,7 +812,7 @@ function renderSession() {
     els.btnMissing.disabled = progress.remaining === 0
     if (progress.complete) {
       if (progress.recoveryStatus === RECOVERY_OK) {
-        els.progressNote.textContent = `全部 ${progress.total} 个分片已接收，MD5 校验通过，数据已恢复。`
+        els.progressNote.textContent = `全部 ${progress.total} 个分片已接收，完整性校验通过，数据已恢复。`
       } else if (progress.recoveryStatus === RECOVERY_FAILED) {
         els.progressNote.textContent = `全部分片已接收，但数据恢复失败：${progress.error || '校验未通过'}`
       } else {
@@ -815,6 +831,7 @@ function renderSession() {
     els.btnMissing.disabled = true
   }
 
+  if (active?.kind === TASK_KIND_FRAME) els.progressNote.textContent += ' · ' + (active.compression === 'd' ? 'raw DEFLATE / Base64URL' : active.compression === 'n' ? '无压缩 / Base64URL' : '历史 gzip / Base64')
   renderResultPanel()
 }
 
@@ -843,7 +860,7 @@ function renderResultPanel() {
       addMeta(els.resultMeta, '分片', `${progress.received} / ${progress.total}`)
       addMeta(els.resultMeta, '文件类型', 'text/plain (UTF-8)')
       addMeta(els.resultMeta, '文件大小', formatSize(result.bytes ? result.bytes.length : new TextEncoder().encode(result.text).length))
-      addMeta(els.resultMeta, 'MD5 校验', '通过', 'ok')
+      addMeta(els.resultMeta, task.protocol === 'qrt' ? 'CRC32 校验' : 'MD5 校验', '通过', 'ok')
       addMeta(els.resultMeta, '期望校验值', result.checksumExpected || '—')
       addMeta(els.resultMeta, '实际校验值', result.checksumActual || '—')
       els.resultContent.dataset.ok = '1'
@@ -853,7 +870,7 @@ function renderResultPanel() {
       els.resultContent.textContent = result.error || '数据恢复失败'
       els.resultContent.dataset.ok = '0'
       addMeta(els.resultMeta, '分片', `${progress.received} / ${progress.total}`)
-      addMeta(els.resultMeta, 'MD5 校验', result.checksumVerified === false ? '不匹配' : '—', 'bad')
+      addMeta(els.resultMeta, task.protocol === 'qrt' ? 'CRC32 校验' : 'MD5 校验', result.checksumVerified === false ? '不匹配' : '—', 'bad')
       addMeta(els.resultMeta, '期望校验值', result.checksumExpected || '—')
       addMeta(els.resultMeta, '实际校验值', result.checksumActual || '—')
       els.btnSaveTxt.disabled = true
@@ -900,7 +917,9 @@ async function resetTask() {
     '重置任务',
   )
   if (!ok) return
-  state.session.reset()
+  state.session.removeTask()
+  state.switchPrompted.clear()
+  persistProgress()
   renderSession()
   setStatus(defaultStatusText())
   toast('任务已重置')
@@ -966,6 +985,7 @@ function undoLastChunk() {
   const task = state.session.activeTask
   if (!task || task.kind !== TASK_KIND_PLAIN || task.chunks.length === 0) return
   const removed = task.chunks.pop()
+  task.receivedBytes = Math.max(0, task.receivedBytes - removed.bytes)
   if (task.seenTexts) task.seenTexts.delete(removed.text)
   task.lastText = task.chunks.length ? task.chunks[task.chunks.length - 1].text : null
   task.updates += 1
@@ -1055,8 +1075,8 @@ async function handleImageFiles(fileList) {
         okCount += 1
         row.setStatus(`已识别：${decoded.text.length} 字符 (${Math.round(decoded.ms)}ms)`, 'ok')
         // 图片识别结果加入当前连续任务；单次模式下同时展示单次结果。
-        // 图片是用户明确选择的，纯文本分片强制追加（协议帧仍按 index 去重）。
-        const acceptResult = state.session.accept(decoded.text, { force: true })
+        // 重复图片也自动过滤；旧文本确实相同的新分片可通过显式追加按钮处理。
+        const acceptResult = state.session.accept(decoded.text)
         reactToAcceptResult(acceptResult, decoded.text, 'image')
         if (state.mode === 'single') {
           setSingleResult(decoded.text)
@@ -1119,6 +1139,7 @@ function openSettings() {
   els.settingVibrate.checked = state.settings.vibrate
   els.settingBeep.checked = state.settings.beep
   els.settingDebug.checked = state.settings.debug
+  els.settingResume.checked = state.settings.resume
   els.settingsBackdrop.hidden = false
 }
 
@@ -1134,8 +1155,10 @@ function applySettingsFromForm() {
     vibrate: els.settingVibrate.checked,
     beep: els.settingBeep.checked,
     debug: els.settingDebug.checked,
+    resume: els.settingResume.checked,
   }
   saveSettings()
+  persistProgress()
   updateDebugBadge()
   if (state.cameraReady && state.settings.resolution !== prevResolution) {
     // 分辨率需要重新协商：保留已接收数据，只重启视频流。
@@ -1171,6 +1194,7 @@ function bindEvents() {
     els.settingVibrate,
     els.settingBeep,
     els.settingDebug,
+    els.settingResume,
   ]) {
     el.addEventListener('change', applySettingsFromForm)
   }
@@ -1201,7 +1225,7 @@ function bindEvents() {
   })
   els.btnSingleCopy.addEventListener('click', async () => {
     if (!state.singleResult) return
-    const ok = await copyText(state.singleResult.rawText)
+    const ok = await copyText(state.singleResult.copyText ?? state.singleResult.rawText)
     toast(ok ? '已复制到剪贴板' : '复制失败，请手动选中复制')
   })
   els.btnSingleToContinuous.addEventListener('click', () => {
@@ -1234,6 +1258,8 @@ function bindEvents() {
   els.btnShareFile.addEventListener('click', shareFile)
   els.btnCopyAll.addEventListener('click', copyAll)
 
+  els.btnClearCache.addEventListener('click', () => { clearTimeout(state.persistTimer); clearProgress().then(() => toast('已清除本地接收缓存')).catch(error => toast(error.message)) })
+
   // 图片
   els.imageInput.addEventListener('change', (e) => handleImageFiles(e.target.files))
   els.btnClearImages.addEventListener('click', clearImageResults)
@@ -1255,7 +1281,10 @@ function bindEvents() {
     // 后台时循环会自行休眠（runLoop 检查 document.hidden）；回到前台时：
     // - 若摄像头轨道已被系统回收，重新申请同一个摄像头（保留任务数据）；
     // - 否则直接恢复扫描循环。
-    if (document.hidden) return
+    if (document.hidden) {
+      if (state.cameraReady || state.cameraStarting) state.camera?.stop()
+      return
+    }
     if (!state.cameraReady) return
     if (state.camera && !state.camera.isRunning) {
       const keepPaused = state.paused
@@ -1278,7 +1307,22 @@ function bindEvents() {
 
   window.addEventListener('pagehide', () => {
     stopCamera()
+    state.scanner?.destroy()
+    state.scanner = null
   })
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) showStageMessage('准备就绪', '点击开启摄像头继续；已接收数据仍保留。', { start: true })
+  })
+}
+
+function persistProgress() {
+  clearTimeout(state.persistTimer)
+  if (!state.settings.resume) {
+    if (!state.resumeCleared) { state.resumeCleared = true; clearProgress().catch(() => {}) }
+    return
+  }
+  state.resumeCleared = false
+  state.persistTimer = setTimeout(() => saveProgress(state.session.snapshot()).catch(error => toast(error.message)), 200)
 }
 
 // ---------------------------------------------------------------------------
@@ -1304,6 +1348,13 @@ function init() {
     start: true,
   })
   setupOffline()
+  if (state.settings.resume) loadProgress().then(snapshot => {
+    if (snapshot && state.session.isEmpty()) {
+      state.session.restore(snapshot)
+      setMode('continuous'); renderSession()
+      setStatus('已恢复 30 分钟内的未完成接收任务；可在设置中清除缓存')
+    }
+  }).catch(error => toast(error.message))
 }
 
 if (typeof document !== 'undefined' && document.getElementById('app')) {

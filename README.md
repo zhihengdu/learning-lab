@@ -17,6 +17,8 @@
 - [项目维护说明](#项目维护说明)
 - [许可证](#许可证)
 
+二维码 Web 工具支持默认智能压缩、跨端自动解压、旧版兼容模式与完全离线使用：[生成端](qrcode-transfer-web/README.md) · [接收端](qrcode-multi-scanner-web/README.md) · [统一协议](docs/qrcode-web-protocol.md) · [实际容量与性能测试](docs/qrcode-web-reports/benchmark.md)。
+
 ## 最新版本与下载
 
 每个子项目的最新稳定版本（如有预发布版本也会单独列出）。完整产物清单与历史版本见 [版本下载中心](docs/RELEASES.md)。

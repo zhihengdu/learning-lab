@@ -366,3 +366,13 @@ body {
   transition: width 0.3s;
   border-radius: 2px;
 }
+
+.transfer-options { display: grid; gap: 12px; margin: 12px 0; }
+.transfer-options label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.transfer-options input { width: 20px; height: 20px; }
+.transfer-options select { padding: 8px; font: inherit; max-width: 100%; }
+.transfer-stats { font-size: 13px; line-height: 1.9; overflow-wrap: anywhere; padding-bottom: 12px; }
+.actions { flex-wrap: wrap; }
+.app-container { padding-bottom: max(16px, env(safe-area-inset-bottom)); padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+button { min-height: 44px; }
+.qr-image { object-fit: contain; }

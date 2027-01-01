@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import fs from 'node:fs/promises'
 import crypto from 'node:crypto'
+import { notices, inlineNotices } from '../../qrcode-web-shared/notices.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url)) + '/..'
 const pages = process.argv.includes('--pages')
@@ -27,6 +28,8 @@ async function buildStandard() {
     build: { outDir: distDir },
   })
 
+  const license = await notices(root, ['pako', 'zxing-wasm'], true)
+  await fs.writeFile(path.join(distDir, 'THIRD_PARTY_NOTICES.txt'), license)
   const swPath = path.join(distDir, 'sw.js')
   const template = await fs.readFile(swPath, 'utf8')
   const hash = crypto.createHash('sha256').update(template)
@@ -59,6 +62,7 @@ async function buildStandard() {
   // 单 HTML 自包含版本
   await viteBuild({ root, configFile: path.join(root, 'vite.config.single.js'), mode: 'production' })
   await fs.mkdir(distDir, { recursive: true })
+  await fs.writeFile(path.join(singleDir, 'index.html'), inlineNotices(await fs.readFile(path.join(singleDir, 'index.html'), 'utf8'), license))
   await fs.copyFile(path.join(singleDir, 'index.html'), path.join(distDir, 'single.html'))
   await fs.copyFile(path.join(singleDir, 'index.html'), path.join(root, '二维码接收工具-单文件版.html'))
   await fs.rm(singleDir, { recursive: true, force: true })

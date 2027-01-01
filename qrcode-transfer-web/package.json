@@ -1,14 +1,17 @@
 {
   "name": "qrcode-transfer-web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node copy-dist.mjs",
-    "test:smoke": "node test/smoke.mjs"
+    "test:smoke": "node test/smoke.mjs",
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node test/benchmark.mjs"
   },
   "dependencies": {
+    "pako": "2.1.0",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {

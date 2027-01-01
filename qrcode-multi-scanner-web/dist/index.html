@@ -14,7 +14,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-CSpmS3vP.js"></script>
+    <script type="module" crossorigin src="./assets/index-DXqjgLJK.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CfeVXb6b.css">
   </head>
   <body>
@@ -211,6 +211,9 @@
             <input type="checkbox" id="setting-debug" />
             <span>显示调试信息（分辨率 / 解码耗时 / 帧率）</span>
           </label>
+          <label class="check"><input type="checkbox" id="setting-resume" /><span>恢复未完成的协议任务（自愿开启，本机最多保留 30 分钟）</span></label>
+          <p class="field-hint">可能包含敏感文本的编码分片；不保存完成结果和旧纯文本任务。共享设备请关闭。</p>
+          <button id="btn-clear-cache" class="btn btn-secondary">清除本地接收缓存</button>
           <div class="sheet-note">
             <p><strong>隐私：</strong>画面与扫码数据只在本机处理。</p>
             <p>二维码扫描工具 v<span id="app-version"></span></p>
