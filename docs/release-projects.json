@@ -116,13 +116,17 @@
       ]
     },
     "qrcode-multi-scanner-web": {
-      "name": "二维码数据接收端",
-      "description": "本地二维码接收端，自动解压与完整性校验，兼容历史协议，支持图片识别、离线 PWA 与单文件 HTML",
+      "name": "二维码数据接收端（Web/PWA）",
+      "description": "用摄像头或图片接收二维码，自动解压、去重和校验，支持主屏幕安装、离线扫码和安全更新",
       "platforms": "Web（PWA / 单文件 HTML）",
       "doc": "qrcode-multi-scanner-web/README.md",
       "platform_in_title": true,
-      "title_platform": "Web",
+      "title_platform": "Web/PWA",
       "releases": [
+        {
+          "tag": "qrcode-multi-scanner-web-v1.2.1",
+          "version": "1.2.1"
+        },
         {
           "tag": "qrcode-multi-scanner-web-v1.2.0",
           "version": "1.2.0"
@@ -131,7 +135,8 @@
           "tag": "qrcode-multi-scanner-web-v1.0.0",
           "version": "1.0.0"
         }
-      ]
+      ],
+      "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/"
     },
     "qrcode-multi-scanner": {
       "name": "二维码扫描器",
@@ -156,7 +161,7 @@
       "releases": []
     },
     "qrcode-transfer-web": {
-      "name": "大容量二维码文本传输工具 · Web 单文件版",
+      "name": "大容量二维码文本传输工具（Web 生成端）",
       "description": "本地智能压缩与会话分片的二维码生成端，支持旧版兼容模式、循环播放与完全离线单文件 HTML",
       "platforms": "Web（单文件 HTML）",
       "doc": "qrcode-transfer-web/README.md",
@@ -170,7 +175,8 @@
           "tag": "v1.0.0-web",
           "version": "1.0.0"
         }
-      ]
+      ],
+      "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/"
     },
     "instagram-downloader": {
       "name": "Instagram Downloader",
@@ -512,6 +518,25 @@
           "label": "SHA256"
         },
         "qrcode-multi-scanner-web-1.2.0-pwa.zip": {
+          "platform": "Web（PWA）",
+          "purpose": "标准离线 PWA，解压后部署至 HTTPS 或 localhost",
+          "label": "PWA ZIP"
+        }
+      }
+    },
+    "qrcode-multi-scanner-web-v1.2.1": {
+      "assets": {
+        "qrcode-multi-scanner-web-1.2.1.html": {
+          "platform": "Web（单文件 HTML）",
+          "purpose": "全部运行时依赖内嵌，支持离线使用",
+          "label": "单文件 HTML"
+        },
+        "SHA256SUMS.txt": {
+          "platform": "通用",
+          "purpose": "SHA-256 校验文件",
+          "label": "SHA256"
+        },
+        "qrcode-multi-scanner-web-1.2.1-pwa.zip": {
           "platform": "Web（PWA）",
           "purpose": "标准离线 PWA，解压后部署至 HTTPS 或 localhost",
           "label": "PWA ZIP"

@@ -1,0 +1,214 @@
+{
+  "tag": "qrcode-multi-scanner-web-v1.2.1",
+  "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+  "release": "https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1",
+  "publishedAt": "2027-01-02T02:48:58Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "qrcode-multi-scanner-web-1.2.1-pwa.zip",
+      "size": 1379225,
+      "digest": "sha256:6de02d24f1457b13562a49de32968f7bda6c0150db94913d2759d35846cea7c4",
+      "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1-pwa.zip"
+    },
+    {
+      "name": "qrcode-multi-scanner-web-1.2.1.html",
+      "size": 1535282,
+      "digest": "sha256:71213c209391d99793eef4a4decdfcf326d2cdb755768ca349e1d4c5a07be069",
+      "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1.html"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 207,
+      "digest": "sha256:3de87ba3cd05c687d041f2453c0abf231a04fc00492a5ef1fb3d8f81130d4317",
+      "url": "https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/SHA256SUMS.txt"
+    }
+  ],
+  "identicalToCi": true,
+  "run": "https://github.com/zhihengdu/learning-lab/actions/runs/53237261047",
+  "jobs": [
+    {
+      "name": "verify",
+      "conclusion": "success",
+      "url": "https://github.com/zhihengdu/learning-lab/actions/runs/53237261047/job/164864064803"
+    },
+    {
+      "name": "deploy",
+      "conclusion": "success",
+      "url": "https://github.com/zhihengdu/learning-lab/actions/runs/53237261047/job/164865539875"
+    }
+  ],
+  "deployment": {
+    "environment": "github-pages",
+    "id": 9016626151,
+    "sha": "e6745233139dc20d1b8bfab0955707c0c4099351",
+    "statuses_url": "https://api.github.com/repos/zhihengdu/learning-lab/deployments/9016626151/statuses"
+  },
+  "deploymentStatus": {
+    "environment_url": "https://zhihengdu.github.io/learning-lab/",
+    "log_url": "https://github.com/zhihengdu/learning-lab/actions/runs/53237261047/job/164865539875",
+    "state": "success"
+  },
+  "publicUpgrade": {
+    "original": {
+      "version": "1.2.0",
+      "sw": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/sw.js",
+      "caches": [
+        "qms-web-https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/|df40c656ee299709"
+      ]
+    },
+    "before": {
+      "version": "1.2.0",
+      "sw": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/sw.js",
+      "caches": [
+        "qms-web-https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/|df40c656ee299709"
+      ]
+    },
+    "build": {
+      "appVersion": "1.2.1",
+      "buildId": "1.2.1-e6745233-285682ddd4",
+      "protocolVersions": [
+        "QRT/1",
+        "large-qrcode-transfer/1.0",
+        "plain"
+      ],
+      "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+      "builtAt": "2027-01-02T02:42:34.442Z"
+    },
+    "offlineMulti": true
+  },
+  "publicGeneration": {
+    "root": "https://zhihengdu.github.io/learning-lab/",
+    "links": [
+      "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+      "https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/"
+    ],
+    "build": {
+      "appVersion": "1.2.1",
+      "buildId": "1.2.1-e6745233-285682ddd4",
+      "protocolVersions": [
+        "QRT/1",
+        "large-qrcode-transfer/1.0",
+        "plain"
+      ],
+      "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+      "builtAt": "2027-01-02T02:42:34.442Z"
+    },
+    "records": [
+      {
+        "case": "A-single-compressed",
+        "frames": 1,
+        "compression": "d",
+        "bytes": 1846,
+        "restored": true
+      },
+      {
+        "case": "B-multi-compressed",
+        "frames": 6,
+        "compression": "d",
+        "bytes": 13400,
+        "restored": true
+      }
+    ],
+    "errors": []
+  },
+  "downloadTest": {
+    "checkedAt": "2027-01-02T02:49:08.323Z",
+    "build": {
+      "appVersion": "1.2.1",
+      "buildId": "1.2.1-e6745233-285682ddd4",
+      "protocolVersions": [
+        "QRT/1",
+        "large-qrcode-transfer/1.0",
+        "plain"
+      ],
+      "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+      "builtAt": "2027-01-02T02:42:34.442Z"
+    },
+    "passed": 20,
+    "failed": 0,
+    "records": [
+      {
+        "name": "Downloaded scanner SHA256 qrcode-multi-scanner-web-1.2.1.html",
+        "ok": true
+      },
+      {
+        "name": "Downloaded scanner SHA256 qrcode-multi-scanner-web-1.2.1-pwa.zip",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded single HTML compressed recovery A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded single HTML compressed recovery B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded single HTML compressed recovery C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded PWA self-test",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded PWA ZIP offline cold boot and compressed PNG",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded offline original copy",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded single HTML compressed recovery A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded single HTML compressed recovery B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded single HTML compressed recovery C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded PWA self-test",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded PWA ZIP offline cold boot and compressed PNG",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded offline original copy",
+        "ok": true
+      }
+    ]
+  }
+}

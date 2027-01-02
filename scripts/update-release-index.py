@@ -316,6 +316,8 @@ def render_releases_doc(cfg: dict, entries: dict) -> str:
         out.append(f"**{p['name']}** — {p['description']}")
         out.append("")
         out.append(f"- 支持平台：{p['platforms']}")
+        if p.get("online_url"):
+            out.append(f"- [在线使用]({p['online_url']})")
         if stable:
             out.append(f"- 最新稳定版本：[v{stable['version']}]({stable['html_url']})（发布于 {(stable.get('published_at') or '')[:10]}）")
         else:

@@ -9,10 +9,10 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 - [Router Title Jump](#router-title-jump) — 最新稳定版 v1.1.0（共 2 个版本）
 - [API Debug Toolkit](#api-debug-toolkit) — 最新稳定版 v1.0.0（共 1 个版本）
 - [Vue Impact](#vue-impact) — 最新稳定版 v0.2.0（共 1 个版本）
-- [二维码数据接收端](#qrcode-multi-scanner-web) — 最新稳定版 v1.2.0（共 2 个版本）
+- [二维码数据接收端（Web/PWA）](#qrcode-multi-scanner-web) — 最新稳定版 v1.2.1（共 3 个版本）
 - [二维码扫描器](#qrcode-multi-scanner) — 最新稳定版 v0.1.0（共 1 个版本）
 - [大容量二维码文本传输工具](#large-qrcode-transfer) — 最新稳定版 v1.0.0（共 1 个版本）
-- [大容量二维码文本传输工具 · Web 单文件版](#qrcode-transfer-web) — 最新稳定版 v1.1.0（共 2 个版本）
+- [大容量二维码文本传输工具（Web 生成端）](#qrcode-transfer-web) — 最新稳定版 v1.1.0（共 2 个版本）
 - [Instagram Downloader](#instagram-downloader) — 最新稳定版 v1.1.0（共 1 个版本）
 - [合成大西瓜](#cocos-big-watermelon) — 最新稳定版 v1.0.4（共 1 个版本）
 - [FMAC Front](#fmac-front) — 暂无 Release（源码入口）
@@ -104,10 +104,11 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 ## qrcode-multi-scanner-web
 
-**二维码数据接收端** — 本地二维码接收端，自动解压与完整性校验，兼容历史协议，支持图片识别、离线 PWA 与单文件 HTML
+**二维码数据接收端（Web/PWA）** — 用摄像头或图片接收二维码，自动解压、去重和校验，支持主屏幕安装、离线扫码和安全更新
 
 - 支持平台：Web（PWA / 单文件 HTML）
-- 最新稳定版本：[v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0)（发布于 2027-01-01）
+- [在线使用](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)
+- 最新稳定版本：[v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1)（发布于 2027-01-02）
 - 最新预发布版本：无
 - 文档：[qrcode-multi-scanner-web/README.md](../qrcode-multi-scanner-web/README.md)
 
@@ -115,6 +116,9 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 | 版本 | 发布日期 | 文件 | 平台或用途 | 下载 |
 |---|---|---|---|---|
+| [v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1) | 2027-01-02 | `qrcode-multi-scanner-web-1.2.1-pwa.zip`（1.3 MB） | Web（PWA） · 标准离线 PWA，解压后部署至 HTTPS 或 localhost | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1-pwa.zip) |
+| [v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1) | 2027-01-02 | `qrcode-multi-scanner-web-1.2.1.html`（1.5 MB） | Web（单文件 HTML） · 全部运行时依赖内嵌，支持离线使用 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1.html) |
+| [v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1) | 2027-01-02 | `SHA256SUMS.txt`（207 B） | 通用 · SHA-256 校验文件 | [SHA256](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/SHA256SUMS.txt) |
 | [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | 2027-01-01 | `qrcode-multi-scanner-web-1.2.0-pwa.zip`（1.2 MB） | Web（PWA） · 标准离线 PWA，解压后部署至 HTTPS 或 localhost | [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0-pwa.zip) |
 | [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | 2027-01-01 | `qrcode-multi-scanner-web-1.2.0.html`（1.5 MB） | Web（单文件 HTML） · 全部运行时依赖内嵌，支持离线使用 | [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0.html) |
 | [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) | 2027-01-01 | `SHA256SUMS.txt`（207 B） | 通用 · SHA-256 校验文件 | [SHA256](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/SHA256SUMS.txt) |
@@ -124,6 +128,7 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 ### 历史版本
 
+- [v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1) — Tag `qrcode-multi-scanner-web-v1.2.1`
 - [v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0) — Tag `qrcode-multi-scanner-web-v1.2.0`
 - [v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.0.0) — Tag `qrcode-multi-scanner-web-v1.0.0`
 
@@ -175,9 +180,10 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 ## qrcode-transfer-web
 
-**大容量二维码文本传输工具 · Web 单文件版** — 本地智能压缩与会话分片的二维码生成端，支持旧版兼容模式、循环播放与完全离线单文件 HTML
+**大容量二维码文本传输工具（Web 生成端）** — 本地智能压缩与会话分片的二维码生成端，支持旧版兼容模式、循环播放与完全离线单文件 HTML
 
 - 支持平台：Web（单文件 HTML）
+- [在线使用](https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/)
 - 最新稳定版本：[v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0)（发布于 2027-01-01）
 - 最新预发布版本：无
 - 文档：[qrcode-transfer-web/README.md](../qrcode-transfer-web/README.md)

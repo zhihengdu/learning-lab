@@ -1,0 +1,300 @@
+{
+  "checkedAt": "2027-01-02T02:47:14.058Z",
+  "url": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+  "metadata": [
+    {
+      "engine": "chromium",
+      "version": {
+        "appVersion": "1.2.1",
+        "buildId": "1.2.1-e6745233-285682ddd4",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+        "builtAt": "2027-01-02T02:42:34.442Z"
+      },
+      "cacheControl": "max-age=600",
+      "etag": "\"6b3864f5-fe\"",
+      "scope": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+      "sw": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/sw.js",
+      "manifest": {
+        "name": "二维码扫描工具",
+        "short_name": "扫码工具",
+        "description": "完全离线的二维码数据接收工具，兼容 large-qrcode-transfer / qrcode-transfer-web 生成的二维码",
+        "lang": "zh-CN",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "any",
+        "background_color": "#0b1220",
+        "theme_color": "#0f172a",
+        "icons": [
+          {
+            "src": "./icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "./icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          }
+        ]
+      },
+      "runtime": {
+        "appVersion": "1.2.1",
+        "buildId": "1.2.1-e6745233-285682ddd4",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+        "builtAt": "2027-01-02T02:42:34.442Z"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": {
+        "appVersion": "1.2.1",
+        "buildId": "1.2.1-e6745233-285682ddd4",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+        "builtAt": "2027-01-02T02:42:34.442Z"
+      },
+      "cacheControl": "max-age=600",
+      "etag": "\"6b3864f5-fe\"",
+      "scope": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+      "sw": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/sw.js",
+      "manifest": {
+        "name": "二维码扫描工具",
+        "short_name": "扫码工具",
+        "description": "完全离线的二维码数据接收工具，兼容 large-qrcode-transfer / qrcode-transfer-web 生成的二维码",
+        "lang": "zh-CN",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "any",
+        "background_color": "#0b1220",
+        "theme_color": "#0f172a",
+        "icons": [
+          {
+            "src": "./icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "./icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          }
+        ]
+      },
+      "runtime": {
+        "appVersion": "1.2.1",
+        "buildId": "1.2.1-e6745233-285682ddd4",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+        "builtAt": "2027-01-02T02:42:34.442Z"
+      }
+    }
+  ],
+  "passed": 45,
+  "failed": 0,
+  "records": [
+    {
+      "name": "chromium public version/JS/Build ID actual match",
+      "ok": true
+    },
+    {
+      "name": "chromium public commit matches deployed target",
+      "ok": true
+    },
+    {
+      "name": "chromium public SW/manifest existing installation scope",
+      "ok": true
+    },
+    {
+      "name": "chromium diagnostics images and original text",
+      "ok": true
+    },
+    {
+      "name": "chromium real network latest-build result",
+      "ok": true
+    },
+    {
+      "name": "chromium public self-test 8 checks",
+      "ok": true
+    },
+    {
+      "name": "chromium public actual PNG A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public original copy A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public original export A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public actual PNG B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public original copy B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public original export B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public actual PNG C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public original copy C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public original export C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "chromium public actual PNG D-plain",
+      "ok": true
+    },
+    {
+      "name": "chromium public original copy D-plain",
+      "ok": true
+    },
+    {
+      "name": "chromium public original export D-plain",
+      "ok": true
+    },
+    {
+      "name": "chromium public actual PNG E-json-gzip",
+      "ok": true
+    },
+    {
+      "name": "chromium public original copy E-json-gzip",
+      "ok": true
+    },
+    {
+      "name": "chromium public original export E-json-gzip",
+      "ok": true
+    },
+    {
+      "name": "chromium public offline restart and compressed PNG",
+      "ok": true
+    },
+    {
+      "name": "chromium public no script or HTTP errors",
+      "ok": true
+    },
+    {
+      "name": "webkit public version/JS/Build ID actual match",
+      "ok": true
+    },
+    {
+      "name": "webkit public commit matches deployed target",
+      "ok": true
+    },
+    {
+      "name": "webkit public SW/manifest existing installation scope",
+      "ok": true
+    },
+    {
+      "name": "webkit diagnostics images and original text",
+      "ok": true
+    },
+    {
+      "name": "webkit real network latest-build result",
+      "ok": true
+    },
+    {
+      "name": "webkit public self-test 8 checks",
+      "ok": true
+    },
+    {
+      "name": "webkit public actual PNG A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public original copy A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public original export A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public actual PNG B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public original copy B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public original export B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public actual PNG C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public original copy C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public original export C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "webkit public actual PNG D-plain",
+      "ok": true
+    },
+    {
+      "name": "webkit public original copy D-plain",
+      "ok": true
+    },
+    {
+      "name": "webkit public original export D-plain",
+      "ok": true
+    },
+    {
+      "name": "webkit public actual PNG E-json-gzip",
+      "ok": true
+    },
+    {
+      "name": "webkit public original copy E-json-gzip",
+      "ok": true
+    },
+    {
+      "name": "webkit public original export E-json-gzip",
+      "ok": true
+    },
+    {
+      "name": "webkit public no script or HTTP errors",
+      "ok": true
+    }
+  ]
+}

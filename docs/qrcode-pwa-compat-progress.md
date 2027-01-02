@@ -37,10 +37,10 @@
 - [x] 阶段一仓库、历史、Release、Pages 真实性核实。
 - [x] 阶段二锁定已发布 QRT/1。
 - [x] 阶段三下载旧附件、真实 QR 及旧安装复现；双引擎171观察已归档 pwa-reproduction.json。
-- [x] 阶段四至九最小修复、自动更新、版本 UI、自检、生成端复核（最终回归进行中）。
+- [x] 阶段四至九最小修复、自动更新、版本 UI、自检、生成端复核（最终回归通过）。
 - [x] 阶段十至十一新增及保留测试、正式构建、产物校验。
-- [ ] 阶段十二远端CI（工作流已扩展，本地通过，待推送运行）。
-- [ ] 阶段十三至十六提交、推送、部署、公开功能验证、Release 与索引。
+- [x] 阶段十二远端 CI，最终运行 53237261047 成功。
+- [x] 阶段十三至十六提交、推送、部署、公开功能验证、Release 与索引。
 
 ## 测试命令与真实结果
 
@@ -53,7 +53,7 @@
 
 ## CI / Pages / Release
 
-本轮源码已提交并推送，CI验证中；尚未部署或发布新Release。
+最终发布结果见[交付报告](qrcode-web-reports/pwa-delivery.md)和本文末尾。以下保留首次推送时的过程记录。
 
 ### 阶段十三 Git 实况
 
@@ -61,7 +61,7 @@
 - 原master以ff-only合入；原工作区35项未提交状态完全相同，git diff --binary SHA256前后均80ab776a8ba09d806e552ff677db2b4024df5b7b1dd1c37b0d18388dc92f745d。
 - 初次HTTPS push被GitHub拒绝：OAuth缺workflow scope（未推送成功）。按已有SSH认证改用单次git URL重写正常push；未force、未修改凭据或全局remote设置。SSH push成功，origin/master已前进到d4831d1。Actions 53227413760运行中，完整测试后才可deploy。
 
-## 阶段四至九进展（尚未发布）
+## 阶段四至九进展（首次推送前）
 
 - 统一 handleDecoded，摄像头/图片共同经过 ScanSession；协议单帧调用会话恢复值，错误禁用复制；多帧先 accept 再自动连续，保留第一帧。普通文本原操作保留，不二次解析恢复原文。会话拒绝/冲突不借用其他旧任务的结果。
 - 新增版本 UI、真实构建元数据和version.json、自检8项、脱敏诊断。版本升1.2.1；生成端协议/统计/默认压缩已实测正常，不改其运行代码，不发布无实际修改的1.1.1。
@@ -95,3 +95,11 @@
 - 独立复现另一个问题。新版本等待接收结束时重开旧窗口，旧控制器处理 READY 会把同前缀的候选缓存当成历史缓存清掉。增加安装和等待阶段保护，回归覆盖重开后保存结果再切换。修复 diagnostics/ 离线路径，补测原文。双引擎升级专项 54 项通过。
 - 首次联网实测公开版本仍为 1.2.0，已将公开站点的旧 SW 与缓存保存在独立持久化 Chrome 配置中。Pages 为 workflow，原 deployment 9005834091 对应 8dbddd6。无 1.2.1 Tag 或 Release。沿用 deploy-pages.yml 的 master 路径触发、手动入口、verify 前置与 deploy 专用权限。统一测试流程里的构建时间，校验 Pages、ZIP、单文件的构建信息和检出 SHA。仓库历史 dist 不能用作发布来源。
 - 两端 npm ci 使用锁定依赖，Playwright Chromium 1134 / WebKit 2070。macOS 完整回归 [24 阶段 706 通过，0 失败，0 跳过](qrcode-web-reports/pwa-local-1.2.1.json)，含图像 249、升级 54、产物审计 38、打包 8 + 20。复用已验 SHA 的历史附件与 16 组 PNG。跨端 64 项结束后系统 Chrome 的孤立 crashpad 占用输出管道，核对 lsof 后只结束了这次测试的辅助进程；测试自身正常退出 0。未动用户浏览器。
+
+## 2027-01-02 最终发布与交接
+
+- master 修复提交 e6745233139dc20d1b8bfab0955707c0c4099351。[运行 53237261047](https://github.com/zhihengdu/learning-lab/actions/runs/53237261047) verify 4m30s、deploy 13s，均成功。24 阶段 722 通过，0 失败、0 跳过。deployment 9016626151，Pages 1.2.1，Build ID 1.2.1-e6745233-285682ddd4。
+- 公开站点双引擎 45 项通过。保留 1.2.0 公开旧缓存迁移、线上生成二维码与新版恢复另行通过。13 项诊断文件与仓库字节一致。未使用真机。
+- 正式 qrcode-multi-scanner-web-v1.2.1 Tag 已解析到上述提交，非草稿、非预发布。草稿核验后公开，三个附件二次下载与 CI 一致，正式 HTML 和 ZIP 再测 20 项通过。[证据](qrcode-web-reports/pwa-release-1.2.1.json)。
+- 两端 README 随功能提交发布。根 README、下载中心、发布规范和配置另作纯文档与索引提交，update-release-index.py --check 通过。无需为索引重新构建 PWA。
+- 发布 Tag 同时触发了无关的 [fmac-front CI](https://github.com/zhihengdu/learning-lab/actions/runs/53238020046)，其 Prettier 检查指出 framework-migration-plan.md 格式问题。此工作流不参与二维码发布，按范围未改动该项目及其工作流。

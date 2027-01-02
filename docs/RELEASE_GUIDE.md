@@ -15,7 +15,7 @@
 - `router-title-jump-v1.2.0`
 - `instagram-downloader-v1.2.0`
 - `api-debug-toolkit-v1.1.0`
-- `qrcode-multi-scanner-web-v1.1.0`
+- `qrcode-multi-scanner-web-v1.2.1`
 
 历史 Tag（如 `v0.1.0`、`v0.2.0`、`v1.0.0`、`v1.0.0-web`、`v1.0.4-android`）保持不变。
 
@@ -54,10 +54,10 @@
 | `router-title-jump` | Router Title Jump | 否 |
 | `api-debug-toolkit` | API Debug Toolkit | 否 |
 | `vue-impact` | Vue Impact | 否 |
-| `qrcode-multi-scanner-web` | 二维码数据接收端 | 是（Web） |
+| `qrcode-multi-scanner-web` | 二维码数据接收端（Web/PWA） | 是（Web/PWA） |
 | `qrcode-multi-scanner` | 二维码扫描器 | 是（Android） |
 | `large-qrcode-transfer` | 大容量二维码文本传输工具 | 否 |
-| `qrcode-transfer-web` | 大容量二维码文本传输工具 · Web 单文件版 | 是（Web） |
+| `qrcode-transfer-web` | 大容量二维码文本传输工具（Web 生成端） | 否 |
 | `instagram-downloader` | Instagram Downloader | 是（macOS） |
 | `cocos-big-watermelon` | 合成大西瓜 | 是（Android） |
 
@@ -149,3 +149,10 @@ python3 scripts/update-release-index.py --check
 - 保留原始 Release、Tag 与全部附件，不删除、不拆分、不重新上传。
 - 在 Release 正文与 `docs/RELEASES.md` 中按实际归属项目分组记录。
 - 历史 Tag 保持不变；自后续版本起，每个子项目的一个版本对应一个独立 Release。
+
+## 9. 二维码 Web/PWA 发布验收
+
+1. 从默认分支的 [Pages 工作流](https://github.com/zhihengdu/learning-lab/actions/workflows/deploy-pages.yml) 选择目标 SHA，确认 verify、deploy 均成功。核对[在线版本](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/version.json)和实际部署的 SHA。客户端运行时、线上元数据及同次 CI 的接收端 ZIP 与单文件须共享 Build ID。仓库中提前生成的 dist 和本地单文件副本不能用于正式发布。
+2. 运行 `node scripts/prepare-qrcode-compat.mjs`，再以 `QR_EXPECT_COMMIT=<部署 SHA>` 运行 `node qrcode-multi-scanner-web/tests/e2e/public-pwa.mjs`，核验公开站点、历史二维码、诊断样例与离线恢复。手机安装使用 [Pages 扫码入口](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)，[安装与升级说明](../qrcode-multi-scanner-web/README.md#手机安装与升级)适用于主屏幕 PWA。
+3. 将同一运行的 qrcode-web-release 下载至独立目录。运行 `node scripts/verify-qrcode-release.mjs <目录>` 和 `node scripts/verify-qrcode-pwa-release.mjs <目录>/qrcode-multi-scanner-web`。核对 SHA256 和版本后仅发布有变更的项目。将 Tag 指向已部署提交，草稿经附件核对后再公开。
+4. 公开后重新下载三个附件，逐字节比较 CI 文件，复跑接收端产物测试，最后登记 Tag、附件和在线入口，刷新索引并执行 `python3 scripts/update-release-index.py --check`。
