@@ -1,14 +1,17 @@
 # Learning Lab
 
-由 `weicheng` 维护的学习与实践项目集合，采用 Monorepo 结构。仓库包含各类独立子项目：开发辅助工具、二维码与数据传输工具、桌面效率工具、游戏、前端组件实践、后端与运维以及实验性练习。每个子项目独立维护版本号、技术栈与发布产物。
+这里收录了我在开发和日常使用中做的小工具。可以用二维码在两台设备之间传文本，也可以从一个页面标题定位源码，或从一行改动追踪需要回归的页面。
 
-[![License](https://img.shields.io/github/license/zhihengdu/learning-lab)](LICENSE)
-[![下载中心](https://img.shields.io/badge/Downloads-by_project-blue)](docs/RELEASES.md)
-[![Last commit](https://img.shields.io/github/last-commit/zhihengdu/learning-lab/master)](https://github.com/zhihengdu/learning-lab/commits/master)
+**[生成二维码](https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/)** · **[扫码接收](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)** · [产品截图](#产品截图) · [最新下载](#最新版本与下载) · [所有项目](#项目列表) · [许可证](#许可证)
 
 ## 二维码传输
 
-在发送设备粘贴文本并生成二维码，在接收设备扫码或导入图片。默认模式下多张二维码可乱序扫描，收齐后自动解压并校验原文。Web 发送端和接收端各保留最新正式版下载。
+在电脑上打开发送端，在手机上打开接收端。文本在本地处理，默认模式下多张码可以乱序扫描，收齐后自动还原。点击图片看大图，点击表头打开对应 Release。
+
+| [发送端 · Web](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0) | [接收端 · Web / PWA](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.2) |
+| --- | --- |
+| [![生成端将骑行计划压缩为单张二维码](https://github.com/user-attachments/assets/bf1d620a-403d-4060-9f06-fdbab5083559)](https://github.com/user-attachments/assets/bf1d620a-403d-4060-9f06-fdbab5083559) | [![扫码结果显示同一份骑行计划，协议为 QRT/1 raw DEFLATE](https://github.com/user-attachments/assets/40f467c9-df57-454e-b30f-604510f9eede)](https://github.com/user-attachments/assets/40f467c9-df57-454e-b30f-604510f9eede) |
+| 粘贴文本，生成二维码。图中 224 字节的计划经压缩后装进一张码。 | 扫描或导入发送端导出的 PNG，校验通过后即可复制原文。 |
 
 <!-- AUTO:QR:START -->
 | 用途 | 在线使用 | 最新稳定版 | 离线文件与校验 |
@@ -23,16 +26,45 @@
 
 [安装与升级](qrcode-multi-scanner-web/README.md#手机安装与升级) · [测试二维码与对照原文](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/) · [传输协议](docs/qrcode-web-protocol.md) · [容量实测](docs/qrcode-web-reports/benchmark.md)
 
-## 快速导航
+## 产品截图
 
-- [最新版本与下载](#最新版本与下载)
-- [项目列表](#项目列表)
-- [版本下载中心](docs/RELEASES.md)
-- [全部历史版本](https://github.com/zhihengdu/learning-lab/releases)
-- [发布与维护规范](docs/RELEASE_GUIDE.md)
-- [仓库结构](#仓库结构)
-- [项目维护说明](#项目维护说明)
-- [许可证](#许可证)
+### 从路由找到代码，从代码找到页面
+
+| [Router Title Jump · VS Code](https://github.com/zhihengdu/learning-lab/releases/tag/router-title-jump-v1.1.0) | [Vue Impact · VS Code](https://github.com/zhihengdu/learning-lab/releases/tag/v0.2.0) |
+| --- | --- |
+| [![按订单搜索到订单管理、退款、详情等页面](https://github.com/user-attachments/assets/862555ca-4d8e-4b9e-9f9e-0da60e5d256c)](https://github.com/user-attachments/assets/862555ca-4d8e-4b9e-9f9e-0da60e5d256c) | [![分析 PriceTag.vue 得到五个受影响路由](https://github.com/user-attachments/assets/a55b3e74-7983-4c5f-810e-e143b882c283)](https://github.com/user-attachments/assets/a55b3e74-7983-4c5f-810e-e143b882c283) |
+| 只记得页面叫「订单」？输入中文、拼音或首字母，从候选项跳到 Vue 文件。 | 改了价格组件，插件列出依赖它的 5 个页面，并可复制回归范围。 |
+
+### 接口联调与批量下载
+
+| [API Debug Toolkit · Windows](https://github.com/zhihengdu/learning-lab/releases/tag/api-debug-toolkit-v1.0.0) | [Instagram Downloader · macOS](https://github.com/zhihengdu/learning-lab/releases/tag/instagram-downloader-v1.1.0) |
+| --- | --- |
+| [![接口联调看板按卡片展示负责人、请求和处理状态](https://github.com/user-attachments/assets/e77a12f3-154a-4557-8a13-192f88f8f9aa)](https://github.com/user-attachments/assets/e77a12f3-154a-4557-8a13-192f88f8f9aa) | [![帖子链接进入 macOS 应用下载队列](https://github.com/user-attachments/assets/d6f3a56c-5fc4-449f-bbee-0f19794f1709)](https://github.com/user-attachments/assets/d6f3a56c-5fc4-449f-bbee-0f19794f1709) |
+| 把接口报错分给负责人，复测时可直接查看请求参数和修复状态。 | 把有权下载的帖子链接分行粘贴，统一选择保存目录，在队列中查看进度。 |
+
+### Android 扫码与小游戏
+
+| [二维码扫描器 · Android](https://github.com/zhihengdu/learning-lab/releases/tag/v0.1.0) | [合成大西瓜 · Android](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.4-android) |
+| --- | --- |
+| [![Android 原生扫描器主页和普通文本扫码结果](https://github.com/user-attachments/assets/82bd9278-5406-4236-969d-186d72853863)](https://github.com/user-attachments/assets/82bd9278-5406-4236-969d-186d72853863) | [![合成大西瓜开始页及投放水果后的游戏画面](https://github.com/user-attachments/assets/06f49afd-5cbe-4f02-87e1-f1f9d34ff288)](https://github.com/user-attachments/assets/06f49afd-5cbe-4f02-87e1-f1f9d34ff288) |
+| 调试版 APK 支持单张扫描和按序拼接。接收智能压缩码请用上方 Web 接收端。 | 拖动瞄准，松手投放，让同类水果合并。一般安装选 release APK，调试选 debug APK。 |
+
+### 历史混合发布
+
+| [大容量二维码文本传输工具 · Electron](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0) | [Router Title Jump · VS Code v1.0.0](https://github.com/zhihengdu/learning-lab/releases/tag/v1.0.0) |
+| --- | --- |
+| [![桌面工具把长文本拆为四张码，并提供播放控制](https://github.com/user-attachments/assets/18d00840-d5eb-4f88-acdf-a42624cbdce2)](https://github.com/user-attachments/assets/18d00840-d5eb-4f88-acdf-a42624cbdce2) | [![早期 VSIX 按路由标题检索页面](https://github.com/user-attachments/assets/4a72af18-e1bd-4b47-b071-5ec5c8dd46ae)](https://github.com/user-attachments/assets/4a72af18-e1bd-4b47-b071-5ec5c8dd46ae) |
+| 左侧调整播放速度，右侧逐张展示。Windows 选 EXE，Apple Silicon Mac 选 DMG 或 ZIP。 | 同一次发布中的 VSIX 是早期插件。新安装请选上方的 [v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/router-title-jump-v1.1.0)。 |
+
+<details>
+<summary>截图环境与示例数据</summary>
+
+- Web 两端使用发布版 HTML 和 PWA，示例为同一份骑行计划。HTML 与 ZIP 等同一界面的不同打包格式共用一张展示图。
+- VS Code 画面来自对应版本的 VSIX，使用示例商城项目。Android 画面来自模拟器，原生扫描器使用受控相机输入，游戏展示 release 版。
+- API Debug Toolkit 展示发布版前端与模拟接口数据，Electron 展示桌面渲染界面。Instagram Downloader 使用发布版 SwiftUI 视图和示例队列，未实际下载媒体。
+- 校验文件用于核对下载内容。各版本的完整文件名、大小和用途见[版本下载中心](docs/RELEASES.md)。
+
+</details>
 
 ## 最新版本与下载
 
@@ -122,44 +154,13 @@
 | [deepjavascript](deepjavascript/) | 深入 JavaScript / 网络 / 前端设计学习笔记 | 文档 | — | [源码](deepjavascript/) | [文档](deepjavascript/README.md) |
 <!-- AUTO:PROJECTS:END -->
 
-## 仓库结构
-
-```text
-learning-lab/
-├── router-title-jump/          # 开发辅助工具：VS Code 路由标题跳转插件
-├── api-debug-toolkit/          # 开发辅助工具：API 接口联调工具集
-├── vue-impact/                 # 开发辅助工具：Vue 路由级代码影响分析
-├── qrcode-multi-scanner-web/   # 二维码工具：Web 离线数据接收端
-├── qrcode-multi-scanner/       # 二维码工具：Android 扫码接收端
-├── large-qrcode-transfer/      # 二维码工具：Electron 大容量文本传输
-├── qrcode-transfer-web/        # 二维码工具：Web 单文件生成端
-├── instagram-downloader/       # 桌面效率：macOS Instagram 下载工具
-├── cocos-big-watermelon/       # 游戏：合成大西瓜（含 Android 版）
-├── fmac-front/                 # 前端工程：企业级微前端平台
-├── fmac-front-main/            # 前端工程：微前端主应用基座与演示子应用
-├── front-vue-study/            # 前端工程：vue-pure-admin 学习项目
-├── vueandreactcomponent/       # 前端工程：Vue 2 + Element UI 业务模拟
-├── component-lab/              # 前端工程：跨框架组件实验
-├── react-admin-antd-node/      # 全栈工程：React + Koa + MySQL 管理后台
-├── nginxManagement/            # 后端与运维：Nginx 可视化管理
-├── java/ mybatis-study/ reactor-programming/  # 后端学习练习
-├── esp32-km-switch/            # 实验性项目：ESP32-S3 键鼠切换固件
-├── tracekeep-android/          # 实验性项目：Android 本地取证工具
-├── novel-reader-android/       # 实验性项目：Android 小说阅读器（拾阅）
-├── my-electron-app/ rust_lib/ playwright_demo/ # 工具与语言练习
-├── agents_study/ awesome-ai-learning/ python-study/ deepjavascript/ # AI 与学习笔记
-├── docs/                       # 版本下载中心与发布规范
-├── scripts/                    # 发布索引维护脚本
-└── .github/workflows/          # 现有 CI / GitHub Pages 配置
-```
-
 ## 项目维护说明
 
-- 每个子项目独立维护版本号，不为整个仓库创建虚拟全局版本号。发布规范见 [docs/RELEASE_GUIDE.md](docs/RELEASE_GUIDE.md)。
-- 发布新版本后，执行 `python3 scripts/update-release-index.py` 自动刷新根目录 README 的项目表格与 [docs/RELEASES.md](docs/RELEASES.md)；脚本仅读取 GitHub Releases，不会修改远端数据。
-- 项目分类、展示名称与 Release 映射集中维护在 [docs/release-projects.json](docs/release-projects.json)。
-- 新增子项目时：创建目录与子项目 README，在 `docs/release-projects.json` 中登记分类、名称、平台与文档路径，然后重新运行索引脚本。
-- 欢迎提交 Issues 或 Pull Requests 修复问题、补充文档或新增子项目。
+各子项目独立维护版本和依赖。运行或贡献代码前，请先查看上表中对应项目的文档。
+
+- [版本下载中心](docs/RELEASES.md) · [所有 Release](https://github.com/zhihengdu/learning-lab/releases) · [发布规范](docs/RELEASE_GUIDE.md)
+- 新项目在 [项目配置](docs/release-projects.json) 登记，发布后运行 `python3 scripts/update-release-index.py` 刷新下载表和项目列表。截图位于自动生成区域之外，更新时请同步检查版本和画面。
+- [提交问题或建议](https://github.com/zhihengdu/learning-lab/issues) 时请注明项目、版本、平台和复现步骤，截图中请遮挡敏感信息。
 
 ## 许可证
 
