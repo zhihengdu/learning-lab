@@ -10,27 +10,27 @@
       "passed": 8,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 81
+      "elapsedMs": 65
     },
     {
       "name": "generator-unit",
       "command": "npm test",
       "cwd": "qrcode-transfer-web",
       "code": 0,
-      "passed": 0,
+      "passed": 76,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 1098
+      "elapsedMs": 998
     },
     {
       "name": "receiver-unit",
       "command": "npm test",
       "cwd": "qrcode-multi-scanner-web",
       "code": 0,
-      "passed": 0,
+      "passed": 53,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 188
+      "elapsedMs": 196
     },
     {
       "name": "generator-build",
@@ -40,7 +40,7 @@
       "passed": 0,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 1584
+      "elapsedMs": 582
     },
     {
       "name": "receiver-build",
@@ -50,7 +50,7 @@
       "passed": 0,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 962
+      "elapsedMs": 912
     },
     {
       "name": "artifact-audit",
@@ -70,7 +70,7 @@
       "passed": 23,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 8330
+      "elapsedMs": 3634
     },
     {
       "name": "receiver-image",
@@ -80,7 +80,7 @@
       "passed": 21,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 11124
+      "elapsedMs": 11045
     },
     {
       "name": "legacy-generator",
@@ -90,7 +90,7 @@
       "passed": 7,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 5286
+      "elapsedMs": 8821
     },
     {
       "name": "camera-simulation",
@@ -100,7 +100,7 @@
       "passed": 22,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 21394
+      "elapsedMs": 45390
     },
     {
       "name": "permission",
@@ -110,7 +110,7 @@
       "passed": 5,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 1164
+      "elapsedMs": 1090
     },
     {
       "name": "single-html",
@@ -120,7 +120,7 @@
       "passed": 9,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 5704
+      "elapsedMs": 5761
     },
     {
       "name": "offline-pwa",
@@ -130,7 +130,7 @@
       "passed": 14,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 5128
+      "elapsedMs": 5102
     },
     {
       "name": "compression-browsers",
@@ -140,27 +140,27 @@
       "passed": 64,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 38931
+      "elapsedMs": 39298
     },
     {
       "name": "pwa-compression-compat",
       "command": "node tests/e2e/pwa-compat.mjs",
       "cwd": "qrcode-multi-scanner-web",
       "code": 0,
-      "passed": 289,
+      "passed": 301,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 45626
+      "elapsedMs": 46534
     },
     {
       "name": "delivery-original-text",
       "command": "node tests/e2e/delivery.mjs",
       "cwd": "qrcode-multi-scanner-web",
       "code": 0,
-      "passed": 316,
+      "passed": 340,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 31554
+      "elapsedMs": 32244
     },
     {
       "name": "installed-pwa-upgrade",
@@ -170,7 +170,7 @@
       "passed": 68,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 20464
+      "elapsedMs": 20519
     },
     {
       "name": "benchmark",
@@ -180,7 +180,7 @@
       "passed": 0,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 2631
+      "elapsedMs": 2564
     },
     {
       "name": "pages-build",
@@ -190,7 +190,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 1342
+      "elapsedMs": 1253
     },
     {
       "name": "pages-offline",
@@ -200,7 +200,7 @@
       "passed": 14,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 2012
+      "elapsedMs": 2106
     },
     {
       "name": "pages-camera",
@@ -210,7 +210,7 @@
       "passed": 22,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 51037
+      "elapsedMs": 21915
     },
     {
       "name": "pages-update",
@@ -220,7 +220,7 @@
       "passed": 2,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 1560
+      "elapsedMs": 4751
     },
     {
       "name": "package",
@@ -230,7 +230,7 @@
       "passed": 0,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 181
+      "elapsedMs": 165
     },
     {
       "name": "packaged-validation",
@@ -240,7 +240,7 @@
       "passed": 8,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 5146
+      "elapsedMs": 1757
     },
     {
       "name": "packaged-pwa-compat",
@@ -250,10 +250,10 @@
       "passed": 20,
       "failed": 0,
       "skipped": 0,
-      "elapsedMs": 6791
+      "elapsedMs": 6700
     }
   ],
-  "passed": 951,
+  "passed": 1116,
   "failed": 0,
   "skipped": 0
 }

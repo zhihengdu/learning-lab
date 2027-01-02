@@ -32,8 +32,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 4.261,
-      "decompressionMs": 2.263,
+      "compressionMs": 4.385,
+      "decompressionMs": 2.284,
       "lossless": true
     },
     {
@@ -50,8 +50,8 @@
       "qrVersionMin": 10,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.816,
-      "decompressionMs": 2.134,
+      "compressionMs": 0.826,
+      "decompressionMs": 2.325,
       "lossless": true
     },
     {
@@ -68,8 +68,8 @@
       "qrVersionMin": 9,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 1.239,
-      "decompressionMs": 0.708,
+      "compressionMs": 1.34,
+      "decompressionMs": 0.779,
       "lossless": true
     },
     {
@@ -86,8 +86,8 @@
       "qrVersionMin": 21,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.295,
-      "decompressionMs": 0.746,
+      "compressionMs": 0.298,
+      "decompressionMs": 0.641,
       "lossless": true
     },
     {
@@ -105,7 +105,7 @@
       "qrVersionMax": 16,
       "ecc": "M",
       "compressionMs": 0.3,
-      "decompressionMs": 0.818,
+      "decompressionMs": 0.779,
       "lossless": true
     },
     {
@@ -122,8 +122,8 @@
       "qrVersionMin": 19,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.287,
-      "decompressionMs": 1.654,
+      "compressionMs": 0.284,
+      "decompressionMs": 2.033,
       "lossless": true
     },
     {
@@ -140,8 +140,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 12,
       "ecc": "M",
-      "compressionMs": 0.314,
-      "decompressionMs": 0.905,
+      "compressionMs": 0.286,
+      "decompressionMs": 0.617,
       "lossless": true
     },
     {
@@ -158,8 +158,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 2.487,
-      "decompressionMs": 3.976,
+      "compressionMs": 2.739,
+      "decompressionMs": 4.361,
       "lossless": true
     }
   ]

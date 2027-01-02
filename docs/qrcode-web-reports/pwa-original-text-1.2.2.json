@@ -1,6 +1,6 @@
 {
   "phoneTested": false,
-  "passed": 316,
+  "passed": 340,
   "failed": 0,
   "skipped": 0,
   "records": [
@@ -593,6 +593,36 @@
       "ok": true
     },
     {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain final text",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
       "id": "A12",
       "engine": "chromium",
       "name": "E-json-gzip final text",
@@ -692,6 +722,48 @@
       "id": "A20",
       "engine": "chromium",
       "name": "C-uncompressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain final text",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D2-plain no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "D2-plain clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "D2-plain one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "chromium",
+      "name": "D2-plain TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "chromium",
+      "name": "D2-plain actual share file bytes",
       "ok": true
     },
     {
@@ -1541,6 +1613,36 @@
       "ok": true
     },
     {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain final text",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
       "id": "A12",
       "engine": "webkit",
       "name": "E-json-gzip final text",
@@ -1640,6 +1742,48 @@
       "id": "A20",
       "engine": "webkit",
       "name": "C-uncompressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain final text",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D2-plain no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "D2-plain clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "D2-plain one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "webkit",
+      "name": "D2-plain TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "webkit",
+      "name": "D2-plain actual share file bytes",
       "ok": true
     },
     {

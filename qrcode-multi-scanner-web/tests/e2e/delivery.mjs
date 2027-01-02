@@ -71,6 +71,12 @@ try {
       await page.click('#btn-confirm-cancel')
       await equalResult(page, second, engine, 'A18')
       await outputs(page, second, engine)
+      await page.goto(service.origin)
+      await importImages(page, items.find(f => f.name === 'D-plain'))
+      const plainSecond = items.find(f => f.name === 'D2-plain')
+      await importImages(page, plainSecond)
+      await equalResult(page, plainSecond, engine, 'A11')
+      await outputs(page, plainSecond, engine)
       // Reproduce the published 1.2.1 capacity bug exclusively via image UI.
       await page.goto(service.origin)
       for (const item of items.filter(f => f.files.length === 1 && !f.legacy).slice(0, 4)) {

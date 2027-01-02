@@ -48,10 +48,10 @@ for(const [name,dir,[cmd,...args]] of jobs) {
     child.on('close',code=>{clearTimeout(timeout);resolve({code,log})})
   })
   await fs.writeFile(path.join(reports,name+'.log'),log)
-  const tap=log.match(/^# pass (\d+)/m)
+  const tap=log.match(/^(?:#|ℹ) pass (\d+)/m)
   const passed=tap?Number(tap[1]):(log.match(/^\s*PASS(?:\s|$)/gm)||[]).length
-  const failedTap=log.match(/^# fail (\d+)/m)
-  const skippedTap=log.match(/^# skipped (\d+)/m)
+  const failedTap=log.match(/^(?:#|ℹ) fail (\d+)/m)
+  const skippedTap=log.match(/^(?:#|ℹ) skipped (\d+)/m)
   const failed=failedTap?Number(failedTap[1]):code!==0?Math.max(1,(log.match(/^\s*FAIL(?:\s|$)/gm)||[]).length):0
   const skipped=skippedTap?Number(skippedTap[1]):0
   summary.jobs.push({name,command:[cmd,...args].join(' '),cwd:dir,code,passed,failed,skipped,elapsedMs:Date.now()-started})

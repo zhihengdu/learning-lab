@@ -50,8 +50,8 @@
 
 ## 三、测试结果
 
-- 完整本地回归：25 阶段，951 通过、0 失败、0 跳过，Node 24.20.0 / macOS。证据 pwa-local-1.2.2.json。
-- 独立原文回归：316 检查通过，双引擎真实 PNG → 正式图片入口、真实视频帧 → 摄像头入口，检查最终字符串与 UTF-8 字节、剪贴板参数、TXT 实际字节、分享文件参数。含任务上限、多任务和取消分享。证据 pwa-original-text-1.2.2.json。
+- 完整本地回归：25 阶段，1,116 通过、0 失败、0 跳过，Node 24.20.0 / macOS。证据 pwa-local-1.2.2.json。
+- 独立原文回归：340 检查通过，双引擎真实 PNG → 正式图片入口、真实视频帧 → 摄像头入口，检查最终字符串与 UTF-8 字节、剪贴板参数、TXT 实际字节、分享文件参数。含任务上限、多任务、连续导入不同普通码和取消分享。证据 pwa-original-text-1.2.2.json。
 - PWA 升级专项：68 检查通过，真实 1.0.0 / 1.2.0 / 1.2.1 原地升级、后续构建、多窗口、下载失败回退、待激活缓存保护、前台节流、离线恢复。证据 pwa-upgrade-1.2.2.json。
 - 正式基线为观测记录，保留预期历史失败，不将其计作新版通过或伪造成手机复现。证据 pwa-baseline-1.2.2.json。
 - Ego 可用，已使用正式线上生成端导出真实 PNG 并在正式接收端恢复；保留原 1.2.1 SW/Cache Storage 窗口用于真实站点更新核对。
@@ -70,11 +70,14 @@ A30/A31 下载 HTML/PWA ZIP 实际运行由 verify-qrcode-pwa-release.mjs 验证
 ## 四、GitHub 交付状态
 
 - 默认分支：master，仓库 zhihengdu/learning-lab。
-- 发布功能 SHA、Push、Actions Run ID、Pages 实际版本/Build ID、Release Tag/URL 和实际附件 SHA256：等待本轮真实 CI 与部署后填入。
+- 功能修复提交：0a59704b6d2b0e2b50a9cd5860c240b06e36753a。历史说明修正提交：f67568b20c56f2bb83494ea85c68c6657c5b1e4b。此前两次均正常快进合入 master、SSH Push 成功并核对远程 SHA，没有 force push。普通图片组合修正的目标提交待本次提交后记录。
+- 发布前两次流水线主动取消：53245465509 用于修正历史版本文案，53246003965 的 verify 已成功但在部署前补到普通图片组合回归而停止，均未发布 1.2.2。最终状态、Pages 实际版本/Build ID、Release 与附件 SHA256 在下方补齐。
+- 修改 fmac-front 工作流本身使其正常触发一次 [53245465564](https://github.com/zhihengdu/learning-lab/actions/runs/53245465564)，既有 framework-migration-plan.md 格式检查失败；checkout/setup-node、依赖安装、架构守卫和 lint 均成功。此历史格式债务未修改，不属于二维码门禁，二维码 Tag 已由 branches 过滤排除。
 - 安装入口：https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/
 - 生成端：https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/
 - 诊断样例：https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/
 - 原工作区存在阅读器等未提交改动，开发位于独立 worktree；未改动原生 Android 扫码器、Electron 传输工具或其他项目业务。
+- 原工作区未提交 diff SHA256 合并前后均为 80ab776a8ba09d806e552ff677db2b4024df5b7b1dd1c37b0d18388dc92f745d，状态指纹均为 32728bc75d9d763ceb0698e44fae0ab8033524d9c4400e85329dc0a53ae79b75。
 
 ## 五、历史 Release 整理
 
@@ -90,3 +93,7 @@ A30/A31 下载 HTML/PWA ZIP 实际运行由 verify-qrcode-pwa-release.mjs 验证
 2. 已安装用户从原图标联网启动，设置检查版本 1.2.2 和本报告最终 Build ID，等待离线资源就绪；先暂停扫码、保存任务，再安全应用更新。旧版 1.0.0/1.2.0 必要时关闭本项目全部窗口，等待浏览器自然激活后重开，不默认卸载或清空数据。
 3. 打开 diagnostics，默认单次模式先扫 A，再任意顺序扫 B 全部片；结果应与对照 TXT 完全一致，不能是 QRT:1、Base64URL 或单片载荷。复制和导出 TXT 对照原文。
 4. 如仍失败，设置 → 复制诊断信息；提供版本、Build ID、SW 状态、来源、分片、解压和校验结果。无需提供私人原文或完整二维码载荷。
+
+### 发布前新增回归处理
+
+新增两张不同普通文本图片连续导入时，未发布候选曾输出拼接值；新增真实 PNG 断言先实际失败。修正单次输出为本次原文，并保留图片写入历史连续会话；一度跳过会话的尝试由保留的旧测试检出，已修正，未删除或放宽断言。最终完整重跑为 1,116/0/0；另修正测试汇总器对 Node 24 汇总输出的计数（此前单位测试执行成功但未计入总数），本次数量增长不全代表新增测试。

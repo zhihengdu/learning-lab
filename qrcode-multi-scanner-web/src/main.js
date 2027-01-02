@@ -634,7 +634,7 @@ function sleep(ms) {
 
 function handleDecoded(rawText, source) {
   if (state.updateLocked) return
-  const received = state.receiver.receive(rawText, { source, singlePlain: state.mode === 'single' && source === 'camera' })
+  const received = state.receiver.receive(rawText, { source, singlePlain: state.mode === 'single' })
   const { parsed, protocol, accepted } = received
   state.lastError = received.error
   if (state.mode === 'single' && source === 'camera' && !protocol) {

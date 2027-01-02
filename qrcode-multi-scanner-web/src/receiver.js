@@ -20,7 +20,7 @@ export class ReceiveController {
     const parsed = parseQrPayload(rawScanText)
     const protocol = parsed.kind !== KIND_PLAIN
     let accepted, result, taskId = null, acceptance
-    if (!protocol && singlePlain) {
+    if (!protocol && singlePlain && source === 'camera') {
       accepted = true
       result = { ok: true, text: rawScanText, bytes: new TextEncoder().encode(rawScanText) }
       acceptance = { status: ACCEPT_ADDED }
@@ -29,6 +29,12 @@ export class ReceiveController {
       accepted = [ACCEPT_ADDED, ACCEPT_OTHER_TASK, ACCEPT_DUPLICATE].includes(acceptance.status)
       taskId = accepted ? acceptance.taskId : null
       result = taskId ? this.session.getResult(taskId) : { ok: false, error: acceptance.reason || parsed.error }
+    }
+    // Imported plain images also seed the legacy continuous task, so changing
+    // modes retains its first fragment. Single mode nevertheless displays only
+    // this QR's text, not the accumulated legacy task's concatenated result.
+    if (!protocol && singlePlain && accepted) {
+      result = { ok: true, text: rawScanText, bytes: new TextEncoder().encode(rawScanText) }
     }
     const progress = taskId ? this.session.getProgress(taskId) : null
     const error = parsed.error || (!accepted ? acceptance.reason : progress?.complete && !result.ok ? result.error : null)

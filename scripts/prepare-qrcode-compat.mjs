@@ -52,7 +52,7 @@ for (const [dir, tag, assets] of releases) {
   }
 }
 if (process.argv.includes('--download-only')) process.exit(0)
-if (fs.existsSync(path.join(fixturesDir, 'manifest.json')) && JSON.parse(fs.readFileSync(path.join(fixturesDir, 'manifest.json'))).fixtureVersion === 2) process.exit(0)
+if (fs.existsSync(path.join(fixturesDir, 'manifest.json')) && JSON.parse(fs.readFileSync(path.join(fixturesDir, 'manifest.json'))).fixtureVersion === 3) process.exit(0)
 fs.mkdirSync(fixturesDir, { recursive: true })
 let seed = 123456789
 const random = Array.from({ length: 5000 }, () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return String.fromCharCode(33 + (seed >>> 0) % 94) }).join('')
@@ -74,6 +74,7 @@ const cases = [
   { name: 'repeated', text: 'A'.repeat(20000), compression: 'd' },
   { name: 'random', text: random },
   { name: 'D-plain', text: '  历史纯文本 😀\r\nEND  ', legacy: true },
+  { name: 'D2-plain', text: '  第二张普通二维码 繁體🙂\n\tEND  ', legacy: true },
   { name: 'E-json-gzip', text: '  历史 JSON/GZIP 😀\r\n'.repeat(70), gzip: true },
   { name: 'protocol-looking-text', text: 'QRT:1|original text must never be parsed twice'.repeat(10) },
 ]
@@ -118,4 +119,4 @@ try {
     console.log('PASS published generator real PNG ' + item.name + ' (' + frames.length + ' frames)')
   }
 } finally { await browser.close() }
-fs.writeFileSync(path.join(fixturesDir, 'manifest.json'), JSON.stringify({ fixtureVersion: 2, generator: releases[0][1], cases }, null, 2) + '\n')
+fs.writeFileSync(path.join(fixturesDir, 'manifest.json'), JSON.stringify({ fixtureVersion: 3, generator: releases[0][1], cases }, null, 2) + '\n')
