@@ -877,3 +877,7 @@ input {
   text-align: center;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
+
+#build-id, #update-status { overflow-wrap: anywhere; }
+#protocol-test-result { white-space: pre-wrap; overflow-wrap: anywhere; }
+#version-title + p { margin-top: 0.5rem; }

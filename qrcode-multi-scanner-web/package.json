@@ -1,6 +1,6 @@
 {
   "name": "qrcode-multi-scanner-web",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "description": "完全离线的 Web 二维码数据接收端，兼容 large-qrcode-transfer / qrcode-transfer-web 生成的二维码",

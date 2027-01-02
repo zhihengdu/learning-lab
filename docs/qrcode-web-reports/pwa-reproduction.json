@@ -1,0 +1,1544 @@
+{
+  "checkedAt": "2027-01-02T00:40:13.565Z",
+  "records": [
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release HTML 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "chromium",
+      "target": "Release PWA 1.2.0",
+      "mode": "single-camera",
+      "code": "E13",
+      "firstFrameStored": false,
+      "paused": true,
+      "display": "QRT:1|"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "local baseline",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "public Pages",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "chromium",
+      "target": "cached PWA 1.0.0",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release HTML 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "Release PWA 1.2.0",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "local baseline",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.2.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "public Pages",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "A-single-compressed",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "B-multi-compressed",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "C-uncompressed",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "english",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "chinese",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "emoji",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "multiline",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "spaces",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "crlf",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "json",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "javascript",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "repeated",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "random",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "D-plain",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "E-json-gzip",
+      "mode": "continuous-images",
+      "ok": true,
+      "code": null,
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "protocol-looking-text",
+      "mode": "continuous-images",
+      "ok": false,
+      "code": "E02",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "webkit",
+      "target": "cached PWA 1.0.0",
+      "case": "B-multi-compressed",
+      "mode": "single-images",
+      "code": "E08/E13",
+      "received": "6",
+      "displayedProtocol": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Exact UTF-8 fixture bytes include intentional CRLF and trailing spaces.
+*.txt -text -diff

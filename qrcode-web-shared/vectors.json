@@ -35,5 +35,11 @@
       "uncompressedFrame": "QRT:1|0123456789abcdef|n|u|1|1|r|ecd39dd8|IOS9oOWlve-8jOS4lueVjPCfmIANCglFTkQg",
       "compressedFrame": "QRT:1|0123456789abcdef|d|u|1|1|r|ecd39dd8|ARsA5P8g5L2g5aW977yM5LiW55WM8J-YgA0KCUVORCA"
     }
-  ]
+  ],
+  "legacy": {
+    "oracle": "Node zlib.gzipSync level 6 + MD5(Base64)",
+    "text": " 你好，世界😀\r\n\tEND ",
+    "base64": "H4sIAAAAAAAAEwEbAOT/IOS9oOWlve+8jOS4lueVjPCfmIANCglFTkQg2J3T7BsAAAA=",
+    "md5": "a980bda6ef997633fb96658bc338e1f1"
+  }
 }

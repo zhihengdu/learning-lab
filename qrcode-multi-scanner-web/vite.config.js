@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import { buildInfo } from './scripts/build-info.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const wasmPath = path.resolve(root, 'node_modules/zxing-wasm/dist/reader/zxing_reader.wasm')
@@ -50,7 +51,7 @@ export { zxingWasmInline }
 
 export default defineConfig({
   base: './',
-  define: { __APP_VERSION__: JSON.stringify(JSON.parse(fs.readFileSync(path.join(root, 'package.json'))).version) },
+  define: { __APP_VERSION__: JSON.stringify(buildInfo.appVersion), __BUILD_INFO__: JSON.stringify(buildInfo) },
   plugins: [zxingWasmInline()],
   worker: {
     // Worker 是独立的子构建，虚拟的 wasm 内联模块需要在这里再登记一次。

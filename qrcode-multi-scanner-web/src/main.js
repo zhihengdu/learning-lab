@@ -1,5 +1,6 @@
 import { saveProgress, loadProgress, clearProgress } from './storage.js'
-import { setupOffline } from './offline.js'
+import { setupOffline, BUILD } from './offline.js'
+import { runProtocolSelfTest, protocolError } from './self-test.js'
 import './styles.css'
 import { CameraController, describeCameraError, listCameras } from './camera.js'
 import { Scanner } from './scanner.js'
@@ -149,6 +150,13 @@ function saveSettings() {
 
 const state = {
   mode: 'single',
+  updater: null,
+  updateLocked: false,
+  savedTasks: new Set(),
+  savedSingle: false,
+  lastError: null,
+  selfTest: null,
+  restorePending: false,
   settings: loadSettings(),
   camera: null,
   scanner: null,
@@ -323,6 +331,7 @@ async function initDecoder() {
 }
 
 async function startCamera() {
+  if (state.updateLocked) return
   if (state.cameraStarting) return
   state.cameraStarting = true
   showStageMessage('正在开启摄像头…', '请允许浏览器使用摄像头')
@@ -621,7 +630,10 @@ function sleep(ms) {
 // ---------------------------------------------------------------------------
 
 function handleDecoded(rawText, source) {
-  if (state.mode === 'single' && source === 'camera') {
+  if (state.updateLocked) return
+  const parsed = parseQrPayload(rawText)
+  const protocol = [KIND_FRAME, KIND_QRT].includes(parsed.kind)
+  if (state.mode === 'single' && source === 'camera' && !protocol) {
     setSingleResult(rawText)
     state.paused = true
     els.btnPause.textContent = '继续'
@@ -632,7 +644,22 @@ function handleDecoded(rawText, source) {
 
   // All sources deduplicate automatically; explicit append remains available for ambiguous legacy text.
   const result = state.session.accept(rawText)
+  // Keep the first fragment before changing modes. Camera and imported images
+  // use this same session/recovery path.
+  const accepted = [ACCEPT_ADDED, ACCEPT_OTHER_TASK, ACCEPT_DUPLICATE].includes(result.status)
+  if (state.mode === 'single' && protocol && accepted && !parsed.error && parsed.frame.total > 1) {
+    setMode('continuous')
+    setStatus('检测到多分片协议，已保留当前分片并自动连续接收')
+  }
   reactToAcceptResult(result, rawText, source)
+  if (parsed.error) state.lastError = { code: 'E03', stage: '协议字段检查' }
+  if (state.mode === 'single') {
+    setSingleResult(rawText, parsed, protocol ? (accepted && result.taskId ? state.session.getResult(result.taskId) : { ok: false, error: result.reason }) : null, accepted ? result.taskId : null)
+    if (source === 'camera') {
+      state.paused = true
+      els.btnPause.textContent = '继续'
+    }
+  }
 }
 
 function reactToAcceptResult(result, rawText, source = 'camera') {
@@ -657,8 +684,10 @@ function reactToAcceptResult(result, rawText, source = 'camera') {
     }
     setStatus(result.reason || '重复分片，已自动忽略')
   } else if (result.status === ACCEPT_INVALID) {
+    state.lastError = protocolError(result.reason)
     setStatus(`无效二维码：${result.reason || '无法识别'}`)
   } else if (result.status === ACCEPT_CONFLICT) {
+    state.lastError = { code: 'E04', stage: '会话与分片组装' }
     setStatus(result.reason || '分片冲突')
     toast(result.reason || '分片冲突')
   }
@@ -673,6 +702,7 @@ function reactToAcceptResult(result, rawText, source = 'camera') {
       els.resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     }
   } else if (result.recovery && result.recovery.status === RECOVERY_FAILED) {
+    state.lastError = protocolError(result.recovery.error)
     setStatus(`数据恢复失败：${result.recovery.error || '校验不通过'}`)
   }
 }
@@ -681,12 +711,14 @@ function reactToAcceptResult(result, rawText, source = 'camera') {
 // 单次结果
 // ---------------------------------------------------------------------------
 
-function setSingleResult(rawText) {
-  const parsed = parseQrPayload(rawText)
+function setSingleResult(rawText, parsed = parseQrPayload(rawText), recovered = null, taskId = null) {
   const bytes = new TextEncoder().encode(rawText).length
+  state.savedSingle = false
   state.singleResult = {
     rawText,
     parsed,
+    recovered,
+    taskId,
     bytes,
     at: new Date(),
   }
@@ -707,10 +739,14 @@ function renderSinglePanel() {
   addMeta(els.singleMeta, '接收时间', sr.at.toLocaleTimeString())
 
   els.singleExtra.textContent = ''
+  els.btnSingleCopy.disabled = false
   if ([KIND_FRAME, KIND_QRT].includes(sr.parsed.kind)) {
     const frame = sr.parsed.frame
     const err = sr.parsed.error
     if (err) {
+      els.singleContent.textContent = '协议数据无效，无法恢复原文。'
+      sr.copyText = null
+      els.btnSingleCopy.disabled = true
       els.singleMeta.innerHTML = ''
       addMeta(els.singleMeta, '协议帧', '字段不合法', 'bad')
       addMeta(els.singleMeta, '原因', err, 'bad')
@@ -718,17 +754,17 @@ function renderSinglePanel() {
       addMeta(els.singleMeta, '协议', sr.parsed.kind === KIND_QRT ? 'QRT/1 · ' + (frame.compression === 'd' ? 'raw DEFLATE' : '无压缩') : 'JSON 帧 v' + frame.version)
       addMeta(els.singleMeta, '分片', `${frame.index} / ${frame.total}`)
       if (frame.total === 1) {
-        // 单片即可恢复
-        const tmp = new ScanSession()
-        const res = tmp.accept(sr.rawText)
-        const out = tmp.getResult(res.taskId)
-        if (out.ok) {
+        const out = sr.recovered
+        if (out?.ok) {
           els.singleContent.textContent = out.text
           sr.copyText = out.text
           els.singleExtra.textContent = '单帧完整数据，已自动解码、解压并校验原文。'
           els.singleExtra.style.whiteSpace = 'pre-wrap'
         } else {
-          els.singleExtra.textContent = `恢复失败：${out.error || '未知原因'}`
+          els.singleContent.textContent = '数据恢复失败，未输出未经校验的内容。'
+          sr.copyText = null
+          els.btnSingleCopy.disabled = true
+          els.singleExtra.textContent = `恢复失败：${out?.error || '未知原因'}`
         }
       } else {
         els.singleExtra.textContent =
@@ -1004,6 +1040,7 @@ function currentResultText() {
 }
 
 async function saveTxt() {
+  const taskId = state.session.activeTaskId
   const text = currentResultText()
   if (text == null) {
     toast('还没有可保存的结果')
@@ -1012,25 +1049,31 @@ async function saveTxt() {
   const blob = textBlob(text)
   const name = txtFileName(new Date())
   await downloadBlob(blob, name)
+  markResultSaved(text, taskId)
   toast(`已保存：${name}`)
 }
 
 async function shareFile() {
+  const taskId = state.session.activeTaskId
   const text = currentResultText()
   if (text == null) return
   const blob = textBlob(text)
   const name = txtFileName(new Date())
   const ok = await shareBlob(blob, name)
+  if (ok) markResultSaved(text, taskId)
   if (!ok) {
     await downloadBlob(blob, name)
+    markResultSaved(text, taskId)
     toast('当前环境不支持系统分享，已改为下载')
   }
 }
 
 async function copyAll() {
+  const taskId = state.session.activeTaskId
   const text = currentResultText()
   if (text == null) return
   const ok = await copyText(text)
+  if (ok) markResultSaved(text, taskId)
   toast(ok ? '已复制全部内容' : '复制失败，请长按内容区手动复制')
 }
 
@@ -1043,6 +1086,7 @@ function setImageNote(text) {
 }
 
 async function handleImageFiles(fileList) {
+  if (state.updateLocked) return
   if (state.imageProcessing) {
     toast('正在处理上一批图片，请稍候')
     return
@@ -1074,17 +1118,13 @@ async function handleImageFiles(fileList) {
       if (decoded.text) {
         okCount += 1
         row.setStatus(`已识别：${decoded.text.length} 字符 (${Math.round(decoded.ms)}ms)`, 'ok')
-        // 图片识别结果加入当前连续任务；单次模式下同时展示单次结果。
-        // 重复图片也自动过滤；旧文本确实相同的新分片可通过显式追加按钮处理。
-        const acceptResult = state.session.accept(decoded.text)
-        reactToAcceptResult(acceptResult, decoded.text, 'image')
-        if (state.mode === 'single') {
-          setSingleResult(decoded.text)
-        }
+        handleDecoded(decoded.text, 'image')
       } else {
+        state.lastError = { code: 'E01', stage: '二维码图像识别' }
         row.setStatus('未识别到二维码', 'bad')
       }
     } catch (err) {
+      state.lastError = { code: 'E01', stage: '二维码图像识别' }
       row.setStatus(`识别失败：${err.message || err}`, 'bad')
     }
     // 让出主线程，保证界面在连续处理多张图片时仍可响应
@@ -1096,6 +1136,7 @@ async function handleImageFiles(fileList) {
   els.imageInput.value = ''
   setImageNote(`本地处理完成：成功 ${okCount} / ${files.length}`)
   if (state.mode === 'continuous') renderSession()
+  state.updater?.activityChanged()
 }
 
 function createImageRow(file) {
@@ -1225,7 +1266,10 @@ function bindEvents() {
   })
   els.btnSingleCopy.addEventListener('click', async () => {
     if (!state.singleResult) return
-    const ok = await copyText(state.singleResult.copyText ?? state.singleResult.rawText)
+    const sr = state.singleResult
+    if ([KIND_FRAME, KIND_QRT].includes(sr.parsed.kind) && sr.copyText == null) return
+    const ok = await copyText(sr.copyText ?? sr.rawText)
+    if (ok) { state.savedSingle = true; markResultSaved(sr.copyText ?? sr.rawText, sr.taskId) }
     toast(ok ? '已复制到剪贴板' : '复制失败，请手动选中复制')
   })
   els.btnSingleToContinuous.addEventListener('click', () => {
@@ -1329,8 +1373,59 @@ function persistProgress() {
 // 启动
 // ---------------------------------------------------------------------------
 
+function hasUpdateActivity() {
+  if (state.restorePending || state.cameraStarting || state.imageProcessing || state.confirmResolve) return true
+  if (state.cameraReady && !state.paused) return true
+  if (state.singleResult && !state.savedSingle) return true
+  return state.session.listTasks().some(task => {
+    if (task.kind === TASK_KIND_FRAME && task.recovery?.status !== RECOVERY_OK) return true
+    return !state.savedTasks.has(task.id + ':' + task.updates)
+  })
+}
+
+function markResultSaved(text, taskId) {
+  const task = taskId ? state.session.tasks.get(taskId) : null
+  const result = task ? state.session.getResult(taskId) : null
+  if (task && result.ok && result.text === text) state.savedTasks.add(task.id + ':' + task.updates)
+  if (state.singleResult && (state.singleResult.copyText ?? state.singleResult.rawText) === text) state.savedSingle = true
+  state.updater?.activityChanged()
+}
+
+function diagnostics() {
+  return {
+    appVersion: BUILD.appVersion, buildId: BUILD.buildId, commit: BUILD.commit,
+    userAgent: navigator.userAgent, standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+    protocolVersions: BUILD.protocolVersions, automaticDecompression: true,
+    serviceWorker: { controller: navigator.serviceWorker?.controller?.scriptURL || null, state: navigator.serviceWorker?.controller?.state || null },
+    offlineReady: state.updater?.info.offlineReady || false,
+    automaticUpdate: true, lastRemoteCheck: state.updater?.info.lastCheck || null,
+    lastError: state.lastError, selfTest: state.selfTest,
+  }
+}
+
+function bindVersionEvents() {
+  $('btn-check-update').addEventListener('click', () => state.updater?.check({ manual: true }))
+  $('btn-apply-update').addEventListener('click', async () => {
+    if (hasUpdateActivity()) {
+      toast('请先暂停扫码并复制/导出结果；未完成任务需继续接收或确认重置。', 5000)
+      return
+    }
+    await state.updater?.apply()
+  })
+  $('btn-protocol-test').addEventListener('click', () => {
+    state.selfTest = runProtocolSelfTest()
+    $('protocol-test-result').textContent = 'QRT/1 · v' + BUILD.appVersion + ' · ' + BUILD.buildId + '\n' + state.selfTest.results.map(r => (r.ok ? '通过 ' : '失败 ' + r.code + ' / ' + r.stage + ' ') + r.name).join('\n') + '\n不包含摄像头或真机测试。'
+  })
+  $('btn-copy-diagnostics').addEventListener('click', async () => toast(await copyText(JSON.stringify(diagnostics(), null, 2)) ? '已复制诊断信息（不含扫码内容）' : '诊断复制失败'))
+  document.addEventListener('click', event => {
+    if (state.updateLocked && event.target.closest('button, input, select')) { event.preventDefault(); event.stopImmediatePropagation() }
+    else setTimeout(() => state.updater?.activityChanged(), 0)
+  }, true)
+}
+
 function init() {
   bindEvents()
+  bindVersionEvents()
   setMode('single')
   renderSession()
   updateCameraControls()
@@ -1347,20 +1442,21 @@ function init() {
   showStageMessage('准备就绪', '点击下方按钮开启摄像头开始扫码。所有处理均在本机完成。', {
     start: true,
   })
-  setupOffline()
+  state.restorePending = state.settings.resume
+  state.updater = setupOffline({ isBusy: hasUpdateActivity, lock: value => { state.updateLocked = value } })
   if (state.settings.resume) loadProgress().then(snapshot => {
     if (snapshot && state.session.isEmpty()) {
       state.session.restore(snapshot)
       setMode('continuous'); renderSession()
       setStatus('已恢复 30 分钟内的未完成接收任务；可在设置中清除缓存')
     }
-  }).catch(error => toast(error.message))
+  }).catch(error => toast(error.message)).finally(() => { state.restorePending = false; state.updater?.activityChanged() })
 }
 
 if (typeof document !== 'undefined' && document.getElementById('app')) {
   init()
   // 供端到端验证脚本读取内部状态（不涉及任何网络能力）。
-  window.__qms = { state, session: state.session }
+  window.__qms = { state, session: state.session, build: BUILD, diagnostics, selfTest: runProtocolSelfTest }
 }
 
 // 供测试脚本导入

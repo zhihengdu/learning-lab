@@ -4,11 +4,12 @@ import path from 'node:path'
 import fs from 'node:fs/promises'
 import crypto from 'node:crypto'
 import { notices, inlineNotices } from '../../qrcode-web-shared/notices.mjs'
+import { buildInfo } from './build-info.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url)) + '/..'
 const pages = process.argv.includes('--pages')
 const project = 'qrcode-multi-scanner-web'
-const distDir = path.join(root, pages ? 'site/' + project : 'dist')
+const distDir = process.env.QR_BUILD_OUT || path.join(root, pages ? 'site/' + project : 'dist')
 const singleDir = path.join(root, 'dist-single')
 
 async function listFiles(dir, base = dir) {
@@ -30,9 +31,10 @@ async function buildStandard() {
 
   const license = await notices(root, ['pako', 'zxing-wasm'], true)
   await fs.writeFile(path.join(distDir, 'THIRD_PARTY_NOTICES.txt'), license)
+  await fs.writeFile(path.join(distDir, 'version.json'), JSON.stringify(buildInfo, null, 2) + '\n')
+  await fs.cp(path.join(root, '../qrcode-web-shared/compat-samples'), path.join(distDir, 'diagnostics'), { recursive: true, filter: source => path.basename(source) !== '.gitattributes' })
   const swPath = path.join(distDir, 'sw.js')
   const template = await fs.readFile(swPath, 'utf8')
-  const hash = crypto.createHash('sha256').update(template)
   const files = (await listFiles(distDir)).filter(f => f !== 'sw.js').sort()
   const wasm = await fs.readFile(path.join(root, 'node_modules/zxing-wasm/dist/reader/zxing_reader.wasm'))
   const resources = {}
@@ -47,11 +49,12 @@ async function buildStandard() {
   }
   if (!embedded || !files.some(f => f.endsWith('.css'))) throw new Error('缺少内联 WASM 或样式')
   const manifest = JSON.stringify(resources)
-  const buildId = hash.update(manifest).digest('hex').slice(0, 16)
-  const sw = template.replace('__PRECACHE__', manifest).replace('__BUILD_ID__', buildId)
+  const buildId = buildInfo.buildId
+  const sw = template.replace('__PRECACHE__', manifest).replace('__BUILD_ID__', buildId).replace('__BUILD_META__', JSON.stringify(buildInfo))
   if (!sw.includes(manifest) || !sw.includes(buildId)) throw new Error('预缓存注入失败')
   await fs.writeFile(swPath, sw)
   console.log('预缓存', files.length, '项，含内联 WASM', wasm.length, 'bytes', buildId)
+  if (process.env.QR_BUILD_OUT) return
   if (pages) {
     await fs.writeFile(path.join(root, 'site/index.html'), `<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">

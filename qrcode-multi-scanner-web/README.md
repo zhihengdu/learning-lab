@@ -1,15 +1,15 @@
 # 二维码数据接收端 · Web
 
-当前源码版本 **1.2.0**（原源码 1.1.0，历史正式 Release 1.0.0）。所有摄像头画面、扫码内容、解码、解压和文本恢复均在本机浏览器完成，不引入后端。
+当前源码版本 **1.2.1**（保留正式 1.0.0 / 1.2.0 的原地 PWA 升级路径）。所有摄像头画面、扫码内容、解码、解压和文本恢复均在本机浏览器完成，不引入后端。
 
 - [GitHub Pages 接收端](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)
 - [生成端](https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/)
-- [Release：单文件 HTML / PWA ZIP / SHA256](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0)
+- [Release：单文件 HTML / PWA ZIP / SHA256](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1)
 - [协议](../docs/qrcode-web-protocol.md) · [benchmark](../docs/qrcode-web-reports/benchmark.md) · [CHANGELOG](CHANGELOG.md)
 
 ## 扫码与恢复
 
-- **单次扫码**：点击开启摄像头，识别后暂停；普通文本直接显示。完整单帧协议自动解码、解压和校验，复制按钮复制恢复后的原文；多帧提示切换连续扫码。
+- **单次扫码**：点击开启摄像头，识别后暂停；普通文本直接显示。完整单帧协议自动解码、解压和校验，复制按钮复制恢复后的原文；多帧保留第一帧后自动进入连续接收，无需重扫。
 - **连续扫码**：新协议按会话与编号去重、乱序排序，显示已接收/总数/缺失/进度、缺失编号、压缩格式和完成状态。收到全部分片才解码解压，长度或校验失败不提供损坏文本与导出。
 - **图片识别**：Android 图片选择、iOS 相册及桌面上传均使用 accept=image/* 的本地文件入口，可多选；实际解码使用原始像素（限制最大边/像素数避免内存耗尽），不把高密度图片无条件缩到低分辨率。
 - **不同会话**：分开保存，询问是否切换当前任务。不会将其内容混入当前任务；可从任务列表切换。
@@ -51,7 +51,7 @@
 
 iOS「文件」App 的预览不等于 Safari 执行环境，不能承诺摄像头或完整网页运行权限。摄像头不可用时用 HTTPS/PWA，或在支持执行 HTML 的浏览器中通过图片识别。没有通过代码绕过系统权限。
 
-**离线 PWA ZIP**：解压后保持文件相对位置，部署至 HTTPS 或 localhost。不能在完全未访问安全来源的设备上凭空安装 PWA。Service Worker 校验每项缓存的 SHA256（含内联 WASM/压缩代码），使用内容版本，安装失败保留旧缓存；新版等待旧页面关闭后接管，不混用资源。
+**离线 PWA ZIP**：解压后保持文件相对位置，部署至 HTTPS 或 localhost。不能在完全未访问安全来源的设备上凭空安装 PWA。Service Worker 校验每项缓存的 SHA256（含内联 WASM/压缩代码），每次构建生成版本号 + Git SHA + 构建指纹的 Build ID，完整资源校验成功后才允许更新；安装失败保留旧缓存。所有本项目窗口确认空闲后安全激活；接收中或有未保存结果时延后，不混用资源。
 
 ## 安全、隐私和恢复设置
 
@@ -82,3 +82,17 @@ iOS「文件」App 的预览不等于 Safari 执行环境，不能承诺摄像�
 - **iOS 不能启动摄像头？** 通过 Safari 的 HTTPS 页面打开并点击授权，或相册导入；本地文件预览的限制无法由网页解除。
 - **复制/下载受限？** 长按选中结果复制，或用设备支持的文件分享。触控按钮保留 44px，页面适配安全区与横竖屏。
 - **尚未真机验证**：Android/iOS 摄像头授权与选后置、真实对焦/反光/低光、相册 HEIC/旋转、主屏幕安装、系统清理缓存、Windows Edge、Android WebView、系统分享、长时运行与发热。WebKit 自动化不得当作 iPhone 真机通过。
+
+## 1.2.1 版本与更新
+
+设置 →「版本与更新」显示应用版本、实际 Build ID、运行环境与离线状态。默认在启动、前台恢复、pageshow、网络恢复时检查更新，30 秒节流，不做后台轮询；「检查更新」可手动触发。远端 version.json 查询直达网络，离线和网络失败会明确提示，不能据此声称已是最新版。
+
+新版先完整缓存 HTML、内容哈希 JS/CSS、内联 pako/WASM、manifest、图标和诊断样例，通过 SHA256 后才可激活。所有同 scope 页面均须确认空闲；扫码、分片接收和未保存结果会延后更新。先暂停摄像头、复制/导出结果，任务安全后自动更新；有未完成任务应继续收齐，或使用现有确认重置。应用更新按钮也遵守此保护。
+
+**已安装的 1.0.0 / 1.2.0 首次迁移**：联网从原主屏幕图标打开，给浏览器下载新版的时间；保存当前任务后关闭本项目全部浏览器标签和 PWA 窗口，等待数秒再从图标打开。iOS 若旧窗口一直保留，可从多任务界面关闭该 PWA 后重开。旧版没有新版检查按钮，不能承诺开着旧窗口就能无操作升级；快速刷新或立即重开可能仍保留旧控制器。无需卸载、清空站点数据或删除接收进度。1.0.0 的 index.html 安装入口和 1.2.0 的目录入口都保留，SW 始终为原路径 sw.js、原 scope。
+
+设置 →「协议自检」运行 8 项独立向量检查，复用正式 ScanSession 解析和恢复函数；覆盖中文、Emoji、Base64URL、Raw DEFLATE、单/多帧 QRT/1、无压缩、CRC32 和历史 JSON/GZIP。自检通过不代表摄像头或 Android/iOS 真机通过。「复制诊断信息」包含版本、Build ID、浏览器、SW 状态和错误阶段，不包含真实扫码文本、完整 payload 或任务分片。
+
+[真实测试二维码与对照原文](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/)：正式生成端 1.1.0 原 HTML 产生；A 单帧压缩、B 多帧压缩（实际 d），C 未压缩（n）。源码样例在 [compat-samples](../qrcode-web-shared/compat-samples/)，PWA ZIP 内 diagnostics/ 也可离线查看。生成端维持 1.1.0、智能压缩默认开启，不要求升级生成端才能识别旧二维码。
+
+本次测试与发布实况见 [专项接力记录](../docs/qrcode-pwa-compat-progress.md)。Android/iOS 真机、真实安装行为及系统分享仍需设备验证；桌面 Chromium/WebKit 与 standalone 模拟不能等同手机真机测试。

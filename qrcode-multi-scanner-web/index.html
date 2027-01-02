@@ -212,9 +212,24 @@
           <label class="check"><input type="checkbox" id="setting-resume" /><span>恢复未完成的协议任务（自愿开启，本机最多保留 30 分钟）</span></label>
           <p class="field-hint">可能包含敏感文本的编码分片；不保存完成结果和旧纯文本任务。共享设备请关闭。</p>
           <button id="btn-clear-cache" class="btn btn-secondary">清除本地接收缓存</button>
+          <section class="sheet-note" aria-labelledby="version-title">
+            <h3 id="version-title">版本与更新</h3>
+            <p>当前版本：v<span id="app-version"></span></p>
+            <p>构建标识：<span id="build-id"></span></p>
+            <p>运行环境：<span id="runtime-environment"></span></p>
+            <p>协议版本：QRT/1 · 自动解压：支持 · 自动更新：开启</p>
+            <p id="update-status" role="status">准备检查更新……</p>
+            <div class="actions">
+              <button id="btn-check-update" class="btn btn-secondary">检查更新</button>
+              <button id="btn-apply-update" class="btn btn-secondary" hidden>应用更新</button>
+              <button id="btn-protocol-test" class="btn btn-secondary">协议自检</button>
+              <button id="btn-copy-diagnostics" class="btn btn-secondary">复制诊断信息</button>
+            </div>
+            <pre id="protocol-test-result" class="field-hint" aria-live="polite"></pre>
+            <p class="field-hint">自检调用正式接收模块，不代表摄像头实测通过。诊断不包含扫码原文或完整载荷。</p>
+          </section>
           <div class="sheet-note">
             <p><strong>隐私：</strong>画面与扫码数据只在本机处理。</p>
-            <p>二维码扫描工具 v<span id="app-version"></span></p>
             <p id="offline-status" role="status">正在准备离线资源……</p>
             <p>摄像头：<span id="camera-support"></span> · 解码器：<span id="decoder-status">等待首次识别</span></p>
             <p id="install-guide">安装到主屏幕后，联网从图标打开一次，确认离线就绪。iOS 使用 Safari 分享菜单，Android 使用 Chrome 菜单。</p>

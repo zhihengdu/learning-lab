@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2027-01-02T01:06:29.052Z",
+  "directory": "/Users/weicheng/code/learning-lab-qrcode-web/qrcode-web-shared/release/qrcode-multi-scanner-web",
+  "build": {
+    "appVersion": "1.2.1",
+    "buildId": "1.2.1-22cf3083-bac5b8cf89",
+    "protocolVersions": [
+      "QRT/1",
+      "large-qrcode-transfer/1.0",
+      "plain"
+    ],
+    "commit": "22cf3083e5c9bfc874960c3e30209d48dbd7e229",
+    "builtAt": "2027-01-02T01:05:12.545Z"
+  },
+  "passed": 20,
+  "failed": 0,
+  "records": [
+    {
+      "name": "Downloaded scanner SHA256 qrcode-multi-scanner-web-1.2.1.html",
+      "ok": true
+    },
+    {
+      "name": "Downloaded scanner SHA256 qrcode-multi-scanner-web-1.2.1-pwa.zip",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded single HTML compressed recovery A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded HTML Build ID matches ZIP",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded single HTML compressed recovery B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded HTML Build ID matches ZIP",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded single HTML compressed recovery C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded HTML Build ID matches ZIP",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded PWA self-test",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded PWA ZIP offline cold boot and compressed PNG",
+      "ok": true
+    },
+    {
+      "name": "chromium downloaded offline original copy",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded single HTML compressed recovery A-single-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded HTML Build ID matches ZIP",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded single HTML compressed recovery B-multi-compressed",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded HTML Build ID matches ZIP",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded single HTML compressed recovery C-uncompressed",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded HTML Build ID matches ZIP",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded PWA self-test",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded PWA ZIP offline cold boot and compressed PNG",
+      "ok": true
+    },
+    {
+      "name": "webkit downloaded offline original copy",
+      "ok": true
+    }
+  ]
+}

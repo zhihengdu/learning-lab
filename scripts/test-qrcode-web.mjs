@@ -6,6 +6,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const reports=path.join(root,'qrcode-web-shared/test-results')
 await fs.mkdir(reports,{recursive:true})
 const jobs=[
+  ['published-fixtures','.', ['node','scripts/prepare-qrcode-compat.mjs']],
   ['generator-unit','qrcode-transfer-web',['npm','test']],
   ['receiver-unit','qrcode-multi-scanner-web',['npm','test']],
   ['generator-build','qrcode-transfer-web',['npm','run','build']],
@@ -19,6 +20,8 @@ const jobs=[
   ['single-html','qrcode-multi-scanner-web',['npm','run','test:single']],
   ['offline-pwa','qrcode-multi-scanner-web',['npm','run','test:offline']],
   ['compression-browsers','qrcode-multi-scanner-web',['node','tests/e2e/compression.mjs']],
+  ['pwa-compression-compat','qrcode-multi-scanner-web',['node','tests/e2e/pwa-compat.mjs']],
+  ['installed-pwa-upgrade','qrcode-multi-scanner-web',['node','tests/e2e/pwa-upgrade.mjs']],
   ['benchmark','qrcode-transfer-web',['npm','run','benchmark']],
   ['pages-build','.', ['node','scripts/build-qrcode-pages.mjs']],
   ['pages-offline','qrcode-multi-scanner-web',['node','tests/e2e/offline.mjs','--pages']],
@@ -26,6 +29,7 @@ const jobs=[
   ['pages-update','qrcode-multi-scanner-web',['node','tests/e2e/lifecycle.mjs']],
   ['package','.', ['node','scripts/package-qrcode-web.mjs']],
   ['packaged-validation','.', ['node','scripts/verify-qrcode-release.mjs']],
+  ['packaged-pwa-compat','.', ['node','scripts/verify-qrcode-pwa-release.mjs']],
 ]
 const summary={node:process.version,platform:process.platform,jobs:[],passed:0,failed:0,skipped:0}
 for(const [name,dir,[cmd,...args]] of jobs) {

@@ -1,0 +1,2 @@
+# Exact diagnostic fixture bytes intentionally preserve CRLF/trailing spaces.
+dist/diagnostics/*.txt -text -diff
