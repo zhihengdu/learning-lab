@@ -1,5 +1,7 @@
 # 二维码 Web 迭代接力记录
 
+> 历史记录。旧接收端附件已下架，以下摘要与测试结果仅供追溯。[查看当前配套下载](https://github.com/zhihengdu/learning-lab/blob/master/docs/RELEASES.md#二维码传输配套下载)
+
 更新时间：2027-01-01（Asia/Shanghai）。压缩上下文或切换模型后先读本文。
 
 ## 初始状态与隔离
@@ -143,7 +145,7 @@
 ## Release 状态
 
 - 生成端已正式发布：https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0
-- 接收端已正式发布：https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0
+- 接收端已正式发布：https://github.com/zhihengdu/learning-lab/tree/qrcode-multi-scanner-web-v1.2.0
 - 两个 annotated tag 均由 GitHub API 核对为 8dbddd610926dd68151ecf57cb87747f70ef9a66，CI 与 Pages 成功，历史版本保留。
 - 6 附件实际完整下载、SHA256 通过且与 CI 逐字节一致，正式下载产物再通过 8/8 运行核验。PWA ZIP 直链在当前网络超时，gh release download 成功；没有伪称未认证直链通过。
 - 根 README、docs/RELEASES.md、docs/release-projects.json 已刷新，index --check 通过。脚本按既有配置同步根索引未发布条目顺序/简介差异，未修改这些子项目源码或它们的配置项。

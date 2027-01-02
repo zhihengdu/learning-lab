@@ -1,5 +1,7 @@
 # 二维码 Web/PWA 兼容专项交付报告
 
+> 历史记录。旧接收端附件已下架，以下摘要与测试结果仅供追溯。[查看当前配套下载](https://github.com/zhihengdu/learning-lab/blob/master/docs/RELEASES.md#二维码传输配套下载)
+
 日期：2027-01-02（Asia/Shanghai）。正式版已发布。手机真机测试待验证。
 
 ## 一、问题根因与证据
@@ -50,7 +52,7 @@
 
 ## 四、发布结果
 
-**[正式 Release v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1)** 已公开，非草稿、非预发布。Tag、[成功工作流](https://github.com/zhihengdu/learning-lab/actions/runs/53237261047) 与 GitHub Pages 部署 9016626151 均指向 `e6745233139dc20d1b8bfab0955707c0c4099351`。[公开版本](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/version.json)、运行页面、SW、ZIP、单文件的 Build ID 为 `1.2.1-e6745233-285682ddd4`。
+**[历史源码 Tag v1.2.1](https://github.com/zhihengdu/learning-lab/tree/qrcode-multi-scanner-web-v1.2.1)** 对应的 Release 曾正式发布。Tag、[成功工作流](https://github.com/zhihengdu/learning-lab/actions/runs/53237261047) 与 GitHub Pages 部署 9016626151 均指向 `e6745233139dc20d1b8bfab0955707c0c4099351`。[公开版本](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/version.json)、运行页面、SW、ZIP、单文件的 Build ID 为 `1.2.1-e6745233-285682ddd4`。
 
 - [CI 摘要](pwa-ci-1.2.1.json)记录 Ubuntu 24.04、Node 22 的 24 阶段，722 项通过、0 失败、0 跳过。verify 和 deploy 成功。比本地多 16 项，来自干净环境中重新生成并识别的 16 类样本，本地复用了已验证的样本。
 - [公开页面实测](pwa-public-1.2.1.json)共 45 项通过。桌面 Chrome 和 WebKit 均完成联网版本检查、真实 PNG 恢复、复制、导出、自检与诊断资源检查。Chrome 另验证断网重启。WebKit 离线验证通过关闭 ZIP 的本地静态源站完成。
@@ -59,9 +61,9 @@
 
 | 附件 | 字节 | SHA256 |
 |---|---:|---|
-| [qrcode-multi-scanner-web-1.2.1-pwa.zip](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1-pwa.zip) | 1379225 | `6de02d24f1457b13562a49de32968f7bda6c0150db94913d2759d35846cea7c4` |
-| [qrcode-multi-scanner-web-1.2.1.html](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1.html) | 1535282 | `71213c209391d99793eef4a4decdfcf326d2cdb755768ca349e1d4c5a07be069` |
-| [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/SHA256SUMS.txt) | 207 | `3de87ba3cd05c687d041f2453c0abf231a04fc00492a5ef1fb3d8f81130d4317` |
+| `qrcode-multi-scanner-web-1.2.1-pwa.zip` | 1379225 | `6de02d24f1457b13562a49de32968f7bda6c0150db94913d2759d35846cea7c4` |
+| `qrcode-multi-scanner-web-1.2.1.html` | 1535282 | `71213c209391d99793eef4a4decdfcf326d2cdb755768ca349e1d4c5a07be069` |
+| `SHA256SUMS.txt` | 207 | `3de87ba3cd05c687d041f2453c0abf231a04fc00492a5ef1fb3d8f81130d4317` |
 
 ### 首次提交与失败记录
 

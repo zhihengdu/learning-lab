@@ -1,5 +1,7 @@
 # 二维码 Web 正式交付记录
 
+> 历史记录。旧接收端附件已下架，以下摘要与测试结果仅供追溯。[查看当前配套下载](https://github.com/zhihengdu/learning-lab/blob/master/docs/RELEASES.md#二维码传输配套下载)
+
 日期：2027-01-01（Asia/Shanghai）。源码、测试、构建、master 推送、Actions、Pages 和两个独立 Release 已完成。本记录与发布索引随独立文档提交同步。
 
 ## 版本与提交
@@ -73,7 +75,7 @@ Linux Node 22 独立结果见 [ci-benchmark.md](ci-benchmark.md)。
 ## Release 与实际产物
 
 - [生成端 qrcode-transfer-web-v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0)
-- [接收端 qrcode-multi-scanner-web-v1.2.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.0)
+- [接收端 qrcode-multi-scanner-web-v1.2.0](https://github.com/zhihengdu/learning-lab/tree/qrcode-multi-scanner-web-v1.2.0)
 
 两个 annotated Tag 均由 GitHub API 核对，实际指向功能提交 8dbddd610926dd68151ecf57cb87747f70ef9a66，为正式 Release，未覆盖历史版本。
 
@@ -82,9 +84,9 @@ Linux Node 22 独立结果见 [ci-benchmark.md](ci-benchmark.md)。
 | qrcode-transfer-web / [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/SHA256SUMS.txt) | 193 | eab6de51e16a6f445b22e5375b912a15fea3c67d4b866170914ffade48244bdf |
 | qrcode-transfer-web / [qrcode-transfer-web-1.1.0.html](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.html) | 181,472 | dc6a1222b01ec6f8d67542b4a7bfb26f5c809f193337d201d44bc17558440a99 |
 | qrcode-transfer-web / [qrcode-transfer-web-1.1.0.zip](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-transfer-web-v1.1.0/qrcode-transfer-web-1.1.0.zip) | 63,760 | e341a2ec3a7f3dace6b4bafe79b156fcc7ef4490bdc3f2ec33d3064457cd4e98 |
-| qrcode-multi-scanner-web / [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/SHA256SUMS.txt) | 207 | 58e7830689bb5229d60c78d329cd4677fcfe63ff3383438681dcb89517580a88 |
-| qrcode-multi-scanner-web / [qrcode-multi-scanner-web-1.2.0-pwa.zip](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0-pwa.zip) | 1,221,652 | 85a28ec1514ecace408ced9da56598dfebf7513e20f6b52c8a2a27ff6de150d1 |
-| qrcode-multi-scanner-web / [qrcode-multi-scanner-web-1.2.0.html](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.0/qrcode-multi-scanner-web-1.2.0.html) | 1,521,185 | ac9508fccc4be6ee9e1593f29cd7e6d022ebe95fff5f2ccb7e288bb259a7569a |
+| qrcode-multi-scanner-web / `SHA256SUMS.txt` | 207 | 58e7830689bb5229d60c78d329cd4677fcfe63ff3383438681dcb89517580a88 |
+| qrcode-multi-scanner-web / `qrcode-multi-scanner-web-1.2.0-pwa.zip` | 1,221,652 | 85a28ec1514ecace408ced9da56598dfebf7513e20f6b52c8a2a27ff6de150d1 |
+| qrcode-multi-scanner-web / `qrcode-multi-scanner-web-1.2.0.html` | 1,521,185 | ac9508fccc4be6ee9e1593f29cd7e6d022ebe95fff5f2ccb7e288bb259a7569a |
 
 6 个正式附件均完整下载、SHA256 通过、与 CI 逐字节一致。5 个经公开未认证 HTTPS GET，PWA ZIP 直链在当前网络有限重试超时，改用 GitHub CLI 从正式 Release 成功下载。未把直链超时标为通过。正式下载产物再次运行 8 项核验通过，见 [发布核验](release-validation.json)。
 
