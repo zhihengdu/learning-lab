@@ -112,6 +112,8 @@ def infer_asset_meta(name: str):
         return "Windows", "Windows 可执行文件", "EXE"
     if lower.endswith(".html"):
         return "Web", "单文件网页", "HTML"
+    if lower.endswith("-pwa.zip"):
+        return "Web/PWA", "自部署静态网站，手机请直接打开在线入口", "PWA ZIP"
     if lower.endswith(".zip"):
         return "通用", "ZIP 压缩包", "ZIP"
     return "通用", "发布产物", "下载"
@@ -420,6 +422,14 @@ def main() -> int:
     readme = readme_path.read_text(encoding="utf-8")
     new_readme = replace_region(readme, LATEST_START, LATEST_END, render_latest_block(cfg, entries))
     new_readme = replace_region(new_readme, PROJECTS_START, PROJECTS_END, render_readme_block(cfg, entries))
+    scanner, _ = latest_versions(list(entries.get("qrcode-multi-scanner-web", {}).values()))
+    if scanner:
+        links = [f"**扫码端 [v{scanner['version']} 正式版]({scanner['html_url']})**"]
+        for asset in sorted(scanner["assets"], key=lambda a: a["name"]):
+            label = "SHA256" if is_checksum_asset(asset["name"]) else "自部署 PWA ZIP" if asset["name"].endswith("-pwa.zip") else "单文件 HTML" if asset["name"].endswith(".html") else asset["name"]
+            links.append(f"[{label}]({asset['browser_download_url']})")
+        links.append("[测试二维码与原文](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/)")
+        new_readme = re.sub(r"^\*\*扫码端 .*", lambda _: " · ".join(links), new_readme, count=1, flags=re.M)
     new_doc = render_releases_doc(cfg, entries)
 
     out_path = Path(args.out)

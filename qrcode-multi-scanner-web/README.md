@@ -14,16 +14,16 @@
 - **Android Chrome** 打开右上角菜单，选择「安装应用」或「添加到主屏幕」，按提示确认。菜单文字因浏览器版本而异。
 - **iOS Safari** 点系统分享按钮，选择「添加到主屏幕」，按系统提示添加。无需将 HTML 或 ZIP 存入「文件」。
 - **首次使用** 从主屏幕图标联网启动，在设置中确认「离线资源已就绪」，之后可断网扫码并自动解压。系统清理网站存储后，请重新联网准备资源。
-- **已装 1.0.0 或 1.2.0** 联网打开旧应用并等浏览器检查更新。先完成接收并保存结果，再关闭所有扫码端标签和主屏幕应用窗口。等浏览器激活新版后从原图标重开，在设置中确认版本 1.2.1、Build ID 和离线状态。无需卸载或清缓存。
+- **已装 1.0.0 或 1.2.0** 联网打开旧应用并等浏览器检查更新。先完成接收并保存结果，再关闭所有扫码端标签和主屏幕应用窗口。等浏览器激活新版后从原图标重开，在设置中确认版本 1.2.2、Build ID 和离线状态。无需卸载或清缓存。
 - **后续更新** 启动、返回前台或恢复网络时自动检查。也可在设置中点「检查更新」。收齐分片、暂停扫描并复制或导出后，等所有窗口都空闲再切换。完全关闭应用后无法保证后台即时更新。
 
 用[测试二维码与对照原文](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/)复核单帧 A、多帧 B 和未压缩 C。生成端 1.1.0 已生成的压缩二维码可直接使用。
 
 ## 下载与校验
 
-- [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1.html) 适用于可执行本地 HTML 的桌面浏览器，更新时重新下载。
-- [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1-pwa.zip) 供自建 HTTPS 或 localhost 静态站点。ZIP 不能作为 APK 或 iOS 安装包使用。
-- [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/SHA256SUMS.txt) 用于核对上述文件。将三者放在同一目录，在 macOS 执行 `shasum -a 256 -c SHA256SUMS.txt`，Linux 执行 `sha256sum -c SHA256SUMS.txt`。
+- [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.2/qrcode-multi-scanner-web-1.2.2.html) 适用于可执行本地 HTML 的桌面浏览器，更新时重新下载。
+- [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.2/qrcode-multi-scanner-web-1.2.2-pwa.zip) 供自建 HTTPS 或 localhost 静态站点。ZIP 不能作为 APK 或 iOS 安装包使用。
+- [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.2/SHA256SUMS.txt) 用于核对上述文件。将三者放在同一目录，在 macOS 执行 `shasum -a 256 -c SHA256SUMS.txt`，Linux 执行 `sha256sum -c SHA256SUMS.txt`。
 
 ## 扫码与恢复
 

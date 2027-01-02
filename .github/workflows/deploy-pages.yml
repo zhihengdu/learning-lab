@@ -33,11 +33,25 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    outputs:
+      metadata_only: ${{ steps.changes.outputs.metadata_only }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - id: changes
+        name: Preserve deployed Build ID for documentation and publisher maintenance
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if git diff --quiet "$BEFORE" "$GITHUB_SHA" -- . \
+            ':(exclude)**/*.md' ':(exclude)README.md' ':(exclude)docs/**' \
+            ':(exclude)scripts/*release*.py' ':(exclude).github/workflows/deploy-pages.yml'; then
+            echo "metadata_only=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
@@ -76,7 +90,7 @@ jobs:
           path: qrcode-multi-scanner-web/site
 
   deploy:
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && needs.verify.outputs.metadata_only != 'true'
     needs: verify
     permissions:
       contents: read

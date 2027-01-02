@@ -60,7 +60,12 @@ def main():
     existing = next((r for r in releases if r['tag_name'] == tag), None)
     if not existing:
         subprocess.run(['gh', 'release', 'create', tag, '--repo', REPO, '--target', args.commit, '--draft', '--title', tag, '--notes', '验证完成，正在核对正式附件。'], check=True)
-        existing = api(f'repos/{REPO}/releases/tags/{tag}')
+        existing = next(r for r in NOTES['all_releases']() if r['tag_name'] == tag and r['draft'])
+    if existing['draft'] and existing['target_commitish'] != args.commit:
+        assert not listed and not existing['assets'], 'Resume the original CI run for a populated draft'
+        existing = json.loads(run('gh', 'api', '--method', 'PATCH', f"repos/{REPO}/releases/{existing['id']}",
+                                  '-f', 'target_commitish=' + args.commit))
+        assert existing['draft'] and existing['target_commitish'] == args.commit
     # Existing attachments must match exactly. Missing draft attachments may be
     # resumed; public versions are immutable and cannot gain replacement files.
     for asset in existing['assets']:
@@ -77,7 +82,11 @@ def main():
         # Downloaded HTML and ZIP are executed again before publication.
         if project == 'qrcode-multi-scanner-web':
             subprocess.run(['node', str(ROOT / 'scripts/verify-qrcode-pwa-release.mjs'), str(dest)], cwd=ROOT, check=True)
-        existing = api(f'repos/{REPO}/releases/tags/{tag}')
+        # The by-tag endpoint only sees published releases. Drafts have a stable numeric ID.
+        existing = api(f"repos/{REPO}/releases/{existing['id']}")
+        assert existing['tag_name'] == tag and sorted(a['name'] for a in existing['assets']) == names
+        if existing['body'] == '验证完成，正在核对正式附件。':
+            existing['body'] = ''
         releases = [r for r in releases if r['tag_name'] != tag] + [existing]
         title, body = NOTES['render'](existing, releases, {'commit': args.commit, 'run_id': args.run_id, 'build_id': manifest['scanner']['buildId']})
         body_file = dest / 'release-notes.md'; body_file.write_text(body)
