@@ -15,10 +15,10 @@
       "id": "qrcode",
       "title": "二维码与数据传输工具",
       "projects": [
+        "qrcode-transfer-web",
         "qrcode-multi-scanner-web",
         "qrcode-multi-scanner",
-        "large-qrcode-transfer",
-        "qrcode-transfer-web"
+        "large-qrcode-transfer"
       ]
     },
     {
@@ -106,7 +106,7 @@
     },
     "vue-impact": {
       "name": "Vue Impact",
-      "description": "Vue 项目路由级代码影响分析工具（Core + CLI + VS Code 扩展），输出回归测试范围",
+      "description": "分析 Vue 路由受代码变更影响的范围。Release 提供 VS Code 扩展 VSIX，命令行工具的使用方法见项目文档。",
       "platforms": "VS Code 扩展 / Node.js 18+ CLI",
       "doc": "vue-impact/README.md",
       "platform_in_title": false,
@@ -119,8 +119,8 @@
       "release_platform": "VS Code / Node.js"
     },
     "qrcode-multi-scanner-web": {
-      "name": "二维码数据接收端（Web/PWA）",
-      "description": "用摄像头或图片接收二维码，自动解压、去重和校验，支持主屏幕安装、离线扫码和安全更新",
+      "name": "二维码接收端（Web/PWA 扫码）",
+      "description": "扫描发送端的二维码或导入图片，收齐后自动解压并校验原文。手机用在线入口安装，电脑可下载 HTML，PWA ZIP 供自部署。[配套发送端与接收端下载](https://github.com/zhihengdu/learning-lab/blob/master/docs/RELEASES.md#二维码传输配套下载)",
       "platforms": "Web（PWA / 单文件 HTML）",
       "doc": "qrcode-multi-scanner-web/README.md",
       "platform_in_title": true,
@@ -145,12 +145,12 @@
       ],
       "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
       "release_platform": "Web/PWA",
-      "release_name": "二维码数据接收端",
+      "release_name": "二维码接收端（扫码）",
       "compatibility": "QRT/1 自动恢复需新版接收端；1.0.0 不支持。Android/iOS 真机待验证。"
     },
     "qrcode-multi-scanner": {
-      "name": "二维码扫描器",
-      "description": "Android 多二维码文本扫描工具：按顺序逐张扫描分片二维码并拼回完整文本，完全离线",
+      "name": "二维码扫描器（Android 原生旧协议）",
+      "description": "仅提供调试版 APK，按扫描顺序拼接普通文本分片。接收智能压缩二维码请使用 [Web/PWA 扫码端](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)。",
       "platforms": "Android 8.0+",
       "doc": "qrcode-multi-scanner/README.md",
       "platform_in_title": true,
@@ -161,11 +161,13 @@
           "version": "0.1.0"
         }
       ],
-      "release_platform": "Android 原生版"
+      "release_platform": "Android 原生版",
+      "compatibility": "不支持 QRT/1。需要接收压缩码时，请使用[在线扫码端](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)。",
+      "release_name": "二维码扫描器（旧协议）"
     },
     "large-qrcode-transfer": {
-      "name": "大容量二维码文本传输工具",
-      "description": "将任意长度文本自动分片为多个二维码、扫码还原原文（Electron 桌面端）",
+      "name": "二维码文本传输工具（Electron 桌面版）",
+      "description": "桌面端将长文本拆成多张二维码。历史混合发布中，EXE 适用于 Windows，DMG 和 macOS ZIP 适用于 Apple Silicon，VSIX 属于 Router Title Jump。",
       "platforms": "macOS（Apple Silicon）/ Windows（x64）",
       "doc": "large-qrcode-transfer/README.md",
       "platform_in_title": false,
@@ -173,8 +175,8 @@
       "release_platform": "Windows / macOS"
     },
     "qrcode-transfer-web": {
-      "name": "大容量二维码文本传输工具（Web 生成端）",
-      "description": "本地智能压缩与会话分片的二维码生成端，支持旧版兼容模式、循环播放与完全离线单文件 HTML",
+      "name": "二维码发送端（Web 生成器）",
+      "description": "输入原文后生成单张或多张二维码，默认智能压缩。下载 HTML 可直接离线打开，ZIP 解压后使用其中的 HTML。接收请选[配套的 Web/PWA 扫码端](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)。",
       "platforms": "Web（单文件 HTML）",
       "doc": "qrcode-transfer-web/README.md",
       "platform_in_title": false,
@@ -190,8 +192,8 @@
       ],
       "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/",
       "release_platform": "Web",
-      "release_name": "二维码生成传输工具",
-      "compatibility": "默认智能压缩开启，QRT/1 推荐接收端 1.2.2；旧 Web / 原生 Android 不支持。"
+      "release_name": "二维码发送端（生成）",
+      "compatibility": "默认使用 QRT/1。与原生 Android 扫描器配合时，请先选择旧版兼容模式。"
     },
     "instagram-downloader": {
       "name": "Instagram Downloader",
@@ -214,7 +216,7 @@
     },
     "cocos-big-watermelon": {
       "name": "合成大西瓜",
-      "description": "Cocos Creator 实现的合成大西瓜（含 Android 离线单机版）",
+      "description": "Android 离线游戏。一般使用请选择 release APK，debug APK 供开发调试。",
       "platforms": "Android 5.0+",
       "doc": "cocos-big-watermelon/README.md",
       "platform_in_title": true,

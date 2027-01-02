@@ -223,9 +223,36 @@ def latest_versions(entries: list):
     return top(stable), top(pre)
 
 
+def ordered_assets(entry):
+    # Put installable builds ahead of debug variants and checksums.
+    return sorted(entry["assets"], key=lambda a: (
+        is_checksum_asset(a["name"]), a["name"].endswith("-debug.apk"),
+        not a["name"].endswith(".html"),
+    ))
+
+
+def render_qr_pair(cfg, entries):
+    lines = ["| 用途 | 在线使用 | 最新稳定版 | 离线文件与校验 |", "|---|---|---|---|"]
+    for pid, role, action in [
+        ("qrcode-transfer-web", "发送端", "生成二维码"),
+        ("qrcode-multi-scanner-web", "接收端", "扫码或安装 PWA"),
+    ]:
+        stable, _ = latest_versions(list(entries.get(pid, {}).values()))
+        online = cfg["projects"][pid]["online_url"]
+        version, links = "暂无", []
+        if stable:
+            version = f"[v{stable['version']}]({stable['html_url']})"
+            for asset in ordered_assets(stable):
+                name = asset["name"]
+                label = "SHA256" if is_checksum_asset(name) else asset_meta(cfg, pid, stable["tag"], asset, False)[2]
+                links.append(f"[{label}]({asset['browser_download_url']})")
+        lines.append(f"| **{role}** | [{action}]({online}) | {version} | {' · '.join(links) or '—'} |")
+    return "\n".join(lines)
+
+
 def render_download_links(cfg, pid, entry, limit=None):
     links = []
-    for asset in entry["assets"]:
+    for asset in ordered_assets(entry):
         if is_checksum_asset(asset["name"]):
             continue
         _, _, label = asset_meta(cfg, pid, entry["tag"], asset, entry["mixed"])
@@ -275,7 +302,7 @@ def render_latest_block(cfg: dict, entries: dict) -> str:
         stable, pre = latest_versions(proj_entries)
         for e in (x for x in (stable, pre) if x):
             links = render_download_links(cfg, pid, e) or "(仅源码)"
-            rows.append((e.get("published_at") or "", p["name"], e["version"], e["prerelease"], e["html_url"], links))
+            rows.append((e.get("published_at") or "", f"[{p['name']}](docs/RELEASES.md#{pid})", e["version"], e["prerelease"], e["html_url"], links))
     rows.sort(reverse=True)
     lines = [
         "| 项目 | 版本 | 类型 | 发布日期 | 下载 |",
@@ -293,11 +320,13 @@ def render_releases_doc(cfg: dict, entries: dict) -> str:
     out = []
     out.append("# 版本下载中心")
     out.append("")
-    out.append("本文件由 `scripts/update-release-index.py` 根据 GitHub Releases 自动生成，请勿手工编辑；")
+    out.append("本页根据 GitHub Releases 自动生成。")
     out.append("发布新版本后执行 `python3 scripts/update-release-index.py` 刷新本文件与根目录 README。")
     out.append("GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未列入下表。")
     out.append("")
-    out.append("## 项目导航")
+    out.extend(["## 二维码传输配套下载", "", render_qr_pair(cfg, entries), "",
+                "手机从在线接收端安装。发送端 ZIP 内含 HTML，接收端 PWA ZIP 用于自部署。原生 Android APK 仅支持旧协议。", "",
+                "## 已发布项目"])
     out.append("")
     for pid, p in cfg["projects"].items():
         proj_entries = list(entries.get(pid, {}).values())
@@ -306,8 +335,6 @@ def render_releases_doc(cfg: dict, entries: dict) -> str:
             latest = stable or pre
             state = "稳定版" if stable else "预发布"
             out.append(f"- [{p['name']}](#{pid.lower()}) — 最新{state} v{latest['version']}（共 {len(proj_entries)} 个版本）")
-        else:
-            out.append(f"- [{p['name']}](#{pid.lower()}) — 暂无 Release（源码入口）")
     out.append("")
 
     for pid, p in cfg["projects"].items():
@@ -347,13 +374,15 @@ def render_releases_doc(cfg: dict, entries: dict) -> str:
             ver = f"v{e['version']}"
             if e["prerelease"]:
                 ver += "（预发布）"
+            if stable and not e["mixed"] and not e["prerelease"] and e["tag"] != stable["tag"]:
+                ver += "（历史版）"
             if e["mixed"]:
                 ver += "（历史混合发布）"
             ver_cell = f"[{ver}]({e['html_url']})"
             if not e["assets"]:
                 out.append(f"| {ver_cell} | {date} | — | 无附件 | [Release 详情]({e['html_url']}) |")
                 continue
-            for asset in e["assets"]:
+            for asset in ordered_assets(e):
                 platform, purpose, label = asset_meta(cfg, pid, e["tag"], asset, e["mixed"])
                 name = asset["name"]
                 size_bytes = asset.get("size", 0)
@@ -422,14 +451,8 @@ def main() -> int:
     readme = readme_path.read_text(encoding="utf-8")
     new_readme = replace_region(readme, LATEST_START, LATEST_END, render_latest_block(cfg, entries))
     new_readme = replace_region(new_readme, PROJECTS_START, PROJECTS_END, render_readme_block(cfg, entries))
-    scanner, _ = latest_versions(list(entries.get("qrcode-multi-scanner-web", {}).values()))
-    if scanner:
-        links = [f"**扫码端 [v{scanner['version']} 正式版]({scanner['html_url']})**"]
-        for asset in sorted(scanner["assets"], key=lambda a: a["name"]):
-            label = "SHA256" if is_checksum_asset(asset["name"]) else "自部署 PWA ZIP" if asset["name"].endswith("-pwa.zip") else "单文件 HTML" if asset["name"].endswith(".html") else asset["name"]
-            links.append(f"[{label}]({asset['browser_download_url']})")
-        links.append("[测试二维码与原文](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/)")
-        new_readme = re.sub(r"^\*\*扫码端 .*", lambda _: " · ".join(links), new_readme, count=1, flags=re.M)
+    new_readme = replace_region(new_readme, "<!-- AUTO:QR:START -->", "<!-- AUTO:QR:END -->",
+                                render_qr_pair(cfg, entries))
     new_doc = render_releases_doc(cfg, entries)
 
     out_path = Path(args.out)
