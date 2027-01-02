@@ -156,3 +156,17 @@ python3 scripts/update-release-index.py --check
 2. 运行 `node scripts/prepare-qrcode-compat.mjs`，再以 `QR_EXPECT_COMMIT=<部署 SHA>` 运行 `node qrcode-multi-scanner-web/tests/e2e/public-pwa.mjs`，核验公开站点、历史二维码、诊断样例与离线恢复。手机安装使用 [Pages 扫码入口](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)，[安装与升级说明](../qrcode-multi-scanner-web/README.md#手机安装与升级)适用于主屏幕 PWA。
 3. 将同一运行的 qrcode-web-release 下载至独立目录。运行 `node scripts/verify-qrcode-release.mjs <目录>` 和 `node scripts/verify-qrcode-pwa-release.mjs <目录>/qrcode-multi-scanner-web`。核对 SHA256 和版本后仅发布有变更的项目。将 Tag 指向已部署提交，草稿经附件核对后再公开。
 4. 公开后重新下载三个附件，逐字节比较 CI 文件，复跑接收端产物测试，最后登记 Tag、附件和在线入口，刷新索引并执行 `python3 scripts/update-release-index.py --check`。
+
+## 二维码项目自动发布（2027-01-02）
+
+保持单个 deploy-pages.yml 工作流的依赖链：verify → deploy → online → publish。verify 使用 npm ci、锁定的 Chromium/WebKit，运行完整历史和独立原文回归；deploy 只有必要测试通过后执行；online 从线上生成端导出真实 PNG，独立识图确认 d/n，再经线上图片和摄像头视频入口核对原文、复制和 TXT。
+
+publish 仅在默认分支工作，读取本次 verify 上传的 release-manifest.json、HTML、PWA ZIP 和 SHA256。scripts/publish-qrcode-release.py 检查必要 jobs、提交和线上 Build ID，创建草稿并上传缺少的附件，重新下载并运行 HTML/ZIP 后才公开；公开后再下载校验。已公开同版本不修改附件，已存在 Tag 必须指向正确提交。中断后可重新运行失败 jobs，保留已经上传且 SHA256 相同的草稿附件。
+
+新增项目版本时更新 package.json / lock、CHANGELOG 和项目说明后正常推送；生成端没有代码变更时保持 1.1.0，脚本保留已发布版本。首次使用前确保仓库 Actions 默认 GITHUB_TOKEN 可获得工作流声明的 contents:write；Pages 部署只在 deploy job 拥有 pages:write / id-token:write。
+
+同一工作流完成 Pages 和 Release，不依赖 GITHUB_TOKEN 推送 Tag 再触发其他工作流。发布后运行既有 update-release-index.py，机器人仅提交 README.md 和 docs/RELEASES.md；这些路径不触发二维码构建，且 GITHUB_TOKEN 提交不再触发流水线，避免循环。并发远程提交通过正常 rebase 合并，冲突时失败保留现场，禁止 force push。
+
+历史 Release 整理用 python3 scripts/maintain-release-notes.py 预览，--apply 才应用。按 release-projects.json 的项目映射和实际 Release Assets 生成中文说明，保留原始正文档案、更正链接，并核对附件 ID、大小、digest 和发布时间未变；不修改 Tag 或历史二进制。
+
+Android/iOS 安装入口为在线扫码 PWA，ZIP 是自主部署目录，HTML 受本地浏览器权限限制，APK 属于独立原生 Android 项目。仓库 Latest 不能代表所有项目，下载中心分别标注稳定版。

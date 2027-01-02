@@ -1,0 +1,29 @@
+{
+  "browser": "Ego",
+  "entry": "production image input",
+  "equal": true,
+  "originalBytes": 4770,
+  "resultBytes": 4770,
+  "diagnostics": {
+    "appVersion": "1.2.1",
+    "buildId": "1.2.1-e6745233-285682ddd4",
+    "commit": "e6745233139dc20d1b8bfab0955707c0c4099351",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36",
+    "standalone": false,
+    "protocolVersions": [
+      "QRT/1",
+      "large-qrcode-transfer/1.0",
+      "plain"
+    ],
+    "automaticDecompression": true,
+    "serviceWorker": {
+      "controller": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/sw.js",
+      "state": "activated"
+    },
+    "offlineReady": true,
+    "automaticUpdate": true,
+    "lastRemoteCheck": "2027-01-02T03:37:29.484Z",
+    "lastError": null,
+    "selfTest": null
+  }
+}

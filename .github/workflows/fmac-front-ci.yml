@@ -3,6 +3,7 @@ name: fmac-front CI
 # 仅当 fmac-front 子目录变更时触发；learning-lab 仓库内其它同级项目不受影响。
 on:
   push:
+    branches: ['**'] # Path filters do not apply to tag pushes. No tags here.
     paths:
       - 'fmac-front/**'
       - '.github/workflows/fmac-front-ci.yml'
@@ -25,10 +26,10 @@ jobs:
     name: 质量门禁（守卫 / lint / 格式 / 测试 / 构建）
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 20
 

@@ -1,11 +1,11 @@
 {
-  "appVersion": "1.2.1",
-  "buildId": "1.2.1-22cf3083-bac5b8cf89",
+  "appVersion": "1.2.2",
+  "buildId": "1.2.2-bc9c532a-fe3231491a",
   "protocolVersions": [
     "QRT/1",
     "large-qrcode-transfer/1.0",
     "plain"
   ],
-  "commit": "22cf3083e5c9bfc874960c3e30209d48dbd7e229",
-  "builtAt": "2027-01-02T01:05:12.545Z"
+  "commit": "bc9c532a4a05bda754b2aa2ae19d5bae212dcdb8",
+  "builtAt": "2027-01-02T03:59:47.986Z"
 }

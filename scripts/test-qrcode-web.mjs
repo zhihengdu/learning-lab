@@ -23,6 +23,7 @@ const jobs=[
   ['offline-pwa','qrcode-multi-scanner-web',['npm','run','test:offline']],
   ['compression-browsers','qrcode-multi-scanner-web',['node','tests/e2e/compression.mjs']],
   ['pwa-compression-compat','qrcode-multi-scanner-web',['node','tests/e2e/pwa-compat.mjs']],
+  ['delivery-original-text','qrcode-multi-scanner-web',['node','tests/e2e/delivery.mjs']],
   ['installed-pwa-upgrade','qrcode-multi-scanner-web',['node','tests/e2e/pwa-upgrade.mjs']],
   ['benchmark','qrcode-transfer-web',['npm','run','benchmark']],
   ['pages-build','.', ['node','scripts/build-qrcode-pages.mjs']],

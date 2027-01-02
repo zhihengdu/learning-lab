@@ -5,8 +5,14 @@ export function setupOffline({ isBusy = () => false, lock = () => {}, onChange =
   const guide = document.querySelector('#install-guide')
   const updateStatus = document.querySelector('#update-status')
   const applyButton = document.querySelector('#btn-apply-update')
-  const info = { build: BUILD, offlineReady: false, automatic: true, waiting: null, remote: null, lastCheck: null, error: null }
-  const notify = message => { if (message) updateStatus.textContent = message; onChange(info) }
+  let registration
+  const info = { build: BUILD, offlineReady: false, automatic: true, waiting: null, remote: null, lastCheck: null, error: null, checkStatus: 'not-checked' }
+  const notify = message => {
+    if (message) updateStatus.textContent = message
+    document.querySelector('#remote-version').textContent = info.remote ? 'v' + info.remote.appVersion + ' · ' + info.remote.buildId : '尚未联网核实'
+    document.querySelector('#sw-state').textContent = navigator.serviceWorker?.controller ? navigator.serviceWorker.controller.state + (registration?.waiting ? ' · 新版等待激活' : registration?.installing ? ' · 新版下载中' : '') : '当前页面未被控制'
+    onChange(info)
+  }
   document.querySelector('#app-version').textContent = BUILD.appVersion
   document.querySelector('#build-id').textContent = BUILD.buildId
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
@@ -26,7 +32,7 @@ export function setupOffline({ isBusy = () => false, lock = () => {}, onChange =
   const sw = navigator.serviceWorker
   const scope = new URL('./', location.href).href
   const reloadKey = 'qms-update-reload|' + scope
-  let registration, pending, lastAttempt = 0, lockTimer, installTimer, reloadStarted = false
+  let pending, lastAttempt = 0, lockTimer, installTimer, reloadStarted = false
   let previousController = sw.controller
   const fail = reason => { info.error = reason; status.textContent = '离线准备失败：' + reason; notify(reason) }
   function unlock() { clearTimeout(lockTimer); lock(false) }
@@ -108,18 +114,20 @@ export function setupOffline({ isBusy = () => false, lock = () => {}, onChange =
   async function check({ manual = false } = {}) {
     if (pending) return pending
     if (!manual && (document.hidden || Date.now() - lastAttempt < 30000)) return
-    if (!navigator.onLine) { notify('当前离线，无法检查远端版本。当前版本：' + BUILD.appVersion); return }
+    if (!navigator.onLine) { info.checkStatus = 'offline'; notify('当前离线，无法检查远端版本。当前版本：' + BUILD.appVersion); return }
     lastAttempt = Date.now()
     pending = (async () => {
       const controller = new AbortController()
       const timer = setTimeout(() => controller.abort(), 15000)
       try {
+        info.checkStatus = 'checking'
         notify('正在联网检查版本……')
         const response = await fetch(new URL('version.json?check=' + Date.now(), scope), { cache: 'no-store', signal: controller.signal })
         if (!response.ok) throw new Error('版本查询 HTTP ' + response.status)
         const remote = await response.json()
         if (typeof remote.buildId !== 'string' || !remote.appVersion || !Array.isArray(remote.protocolVersions) || !remote.commit) throw new Error('远端版本信息无效')
         info.remote = remote; info.lastCheck = new Date().toISOString(); info.error = null
+        info.checkStatus = remote.buildId === BUILD.buildId ? 'current' : 'update-found'
         if (!registration) throw new Error('Service Worker 尚未注册')
         await registration.update()
         if (registration.waiting) await observeWaiting()
@@ -127,6 +135,7 @@ export function setupOffline({ isBusy = () => false, lock = () => {}, onChange =
         else if (remote.buildId === BUILD.buildId) notify('已联网核实当前为最新构建：v' + remote.appVersion + '（' + remote.buildId + '）')
         else notify('远端构建 ' + remote.buildId + ' 已发现，等待浏览器准备更新；当前继续使用已安装版本。')
       } catch (error) {
+        info.checkStatus = navigator.onLine ? 'failed' : 'offline'
         info.error = error.message
         notify((navigator.onLine ? '检查更新失败：' + error.message : '当前离线，无法检查远端版本。') + ' 保留当前离线版本。')
       } finally { clearTimeout(timer); pending = null; onChange(info) }

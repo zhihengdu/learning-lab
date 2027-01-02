@@ -1,0 +1,300 @@
+{
+  "currentBuild": {
+    "appVersion": "1.2.2",
+    "buildId": "1.2.2-bc9c532a-d576ffcf59",
+    "protocolVersions": [
+      "QRT/1",
+      "large-qrcode-transfer/1.0",
+      "plain"
+    ],
+    "commit": "bc9c532a4a05bda754b2aa2ae19d5bae212dcdb8",
+    "builtAt": "2027-01-02T03:51:40.606Z"
+  },
+  "nextBuild": {
+    "appVersion": "1.2.2",
+    "buildId": "1.2.2-bc9c532a-c171ec1b98",
+    "protocolVersions": [
+      "QRT/1",
+      "large-qrcode-transfer/1.0",
+      "plain"
+    ],
+    "commit": "bc9c532a4a05bda754b2aa2ae19d5bae212dcdb8",
+    "builtAt": "2027-01-02T00:00:01.000Z"
+  },
+  "passed": 68,
+  "failed": 0,
+  "records": [
+    {
+      "name": "chromium 1.0.0 real old installed SW and Cache Storage",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 other project caches populated before update",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 old client held safely, no forced takeover",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 reload still uses cached historical HTML while window open",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 same origin/scope reopen upgraded",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 owned old cache cleaned after new clients ready",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 other project caches retained",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 offline restart actual compressed PNG",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 real old installed SW and Cache Storage",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 other project caches populated before update",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 old client held safely, no forced takeover",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 reload still uses cached historical HTML while window open",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 same origin/scope reopen upgraded",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 owned old cache cleaned after new clients ready",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 other project caches retained",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.0 offline restart actual compressed PNG",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.1 real old installed SW and Cache Storage",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.1 other project caches populated before update",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.1 old client held safely, no forced takeover",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.1 pending first frame protected",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.1 saved task safely upgrades in place",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.1 other project caches retained",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.2.1 updated offline original bytes",
+      "ok": true
+    },
+    {
+      "name": "chromium failed new download keeps old build and incomplete session",
+      "ok": true
+    },
+    {
+      "name": "chromium failed new download old remains offline usable",
+      "ok": true
+    },
+    {
+      "name": "chromium foreground update check is throttled",
+      "ok": true
+    },
+    {
+      "name": "chromium another window receiving delays activation and retains first frame",
+      "ok": true
+    },
+    {
+      "name": "chromium reopening old client preserves waiting cache",
+      "ok": true
+    },
+    {
+      "name": "chromium unresponsive client blocks forced activation",
+      "ok": true
+    },
+    {
+      "name": "chromium task completed/copied then all windows safely update",
+      "ok": true
+    },
+    {
+      "name": "chromium new HTML/JS/SW/version coherent",
+      "ok": true
+    },
+    {
+      "name": "chromium no reload loop or repeated activation",
+      "ok": true
+    },
+    {
+      "name": "chromium no other same-origin project deleted",
+      "ok": true
+    },
+    {
+      "name": "chromium updated PWA cold offline compressed recovery",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 real old installed SW and Cache Storage",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 other project caches populated before update",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 old client held safely, no forced takeover",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 reload still uses cached historical HTML while window open",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 same origin/scope reopen upgraded",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 owned old cache cleaned after new clients ready",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 other project caches retained",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.0.0 offline restart actual compressed PNG",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 real old installed SW and Cache Storage",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 other project caches populated before update",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 old client held safely, no forced takeover",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 reload still uses cached historical HTML while window open",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 same origin/scope reopen upgraded",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 owned old cache cleaned after new clients ready",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 other project caches retained",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.0 offline restart actual compressed PNG",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.1 real old installed SW and Cache Storage",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.1 other project caches populated before update",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.1 old client held safely, no forced takeover",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.1 pending first frame protected",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.1 saved task safely upgrades in place",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.1 other project caches retained",
+      "ok": true
+    },
+    {
+      "name": "webkit 1.2.1 updated offline original bytes",
+      "ok": true
+    },
+    {
+      "name": "webkit failed new download keeps old build and incomplete session",
+      "ok": true
+    },
+    {
+      "name": "webkit failed new download old remains offline usable",
+      "ok": true
+    },
+    {
+      "name": "webkit foreground update check is throttled",
+      "ok": true
+    },
+    {
+      "name": "webkit another window receiving delays activation and retains first frame",
+      "ok": true
+    },
+    {
+      "name": "webkit reopening old client preserves waiting cache",
+      "ok": true
+    },
+    {
+      "name": "webkit unresponsive client blocks forced activation",
+      "ok": true
+    },
+    {
+      "name": "webkit task completed/copied then all windows safely update",
+      "ok": true
+    },
+    {
+      "name": "webkit new HTML/JS/SW/version coherent",
+      "ok": true
+    },
+    {
+      "name": "webkit no reload loop or repeated activation",
+      "ok": true
+    },
+    {
+      "name": "webkit no other same-origin project deleted",
+      "ok": true
+    },
+    {
+      "name": "webkit updated PWA cold offline compressed recovery",
+      "ok": true
+    }
+  ]
+}

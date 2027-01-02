@@ -1,0 +1,259 @@
+{
+  "node": "v24.20.0",
+  "platform": "darwin",
+  "jobs": [
+    {
+      "name": "published-fixtures",
+      "command": "node scripts/prepare-qrcode-compat.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 81
+    },
+    {
+      "name": "generator-unit",
+      "command": "npm test",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1098
+    },
+    {
+      "name": "receiver-unit",
+      "command": "npm test",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 188
+    },
+    {
+      "name": "generator-build",
+      "command": "npm run build",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1584
+    },
+    {
+      "name": "receiver-build",
+      "command": "npm run build",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 962
+    },
+    {
+      "name": "artifact-audit",
+      "command": "node scripts/check-qrcode-artifacts.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 56
+    },
+    {
+      "name": "generator-smoke",
+      "command": "npm run test:smoke",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 8330
+    },
+    {
+      "name": "receiver-image",
+      "command": "npm run test:e2e",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 11124
+    },
+    {
+      "name": "legacy-generator",
+      "command": "npm run test:real-generator",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 5286
+    },
+    {
+      "name": "camera-simulation",
+      "command": "npm run test:camera",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 21394
+    },
+    {
+      "name": "permission",
+      "command": "npm run test:permission",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1164
+    },
+    {
+      "name": "single-html",
+      "command": "npm run test:single",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 5704
+    },
+    {
+      "name": "offline-pwa",
+      "command": "npm run test:offline",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 5128
+    },
+    {
+      "name": "compression-browsers",
+      "command": "node tests/e2e/compression.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 64,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 38931
+    },
+    {
+      "name": "pwa-compression-compat",
+      "command": "node tests/e2e/pwa-compat.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 289,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 45626
+    },
+    {
+      "name": "delivery-original-text",
+      "command": "node tests/e2e/delivery.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 316,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 31554
+    },
+    {
+      "name": "installed-pwa-upgrade",
+      "command": "node tests/e2e/pwa-upgrade.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 68,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 20464
+    },
+    {
+      "name": "benchmark",
+      "command": "npm run benchmark",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 2631
+    },
+    {
+      "name": "pages-build",
+      "command": "node scripts/build-qrcode-pages.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1342
+    },
+    {
+      "name": "pages-offline",
+      "command": "node tests/e2e/offline.mjs --pages",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 2012
+    },
+    {
+      "name": "pages-camera",
+      "command": "node tests/e2e/camera.mjs --pages",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 51037
+    },
+    {
+      "name": "pages-update",
+      "command": "node tests/e2e/lifecycle.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1560
+    },
+    {
+      "name": "package",
+      "command": "node scripts/package-qrcode-web.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 181
+    },
+    {
+      "name": "packaged-validation",
+      "command": "node scripts/verify-qrcode-release.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 5146
+    },
+    {
+      "name": "packaged-pwa-compat",
+      "command": "node scripts/verify-qrcode-pwa-release.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 6791
+    }
+  ],
+  "passed": 951,
+  "failed": 0,
+  "skipped": 0
+}

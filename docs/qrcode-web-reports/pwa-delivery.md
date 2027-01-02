@@ -1,78 +1,92 @@
-# 二维码 Web/PWA 兼容专项交付报告
+# 二维码 Web/PWA 1.2.2 交付报告
 
-日期：2027-01-02（Asia/Shanghai）。正式版已发布。手机真机测试待验证。
+日期：2027-01-02。正式交付实况在发布后补齐；本报告不把历史报告或桌面模拟作为手机成功证据。1.2.1 的原报告已归档为 pwa-delivery-1.2.1.md。
 
-## 一、问题根因与证据
+## 一、真实问题根因
 
-1. **已复现 E13：默认单次摄像头多帧接收失败。** 正式接收端 1.2.0 的 main.js:handleDecoded 在单次摄像头分支先显示 rawText、暂停并 return，没有进入 ScanSession.accept。正式生成端 1.1.0 的多帧压缩二维码第一帧虽经 WASM 成功识图，却未存入接收会话；手动切连续需要重扫首片。模拟真实视频像素验证 firstFrameStored=false、paused=true、display=QRT:1|。
-2. **已复现 E08/E13：默认单次图片显示协议字符串。** 批量图片路径另写 accept + setSingleResult。多片在会话里已收齐，但仍停留单次页面并显示最后一帧 wire payload。HTML/PWA、源码构建、公开 Pages 均重现；Chromium 与 WebKit 一致。
-3. **协议算法没有发现已复现 Bug。** 正式1.1.0原HTML经UI产生16类PNG，A/B实际compression=d，C=n；正式1.2.0 HTML/PWA、基线源码与公开Pages在连续模式下两种引擎全部16例还原。QRT/1 的 Raw DEFLATE、Base64URL、原UTF-8长度与CRC32语义保持不变，未用GZIP或zlib替代raw。
-4. **已复现历史缓存能力差异，但未直接检查用户手机。** 真实安装并缓存1.0.0后，QRT/1被作为普通文本（E02）。1.2.0旧SW可长期waiting，页面不主动update、不协调激活、不刷新，旧窗口保持时无法取得新版代码。不能据此断言具体用户一定运行旧版（E10需其诊断核实）。旧1.2.0已安装窗口关闭后立刻重开也可能继续持有旧控制器，首次迁移需等浏览器自然激活。
-5. **未证实历史新旧资源混用或iOS专属故障。** 原1.2.0有SRI/内容缓存隔离，未以无证据的E11/E12/E14解释用户手机。测试覆盖Worker构造失败的本地降级；真机相机、Safari系统生命周期与文件分享仍未确认。
+本轮先读取真实远程、下载正式附件并校验固定 SHA256，再用真实生成端 1.1.0 导出的 PNG，进入历史扫码端正式图片和摄像头入口。
 
-原始基线记录：[pwa-reproduction.json](pwa-reproduction.json)（171项观察，包含预期失败），固定Release SHA256和生成方法见 scripts/prepare-qrcode-compat.mjs。复现不是只测协议字符串，也不是用重建的旧版本代替正式附件。
+已确证两项 1.2.1 缺陷，Chromium 与 WebKit 均独立复现：
 
-## 二、修改结果
+1. 接收任务已达四个时，新多帧被 ScanSession 拒收；main.js 的 handleDecoded 仍进入 setSingleResult，renderSinglePanel 的多帧分支默认显示 rawText 且保持复制可用。结果把 QRT:1 分片当成单次结果。这是拒收分支的结果渲染缺陷。
+2. 已接收单帧任务 A，再接收独立单帧任务 B，用户取消切换旧活动任务时，单次面板显示 B，但 currentResultText 始终读取 session.activeTask A；一键复制和 TXT 实际内容均为 A。分享使用相同出口，有同一数据源缺陷。旧附件的复制/TXT 错误已真实验证，分享旧缺陷由代码调用链确认。
 
-- 接收端 **1.2.0 → 1.2.1**；生成端维持 **1.1.0**，默认智能压缩、容量统计、播放/导出与旧模式均保留。没有为了发版修改正常生成端。
-- main.js统一摄像头/图片协议处理；单帧恢复值直接用于显示/复制/导出；多帧先保存当前片再自动连续接收。会话隔离、切换提示、去重/乱序、恢复存储、输出上限和校验全部保留。按实际taskId与原文确认保存，复制另一会话不会错误标记旧任务可丢弃。
-- offline.js/public/sw.js实现自动/手动更新、网络版本查询、30秒节流、完整SRI预缓存、全窗口安全激活、单次刷新保护、任务期间延后、更新失败保留旧版离线和只清本项目缓存。
-- 每次构建 version.json 包含 appVersion/buildId/protocolVersions/commit/builtAt，运行JS、单HTML与SW共用实际元数据；Build ID为版本 + SHA短码 + 本次构建指纹。
-- manifest保持1.2.0的start_url=./、scope=./、无id，SW仍为原sw.js与原scope；保留1.0.0旧index.html安装入口。没有改PWA路径或每版改变SW URL。
-- 设置增加版本与更新、检查更新、应用更新、8项协议自检和诊断复制；自检复用ScanSession与独立vectors.json，不含用户真实文本/payload。
-- compat-samples/提供正式1.1.0产生的A单帧压缩、B多帧压缩、C未压缩PNG、原始TXT和provenance；随PWA diagnostics/离线分发。
-- 具体文件以功能提交diff及接力记录为准；主要范围为接收端main/offline/self-test、SW/build-info/build、UI、版本/说明、共享向量/样例、相关tests/scripts和原deploy-pages.yml。
-- 未修改 qrcode-multi-scanner 原生Android、其他Android/iOS或Electron项目；无后端、无CDN、未关闭智能压缩、未删除旧协议或离线功能。
+正常压缩路径未复现手机报告：Ego 正式站点 4,770 字节 d PNG 经正式 1.2.1 图片入口恢复一致；两引擎正常单帧压缩摄像头路径也一致。上述两个缺陷是否触发了用户手机原反馈，尚未确证，不能描述成唯一原因。
 
-| 输入 | 1.2.1结果 |
+旧 PWA 缓存：1.0.0 对 QRT/1 显示协议文本，1.2.0 单次多帧入口有历史缺陷，真实附件与缓存环境已观测。用户手机是否仍由这些旧构建控制，待手机诊断确认；没有清理用户缓存。1.2.1 正式站点观测 Build ID 为 1.2.1-e6745233-285682ddd4，页面与 SW 一致。
+
+先前测试遗漏了“四任务拒收后多帧显示”和“多个单帧显示 B、活动任务仍为 A”的组合。旧测试的单个任务成功、自检或 inflateRaw 成功不能覆盖这两个最终出口。
+
+### 完整调用链十四项检查
+
+| 项目 | 实际结论 |
 |---|---|
-| 正式生成端1.1.0 QRT/1 d 单帧/多帧 | 自动恢复，首片保留，多帧自动连续 |
-| QRT/1 n | Base64URL解码并检查长度/CRC32 |
-| 中文/Emoji/CRLF/首尾空格 | 原文逐字节恢复 |
-| 历史普通文本/纯文本分片 | 保持原单次/顺序合并与重复片显式追加 |
-| 历史JSON/GZIP + MD5 | 保持原语义并受解压限额保护 |
-| 损坏字段/编码/流/CRC/长度 | 分阶段诊断，拒绝未经校验的输出 |
+| 1 单次直接显示字符串 | 1.2.1 正常压缩分支恢复原文；拒收多帧分支确有原协议泄露，已修复 |
+| 2 摄像头绕过协议 | 两模式均通过 handleDecoded → ReceiveController → ScanSession |
+| 3 Worker / 图片不同 | 均由 Scanner 返回像素识别结果，进入同一入口；正式回归核验 |
+| 4 原文被覆盖 | 正常恢复未发现覆盖；拒收/多任务出口的问题已独立修复 |
+| 5 暂停丢首帧 | 1.2.1 正常路径先接收再连续；保留，新增双引擎视频回归 |
+| 6 异步未等待 | Scanner.decode 被 await；会话恢复同步完成后才输出，无悬空解压 Promise |
+| 7 合并前解压 | 仅收齐后按序连接，随后 Base64URL / Raw DEFLATE / 长度 / CRC32 / UTF-8 |
+| 8 协议失败回退 | QRT 保留前缀严格报错，未知版本为 UNSUPPORTED_PROTOCOL，不回退文本 |
+| 9 复制读原始字段 | 单次复制已取恢复值；一键复制/保存多任务读旧任务确证并修复 |
+| 10 iOS 降级绕协议 | 同 WASM 主线程降级后仍进同一入口；WebKit 降级测试通过，iOS 真机待验 |
+| 11 已有接收任务 | 四任务拒收、独立任务显示/输出错配已复现并修复；不混合任务 |
+| 12 协议版本混用 | 保留共享 QRT/1、历史 JSON/GZIP/MD5、纯文本；任务命名空间隔离 |
+| 13 陈旧缓存资源混用 | 新构建使用完整 SRI 缓存与多窗口协调；旧安装迁移回归通过；手机实际缓存待确认 |
+| 14 版本号与代码不符 | 正式基线一致；新版 CI/Pages/Release 将核对同提交和 Build ID，不只检查 UI |
 
-自动更新先在线无缓存查询版本并registration.update，下载成功才waiting。扫描/未完成任务/未保存结果时延后；完成、暂停并复制/导出后，所有同scope窗口均确认空闲和锁定操作才skipWaiting。controllerchange后仅必要刷新一次。新客户端均报告同Build ID后清理本scope旧缓存；1.0.0无scope缓存仅删除本路径条目，保留其他项目条目。历史页面不响应消息时不强制接管，等所有旧窗口关闭后浏览器自然激活。
+## 二、本次代码修改
+
+- src/receiver.js：统一接收控制器；区分 PLAIN_TEXT、PROTOCOL_RECEIVING、PROTOCOL_DECODING、PROTOCOL_COMPLETE、PROTOCOL_ERROR、UNSUPPORTED_PROTOCOL。rawScanText 仅内部解析；decodedText 仅在完成时存在。
+- src/main.js：所有扫码来源调用统一控制器。拒收、缺片和错误无成功输出；当前单次结果的显示、复制、一键复制、TXT、分享统一取 decodedText，单独记录任务是否已保存。用户文本使用 textContent。
+- src/protocol.js、session.js：继续调用原共享实现，增加不含内容的阶段结果；不新增 QRT/2，不更改生成端运行代码，解压上限和分片安全检查保留。
+- src/file.js：用户取消系统分享不再被视作已保存，不自动解除更新保护。
+- src/offline.js、index.html：显示远端版本、SW 状态、最近检查状态和接收来源、算法、分片、解压、长度/CRC32 诊断；不记录原文、完整载荷或剪贴板内容。null 表示不适用或尚未确认。
+- tests/e2e/delivery.mjs、live-delivery.mjs、delivery-baseline.mjs：独立原文出口、正式基线、线上生成/接收测试。保留所有历史测试，扩充 SQL、HTML、BOM、CRLF、多帧 n 和历史 1.2.1 原地升级。
+- scripts/test-qrcode-web.mjs、package-qrcode-web.mjs、publish-qrcode-release.py：必要门禁、产物来源清单与可恢复发布；从成功 CI 下载产物，不重建后改名。
+- deploy-pages.yml：verify → deploy → online → publish，最终核验真实 PNG、视频、复制、TXT；发布后刷新已有下载索引。fmac-front-ci.yml 仅增加分支过滤防止 Tag 误触发并更新受支持 Actions，不修改业务。
+- 两端 README/CHANGELOG、根 README、下载中心、发布规范、项目映射和诊断页面同步整理。生成端仍为 1.1.0，智能压缩默认开启。
 
 ## 三、测试结果
 
-本轮[完整本地回归](pwa-local-1.2.1.json)共 24 阶段，706 通过、0 失败、0 跳过。旧版升级 54 项，产物审计 38 项。以下为保留的上一轮开发记录。
+- 完整本地回归：25 阶段，951 通过、0 失败、0 跳过，Node 24.20.0 / macOS。证据 pwa-local-1.2.2.json。
+- 独立原文回归：316 检查通过，双引擎真实 PNG → 正式图片入口、真实视频帧 → 摄像头入口，检查最终字符串与 UTF-8 字节、剪贴板参数、TXT 实际字节、分享文件参数。含任务上限、多任务和取消分享。证据 pwa-original-text-1.2.2.json。
+- PWA 升级专项：68 检查通过，真实 1.0.0 / 1.2.0 / 1.2.1 原地升级、后续构建、多窗口、下载失败回退、待激活缓存保护、前台节流、离线恢复。证据 pwa-upgrade-1.2.2.json。
+- 正式基线为观测记录，保留预期历史失败，不将其计作新版通过或伪造成手机复现。证据 pwa-baseline-1.2.2.json。
+- Ego 可用，已使用正式线上生成端导出真实 PNG 并在正式接收端恢复；保留原 1.2.1 SW/Cache Storage 窗口用于真实站点更新核对。
+- Chromium/WebKit 为桌面自动化，视频为受控 canvas MediaStream；移动视口/standalone 为模拟。Android/iOS 真机摄像头、实际安装与操作系统分享面板未验证。
+- 测试期间修正两项测试环境问题：独立运行的旧脚本缺少报告目录，增加 mkdir；前后台断言改为检查实际 track 运行状态而非不相关的 cameraReady 字段，仍要求原分片及最终原文字节不丢失。首次本地线上脚本使用错误 Pages 子路径，改为正确 /learning-lab/ 挂载后重新执行；不作为应用失败或通过依据。
 
-- 原有344项覆盖保留；本地完整23阶段672项通过、0失败/跳过（最终UI微调前），见 [本地完整摘要](pwa-local-test-summary.json)。
-- 上轮修改后真实PNG专项 **249/249**、旧安装升级 **48/48**、产物审计 **37/37**、打包实际运行 **20/20**。见 [图像专项](pwa-compat-local.json)、[旧安装升级](pwa-upgrade-local.json)、[打包专项](pwa-packaged-local.json)。不同套件有重叠，不能把它们简单相加当独立覆盖数量。
-- Chromium和桌面WebKit、390×844视口、standalone模拟、正常在线和失去真实本地源站网络、PWA/单HTML均覆盖。模拟视频流包含真实QR像素，走video→capture→Worker/WASM→会话，不是直接调用handleDecoded冒充相机。
-- 真实1.0.0和1.2.0正式ZIP在同origin/scope实际注册SW并填充Cache Storage，再切换静态服务器为新版，保留注册和缓存，关闭全部旧客户端并观察浏览器自然激活后重开。升级后断网冷启和压缩PNG恢复通过。
-- 覆盖下载失败保留旧离线、多窗口忙碌/无响应延后、完成并保存后安全激活、旧资源不混用、无更新循环、同源其他项目缓存保留、前台/online触发及节流。
-- 不依赖CompressionStream/DecompressionStream/BarcodeDetector。Worker受限后仍经本地相同引擎恢复压缩PNG。错误QR图片实际验证E03/E05/E06/E07，失败时禁复制原始协议帧。
-- **没有Android/iOS真机；adb不可用，xcrun simctl未安装。真机与Simulator测试未执行。** 桌面WebKit不是iOS设备，standalone模拟不是系统实际安装。真实对焦、HEIC、系统分享/剪贴板与缓存回收需用户设备验证。
-- 旧WebKit自动化offline标记同时破坏本地FileReader，因此WebKit采用停止实际静态源站的方式验证断网；Chromium同时覆盖真正context.setOffline。没有把页面route拦截当成SW全局断网。
+### A01–A32 验收映射
 
-## 四、发布结果
+A01 默认压缩实际 d：正式 1.1.0 PNG 独立识图与线上生成测试。
+A02/A03/A04：独立 delivery.mjs 的两引擎单次、连续和首帧自动连续视频入口。
+A05/A06/A07：乱序、重复和缺片/拒收不输出；A08/A09 单/多图；A10 n 单/多帧；A11 普通文本；A12 历史 JSON/GZIP；A13–A17 损坏 CRC/长度/Base64URL/DEFLATE/版本均明确失败。
+A18–A21：复制、一键复制、TXT 实际字节、分享文件参数、中文繁体/Emoji/代码/BOM/空格/CRLF/LF。
+A22 降级；A23 离线；A24 真实历史升级；A25 后续构建更新；A26 多窗口；A27 下载失败；A28 边扫边检查；A29 前后台。
+A30/A31 下载 HTML/PWA ZIP 实际运行由 verify-qrcode-pwa-release.mjs 验证；A32 Pages 正式生成、下载 PNG、独立识图、图片及视频接收、复制/TXT，在部署后执行，不用本地结果冒充线上。
 
-**[正式 Release v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1)** 已公开，非草稿、非预发布。Tag、[成功工作流](https://github.com/zhihengdu/learning-lab/actions/runs/53237261047) 与 GitHub Pages 部署 9016626151 均指向 `e6745233139dc20d1b8bfab0955707c0c4099351`。[公开版本](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/version.json)、运行页面、SW、ZIP、单文件的 Build ID 为 `1.2.1-e6745233-285682ddd4`。
+## 四、GitHub 交付状态
 
-- [CI 摘要](pwa-ci-1.2.1.json)记录 Ubuntu 24.04、Node 22 的 24 阶段，722 项通过、0 失败、0 跳过。verify 和 deploy 成功。比本地多 16 项，来自干净环境中重新生成并识别的 16 类样本，本地复用了已验证的样本。
-- [公开页面实测](pwa-public-1.2.1.json)共 45 项通过。桌面 Chrome 和 WebKit 均完成联网版本检查、真实 PNG 恢复、复制、导出、自检与诊断资源检查。Chrome 另验证断网重启。WebKit 离线验证通过关闭 ZIP 的本地静态源站完成。
-- [发布与下载证据](pwa-release-1.2.1.json)记录公开首页导航、生成端默认智能压缩生成的 1 张和 6 张 d 帧，以及 1,846 和 13,400 字节原文的无损恢复。另用部署前保存的 Chrome 1.2.0 同源配置，调用浏览器注册的 update() 检查，观察 waiting，关闭旧窗口，激活后重开并断网解压多帧。未清缓存。
-- 同一 CI 的 qrcode-web-release 下载后分别通过 8 项跨端和 20 项接收端验证。公开后三附件重新下载，逐字节一致，SHA256 通过。公开 HTML 与 ZIP 重跑 20 项全部通过。原生成端 1.1.0 和历史附件不变。
+- 默认分支：master，仓库 zhihengdu/learning-lab。
+- 发布功能 SHA、Push、Actions Run ID、Pages 实际版本/Build ID、Release Tag/URL 和实际附件 SHA256：等待本轮真实 CI 与部署后填入。
+- 安装入口：https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/
+- 生成端：https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/
+- 诊断样例：https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/
+- 原工作区存在阅读器等未提交改动，开发位于独立 worktree；未改动原生 Android 扫码器、Electron 传输工具或其他项目业务。
 
-| 附件 | 字节 | SHA256 |
-|---|---:|---|
-| [qrcode-multi-scanner-web-1.2.1-pwa.zip](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1-pwa.zip) | 1379225 | `6de02d24f1457b13562a49de32968f7bda6c0150db94913d2759d35846cea7c4` |
-| [qrcode-multi-scanner-web-1.2.1.html](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1.html) | 1535282 | `71213c209391d99793eef4a4decdfcf326d2cdb755768ca349e1d4c5a07be069` |
-| [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/SHA256SUMS.txt) | 207 | `3de87ba3cd05c687d041f2453c0abf231a04fc00492a5ef1fb3d8f81130d4317` |
+## 五、历史 Release 整理
 
-### 首次提交与失败记录
+已读取所有 12 个公开 Release、全部 Tag 和实际附件，生成统一中文说明预览；正式应用和附件/发布时间/Tag 保留核验将在新版验证后记录。
 
-首次功能提交 d4831d1e55834ccece7bb90e94082858b202311a。已ff-only合入master并SSH推送。HTTPS OAuth无workflow scope被拒绝后使用已有SSH权限，未force。原35项未提交状态和diff SHA256完全相同。
+范围：接收端 1.0.0 / 1.2.0 / 1.2.1、生成端 1.1.0 / 1.0.0-web、原生 Android 0.1.0、Router Title Jump 1.1.0、Instagram Downloader 1.1.0、API Debug Toolkit 1.0.0、合成大西瓜 Android 1.0.4、Vue Impact 0.2.0、历史混合 v1.0.0。历史混合保持单个原 Tag，并在下载中心按两个项目独立索引。
 
-[首次 CI](https://github.com/zhihengdu/learning-lab/actions/runs/53227413760) 在 1.0.0 升级测试中失败。[失败报告](pwa-ci-failure-53227413760.json) 和本地 Chromium 129 复现表明，测试过早写入其他项目缓存，旧版激活过程删除了该键。改用同步状态判断等待实际激活，核验两个缓存的响应正文。另修复旧窗口重开误删等待更新缓存以及诊断目录离线访问。详见[接力记录](../qrcode-pwa-compat-progress.md)。
+脚本从 GitHub 实际 Assets 取名称、大小和下载链接，修复 Actions URL 后错误中文句号；保留原始正文档案，并在前面补正项目平台、最新稳定版本、迁移和兼容限制。1.2.1 手机问题不写成已确证根因；1.0.0 不声称支持 QRT/1。
 
-## 五、用户实际操作
+## 六、用户实际需要的操作
 
-1. Android旧PWA：联网从原图标打开，保存当前任务，关闭本项目所有Chrome标签/PWA窗口，等数秒再从图标开。iOS同样操作；必要时仅从多任务界面关闭该PWA后重开。旧代码无法响应新版消息，首次迁移不保证旧窗口一直开着就更新；不要求卸载或清站点数据。
-2. 新版设置 →「版本与更新」确认1.2.1和实际Build ID、离线资源就绪。以后默认自动检查；也可按「检查更新」，远端失败/离线会如实提示。
-3. 若有任务，先继续收齐、暂停相机并复制/导出；新版准备好后安全自动更新。「应用更新」也受相同保护。
-4. 按「协议自检」，应8项通过；一键复制诊断可提供浏览器/SW/Build ID/错误阶段，不会默认复制用户真实扫码内容。
-5. 打开 diagnostics/ 测试页，先扫A再扫B，或按B的6张PNG导入；应自动进入连续接收且无首片丢失。恢复内容与下载的原始TXT逐字节对照，C应保持无压缩支持。
+1. Android 用 Chrome，iOS 用 Safari 打开扫码入口并添加到主屏幕。PWA 无需 APK/IPA；ZIP 是自主部署静态目录，HTML 不保证 iOS 文件 App 可运行。
+2. 已安装用户从原图标联网启动，设置检查版本 1.2.2 和本报告最终 Build ID，等待离线资源就绪；先暂停扫码、保存任务，再安全应用更新。旧版 1.0.0/1.2.0 必要时关闭本项目全部窗口，等待浏览器自然激活后重开，不默认卸载或清空数据。
+3. 打开 diagnostics，默认单次模式先扫 A，再任意顺序扫 B 全部片；结果应与对照 TXT 完全一致，不能是 QRT:1、Base64URL 或单片载荷。复制和导出 TXT 对照原文。
+4. 如仍失败，设置 → 复制诊断信息；提供版本、Build ID、SW 状态、来源、分片、解压和校验结果。无需提供私人原文或完整二维码载荷。

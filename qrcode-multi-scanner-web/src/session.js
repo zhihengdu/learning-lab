@@ -6,6 +6,7 @@ import {
   KIND_QRT,
   newProtocol,
   KIND_PLAIN,
+  recoveryValidation,
 } from './protocol.js'
 
 /**
@@ -326,6 +327,7 @@ export class ScanSession {
       checksumActual: result.checksumActual,
       checksumVerified: result.checksumVerified,
       error: result.error ?? null,
+      validation: result.validation || recoveryValidation(result, task.compression),
     }
     return task.recovery
   }
@@ -444,6 +446,7 @@ export class ScanSession {
         checksumVerified: recovery.checksumVerified,
         checksumExpected: recovery.checksumExpected,
         checksumActual: recovery.checksumActual,
+        validation: recovery.validation,
       }
     }
 
@@ -455,6 +458,7 @@ export class ScanSession {
       checksumVerified: true,
       checksumExpected: recovery.checksumExpected,
       checksumActual: recovery.checksumActual,
+      validation: recovery.validation,
     }
   }
 }

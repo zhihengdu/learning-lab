@@ -82,7 +82,7 @@ try {
   for (const [engine, launcher] of Object.entries({ chromium, webkit }).filter(([name]) => !process.env.QR_TEST_ENGINE || name === process.env.QR_TEST_ENGINE)) {
     const browser = await launcher.launch({ headless: true })
     try {
-      for (const version of ['1.0.0', '1.2.0']) {
+      for (const version of ['1.0.0', '1.2.0', '1.2.1']) {
         state.dir = path.join(published, 'scanner-' + version, 'pwa'); state.offline = false; state.fail = null
         const context = await pwaContext(browser)
         let page = await context.newPage()
@@ -103,6 +103,19 @@ try {
         // This calls the browser lifecycle API, not any newly-added application UI.
         await nativeCheck(page); await waiting(page)
         check(engine + ' ' + version + ' old client held safely, no forced takeover', await page.evaluate(() => window.__previousController === navigator.serviceWorker.controller))
+        if (version === '1.2.1') {
+          check(engine + ' 1.2.1 pending first frame protected', await page.evaluate(() => window.__qms.session.getProgress().received === 1 && window.__qms.build.appVersion === '1.2.1'))
+          await importImages(page, multi, multi.files.slice(1))
+          assert.equal(await page.textContent('#result-content'), multi.text)
+          await page.click('#btn-copy-all')
+          await buildIs(page, currentBuild)
+          check(engine + ' 1.2.1 saved task safely upgrades in place', true)
+          check(engine + ' 1.2.1 other project caches retained', await retained(page))
+          await offlineDecode(page)
+          check(engine + ' 1.2.1 updated offline original bytes', Buffer.from(await page.textContent('#result-content')).equals(Buffer.from(multi.text)))
+          await context.close()
+          continue
+        }
         await page.reload()
         check(engine + ' ' + version + ' reload still uses cached historical HTML while window open', await page.evaluate(() => !window.__qms?.build))
         // A same-origin observer outside the app scope watches the browser's

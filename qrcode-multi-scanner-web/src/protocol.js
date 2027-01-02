@@ -1,6 +1,26 @@
 import pako from 'pako'
 import { parseFrame, createProtocol, inflateBounded, MAX_ORIGINAL_BYTES, MAX_PARTS, MAX_FRAME_BYTES } from '../../qrcode-web-shared/protocol.js'
-export const newProtocol = createProtocol(pako)
+const sharedProtocol = createProtocol(pako)
+// Telemetry describes the shared decoder's result, without a second decoder
+// or a copy of its payload. null means the stage was not reached/confirmed.
+export function recoveryValidation(result, compression) {
+  const checks = { base64Decoded: null, decompressed: null, lengthVerified: null, crc32Verified: null, utf8Decoded: null }
+  if (result.ok) return { base64Decoded: true, decompressed: compression === 'n' ? null : true, lengthVerified: compression === 'gzip' ? null : true, crc32Verified: compression === 'gzip' ? null : true, utf8Decoded: true }
+  const error = result.error || ''
+  if (/Base64|编码/.test(error)) checks.base64Decoded = false
+  else if (/压缩|解压/.test(error)) { checks.base64Decoded = true; checks.decompressed = false }
+  else if (/长度/.test(error)) { checks.base64Decoded = true; checks.decompressed = compression === 'd' ? true : null; checks.lengthVerified = false }
+  else if (/CRC32/.test(error)) { checks.base64Decoded = true; checks.decompressed = compression === 'd' ? true : null; checks.lengthVerified = true; checks.crc32Verified = false }
+  else if (/UTF-8/.test(error)) { checks.base64Decoded = true; checks.decompressed = compression === 'n' ? null : true; checks.lengthVerified = compression === 'gzip' ? null : true; checks.crc32Verified = compression === 'gzip' ? null : true; checks.utf8Decoded = false }
+  return checks
+}
+export const newProtocol = {
+  ...sharedProtocol,
+  recover(meta, data) {
+    const result = sharedProtocol.recover(meta, data)
+    return { ...result, validation: recoveryValidation(result, meta.compression) }
+  },
+}
 export const KIND_QRT = 'qrt'
 
 

@@ -7,6 +7,8 @@ on:
       - 'qrcode-multi-scanner-web/**'
       - 'qrcode-web-shared/**'
       - 'scripts/*qrcode*.mjs'
+      - 'scripts/publish-qrcode-release.py'
+      - 'scripts/maintain-release-notes.py'
       - '.github/workflows/deploy-pages.yml'
   pull_request:
     paths:
@@ -14,6 +16,8 @@ on:
       - 'qrcode-multi-scanner-web/**'
       - 'qrcode-web-shared/**'
       - 'scripts/*qrcode*.mjs'
+      - 'scripts/publish-qrcode-release.py'
+      - 'scripts/maintain-release-notes.py'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -29,12 +33,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             qrcode-transfer-web/package-lock.json
@@ -52,7 +56,7 @@ jobs:
         run: node scripts/test-qrcode-web.mjs
       - name: Upload tests and benchmark
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: qrcode-web-test-reports
           overwrite: true
@@ -60,12 +64,12 @@ jobs:
             qrcode-web-shared/test-results/
             qrcode-multi-scanner-web/test-results/
             docs/qrcode-web-reports/benchmark.*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: qrcode-web-release
           overwrite: true
           path: qrcode-web-shared/release/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: qrcode-multi-scanner-web/site
 
@@ -81,6 +85,100 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6.0.0
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
+
+  online:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --prefix qrcode-multi-scanner-web
+      - run: npm ci --prefix qrcode-transfer-web
+      - name: Install locked browsers
+        working-directory: qrcode-multi-scanner-web
+        env:
+          PLAYWRIGHT_DOWNLOAD_HOST: https://cdn.playwright.dev
+        run: npx playwright-core install --with-deps chromium webkit
+      - name: Frozen generator image fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/prepare-qrcode-compat.mjs
+      - name: Actual public version, PNG, video entry, copy and TXT
+        env:
+          QR_EXPECT_COMMIT: ${{ github.sha }}
+        run: |
+          node qrcode-multi-scanner-web/tests/e2e/public-pwa.mjs
+          node qrcode-multi-scanner-web/tests/e2e/live-delivery.mjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: qrcode-online-reports
+          path: qrcode-multi-scanner-web/test-results/
+
+  publish:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: [verify, deploy, online]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --prefix qrcode-multi-scanner-web
+      - name: Install locked browsers
+        working-directory: qrcode-multi-scanner-web
+        env:
+          PLAYWRIGHT_DOWNLOAD_HOST: https://cdn.playwright.dev
+        run: npx playwright-core install --with-deps chromium webkit
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: qrcode-web-release
+          path: verified-release
+      - name: Frozen generator fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/prepare-qrcode-compat.mjs
+      - name: Publish missing project versions from verified artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for project in qrcode-multi-scanner-web qrcode-transfer-web; do
+            version=$(node -p "require('./' + process.argv[1] + '/package.json').version" "$project")
+            tag="$project-v$version"
+            if gh release view "$tag" --json isDraft --jq .isDraft > /tmp/existing-release; then
+              if [ "$(cat /tmp/existing-release)" = false ]; then
+                echo "Published version retained: $tag"
+                continue
+              fi
+            fi
+            python3 scripts/publish-qrcode-release.py --project "$project" --run-id '${{ github.run_id }}' --commit '${{ github.sha }}' --artifacts verified-release
+          done
+      - name: Refresh project download center without workflow loops
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update-release-index.py
+          python3 scripts/update-release-index.py --check
+          if ! git diff --quiet -- README.md docs/RELEASES.md; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add README.md docs/RELEASES.md
+            git commit -m 'docs(releases): refresh verified project downloads'
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi

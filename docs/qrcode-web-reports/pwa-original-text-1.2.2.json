@@ -1,0 +1,1904 @@
+{
+  "phoneTested": false,
+  "passed": 316,
+  "failed": 0,
+  "skipped": 0,
+  "records": [
+    {
+      "id": "A01",
+      "engine": "chromium",
+      "name": "published generator selected raw DEFLATE",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "chromium",
+      "name": "A-single-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "chromium",
+      "name": "A-single-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "chromium",
+      "name": "A-single-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "A-single-compressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "A-single-compressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "chromium",
+      "name": "A-single-compressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "chromium",
+      "name": "A-single-compressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "chromium",
+      "name": "A-single-compressed completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "chromium",
+      "name": "A-single-compressed diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "chromium",
+      "name": "B-multi-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "chromium",
+      "name": "B-multi-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "chromium",
+      "name": "B-multi-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "B-multi-compressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "B-multi-compressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "chromium",
+      "name": "B-multi-compressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "chromium",
+      "name": "B-multi-compressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "chromium",
+      "name": "B-multi-compressed completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "chromium",
+      "name": "B-multi-compressed diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C-uncompressed final text",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C-uncompressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C-uncompressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "C-uncompressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "C-uncompressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "chromium",
+      "name": "C-uncompressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "chromium",
+      "name": "C-uncompressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C-uncompressed completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C-uncompressed diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C2-uncompressed-multi final text",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C2-uncompressed-multi UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C2-uncompressed-multi no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C2-uncompressed-multi completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "chromium",
+      "name": "C2-uncompressed-multi diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "english final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "english UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "english no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "english completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "english diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "chinese final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "chinese UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "chinese no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "chinese completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "chinese diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "emoji final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "emoji UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "emoji no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "emoji completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "emoji diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "multiline final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "multiline UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "multiline no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "multiline completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "multiline diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "spaces final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "spaces UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "spaces no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "spaces completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "spaces diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "crlf final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "crlf UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "crlf no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "crlf completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "crlf diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "json final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "json UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "json no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "json completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "json diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "javascript final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "javascript UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "javascript no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "javascript completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "javascript diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "sql final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "sql UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "sql no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "sql completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "sql diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "html-bom final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "html-bom UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "html-bom no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "html-bom completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "html-bom diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "repeated final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "repeated UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "repeated no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "repeated completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "repeated diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "random final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "random UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "random no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "random completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "random diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D-plain final text",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D-plain UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D-plain no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D-plain completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "chromium",
+      "name": "D-plain diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "chromium",
+      "name": "E-json-gzip final text",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "chromium",
+      "name": "E-json-gzip UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "chromium",
+      "name": "E-json-gzip no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "chromium",
+      "name": "E-json-gzip completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "chromium",
+      "name": "E-json-gzip diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "protocol-looking-text final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "protocol-looking-text UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "protocol-looking-text no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "protocol-looking-text completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "chromium",
+      "name": "protocol-looking-text diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "C-uncompressed final text",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "C-uncompressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "C-uncompressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "C-uncompressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "C-uncompressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "chromium",
+      "name": "C-uncompressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "chromium",
+      "name": "C-uncompressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "engine": "chromium",
+      "name": "rejected multi frame never displayed as wire success",
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "engine": "chromium",
+      "name": "rejection diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "engine": "chromium",
+      "name": "missing frames withhold all outputs",
+      "ok": true
+    },
+    {
+      "id": "A06",
+      "engine": "chromium",
+      "name": "duplicate first frame deduplicated",
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "engine": "chromium",
+      "name": "B-multi-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "engine": "chromium",
+      "name": "B-multi-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "engine": "chromium",
+      "name": "B-multi-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A13",
+      "engine": "chromium",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A13",
+      "engine": "chromium",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A13",
+      "engine": "chromium",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A14",
+      "engine": "chromium",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A14",
+      "engine": "chromium",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A14",
+      "engine": "chromium",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A15",
+      "engine": "chromium",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A15",
+      "engine": "chromium",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A15",
+      "engine": "chromium",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A16",
+      "engine": "chromium",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A16",
+      "engine": "chromium",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A16",
+      "engine": "chromium",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A17",
+      "engine": "chromium",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A17",
+      "engine": "chromium",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A17",
+      "engine": "chromium",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "chromium",
+      "name": "cancelled share keeps unsaved result protected",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "chromium",
+      "name": "A-single-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "chromium",
+      "name": "A-single-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "chromium",
+      "name": "A-single-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "chromium",
+      "name": "same protocol after Worker and image fallback",
+      "ok": true
+    },
+    {
+      "id": "A02",
+      "engine": "chromium",
+      "name": "actual video capture final original bytes",
+      "ok": true
+    },
+    {
+      "id": "A02",
+      "engine": "chromium",
+      "name": "camera diagnostic and CRC verified",
+      "ok": true
+    },
+    {
+      "id": "A03",
+      "engine": "chromium",
+      "name": "actual video capture final original bytes",
+      "ok": true
+    },
+    {
+      "id": "A03",
+      "engine": "chromium",
+      "name": "camera diagnostic and CRC verified",
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "engine": "chromium",
+      "name": "first video frame stored before automatic continuous",
+      "ok": true
+    },
+    {
+      "id": "A28",
+      "engine": "chromium",
+      "name": "update check while scanning preserves frame/build",
+      "ok": true
+    },
+    {
+      "id": "A29",
+      "engine": "chromium",
+      "name": "foreground resumes video without losing task",
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "engine": "chromium",
+      "name": "actual video capture final original bytes",
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "engine": "chromium",
+      "name": "camera diagnostic and CRC verified",
+      "ok": true
+    },
+    {
+      "id": "A23",
+      "engine": "chromium",
+      "name": "B-multi-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A23",
+      "engine": "chromium",
+      "name": "B-multi-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A23",
+      "engine": "chromium",
+      "name": "B-multi-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "B-multi-compressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "chromium",
+      "name": "B-multi-compressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "chromium",
+      "name": "B-multi-compressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "chromium",
+      "name": "B-multi-compressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A01",
+      "engine": "webkit",
+      "name": "published generator selected raw DEFLATE",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "webkit",
+      "name": "A-single-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "webkit",
+      "name": "A-single-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "webkit",
+      "name": "A-single-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "A-single-compressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "A-single-compressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "webkit",
+      "name": "A-single-compressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "webkit",
+      "name": "A-single-compressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "webkit",
+      "name": "A-single-compressed completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "engine": "webkit",
+      "name": "A-single-compressed diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "webkit",
+      "name": "B-multi-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "webkit",
+      "name": "B-multi-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "webkit",
+      "name": "B-multi-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "B-multi-compressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "B-multi-compressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "webkit",
+      "name": "B-multi-compressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "webkit",
+      "name": "B-multi-compressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "webkit",
+      "name": "B-multi-compressed completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "engine": "webkit",
+      "name": "B-multi-compressed diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C-uncompressed final text",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C-uncompressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C-uncompressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "C-uncompressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "C-uncompressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "webkit",
+      "name": "C-uncompressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "webkit",
+      "name": "C-uncompressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C-uncompressed completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C-uncompressed diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C2-uncompressed-multi final text",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C2-uncompressed-multi UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C2-uncompressed-multi no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C2-uncompressed-multi completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "engine": "webkit",
+      "name": "C2-uncompressed-multi diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "english final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "english UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "english no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "english completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "english diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "chinese final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "chinese UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "chinese no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "chinese completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "chinese diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "emoji final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "emoji UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "emoji no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "emoji completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "emoji diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "multiline final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "multiline UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "multiline no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "multiline completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "multiline diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "spaces final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "spaces UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "spaces no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "spaces completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "spaces diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "crlf final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "crlf UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "crlf no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "crlf completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "crlf diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "json final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "json UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "json no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "json completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "json diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "javascript final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "javascript UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "javascript no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "javascript completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "javascript diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "sql final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "sql UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "sql no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "sql completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "sql diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "html-bom final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "html-bom UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "html-bom no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "html-bom completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "html-bom diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "repeated final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "repeated UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "repeated no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "repeated completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "repeated diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "random final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "random UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "random no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "random completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "random diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D-plain final text",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D-plain UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D-plain no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D-plain completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "engine": "webkit",
+      "name": "D-plain diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "webkit",
+      "name": "E-json-gzip final text",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "webkit",
+      "name": "E-json-gzip UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "webkit",
+      "name": "E-json-gzip no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "webkit",
+      "name": "E-json-gzip completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "engine": "webkit",
+      "name": "E-json-gzip diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "protocol-looking-text final text",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "protocol-looking-text UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "protocol-looking-text no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "protocol-looking-text completed diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A21",
+      "engine": "webkit",
+      "name": "protocol-looking-text diagnostic excludes text/payload",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "C-uncompressed final text",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "C-uncompressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "C-uncompressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "C-uncompressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "C-uncompressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "webkit",
+      "name": "C-uncompressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "webkit",
+      "name": "C-uncompressed actual share file bytes",
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "engine": "webkit",
+      "name": "rejected multi frame never displayed as wire success",
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "engine": "webkit",
+      "name": "rejection diagnostic",
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "engine": "webkit",
+      "name": "missing frames withhold all outputs",
+      "ok": true
+    },
+    {
+      "id": "A06",
+      "engine": "webkit",
+      "name": "duplicate first frame deduplicated",
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "engine": "webkit",
+      "name": "B-multi-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "engine": "webkit",
+      "name": "B-multi-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "engine": "webkit",
+      "name": "B-multi-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A13",
+      "engine": "webkit",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A13",
+      "engine": "webkit",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A13",
+      "engine": "webkit",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A14",
+      "engine": "webkit",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A14",
+      "engine": "webkit",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A14",
+      "engine": "webkit",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A15",
+      "engine": "webkit",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A15",
+      "engine": "webkit",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A15",
+      "engine": "webkit",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A16",
+      "engine": "webkit",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A16",
+      "engine": "webkit",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A16",
+      "engine": "webkit",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A17",
+      "engine": "webkit",
+      "name": "invalid protocol cannot be copied/exported/shared",
+      "ok": true
+    },
+    {
+      "id": "A17",
+      "engine": "webkit",
+      "name": "explicit error state and diagnostic code",
+      "ok": true
+    },
+    {
+      "id": "A17",
+      "engine": "webkit",
+      "name": "no wire text in output",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "webkit",
+      "name": "cancelled share keeps unsaved result protected",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "webkit",
+      "name": "A-single-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "webkit",
+      "name": "A-single-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "webkit",
+      "name": "A-single-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A22",
+      "engine": "webkit",
+      "name": "same protocol after Worker and image fallback",
+      "ok": true
+    },
+    {
+      "id": "A02",
+      "engine": "webkit",
+      "name": "actual video capture final original bytes",
+      "ok": true
+    },
+    {
+      "id": "A02",
+      "engine": "webkit",
+      "name": "camera diagnostic and CRC verified",
+      "ok": true
+    },
+    {
+      "id": "A03",
+      "engine": "webkit",
+      "name": "actual video capture final original bytes",
+      "ok": true
+    },
+    {
+      "id": "A03",
+      "engine": "webkit",
+      "name": "camera diagnostic and CRC verified",
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "engine": "webkit",
+      "name": "first video frame stored before automatic continuous",
+      "ok": true
+    },
+    {
+      "id": "A28",
+      "engine": "webkit",
+      "name": "update check while scanning preserves frame/build",
+      "ok": true
+    },
+    {
+      "id": "A29",
+      "engine": "webkit",
+      "name": "foreground resumes video without losing task",
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "engine": "webkit",
+      "name": "actual video capture final original bytes",
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "engine": "webkit",
+      "name": "camera diagnostic and CRC verified",
+      "ok": true
+    },
+    {
+      "id": "A23",
+      "engine": "webkit",
+      "name": "B-multi-compressed final text",
+      "ok": true
+    },
+    {
+      "id": "A23",
+      "engine": "webkit",
+      "name": "B-multi-compressed UTF-8 bytes",
+      "ok": true
+    },
+    {
+      "id": "A23",
+      "engine": "webkit",
+      "name": "B-multi-compressed no HTML execution",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "B-multi-compressed clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A18",
+      "engine": "webkit",
+      "name": "B-multi-compressed one-click clipboard actual value",
+      "ok": true
+    },
+    {
+      "id": "A19",
+      "engine": "webkit",
+      "name": "B-multi-compressed TXT bytes",
+      "ok": true
+    },
+    {
+      "id": "A20",
+      "engine": "webkit",
+      "name": "B-multi-compressed actual share file bytes",
+      "ok": true
+    }
+  ]
+}

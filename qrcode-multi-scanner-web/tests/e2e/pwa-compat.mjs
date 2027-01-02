@@ -102,4 +102,4 @@ try {
     } finally { await browser.close() }
   }
 } catch (error) { records.push({ ok: false, error: error.message }); throw error }
-finally { service.server.close(); fs.writeFileSync(path.join(ROOT, 'test-results/pwa-compat.json'), JSON.stringify({ passed: records.filter(r => r.ok).length, failed: records.filter(r => !r.ok).length, records }, null, 2)) }
+finally { service.server.close(); fs.mkdirSync(path.join(ROOT, 'test-results'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'test-results/pwa-compat.json'), JSON.stringify({ passed: records.filter(r => r.ok).length, failed: records.filter(r => !r.ok).length, records }, null, 2)) }

@@ -3,7 +3,7 @@
   "environment": {
     "platform": "darwin",
     "arch": "arm64",
-    "node": "v20.20.2",
+    "node": "v24.20.0",
     "cpu": "Apple M2"
   },
   "parameters": {
@@ -21,9 +21,9 @@
     {
       "name": "中文文章",
       "originalBytes": 7007,
-      "compressedBytes": 3734,
-      "compressedEncodedBytes": 4979,
-      "selectedEncodedBytes": 4979,
+      "compressedBytes": 3736,
+      "compressedEncodedBytes": 4982,
+      "selectedEncodedBytes": 4982,
       "protocolOverheadBytes": 264,
       "originalQrCount": 10,
       "compressedQrCount": 6,
@@ -32,8 +32,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 5.015,
-      "decompressionMs": 2.688,
+      "compressionMs": 4.261,
+      "decompressionMs": 2.263,
       "lossless": true
     },
     {
@@ -50,8 +50,8 @@
       "qrVersionMin": 10,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.55,
-      "decompressionMs": 1.442,
+      "compressionMs": 0.816,
+      "decompressionMs": 2.134,
       "lossless": true
     },
     {
@@ -68,8 +68,8 @@
       "qrVersionMin": 9,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.632,
-      "decompressionMs": 0.904,
+      "compressionMs": 1.239,
+      "decompressionMs": 0.708,
       "lossless": true
     },
     {
@@ -86,8 +86,8 @@
       "qrVersionMin": 21,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.308,
-      "decompressionMs": 1.004,
+      "compressionMs": 0.295,
+      "decompressionMs": 0.746,
       "lossless": true
     },
     {
@@ -104,8 +104,8 @@
       "qrVersionMin": 16,
       "qrVersionMax": 16,
       "ecc": "M",
-      "compressionMs": 0.407,
-      "decompressionMs": 0.696,
+      "compressionMs": 0.3,
+      "decompressionMs": 0.818,
       "lossless": true
     },
     {
@@ -122,8 +122,8 @@
       "qrVersionMin": 19,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.413,
-      "decompressionMs": 1.064,
+      "compressionMs": 0.287,
+      "decompressionMs": 1.654,
       "lossless": true
     },
     {
@@ -140,8 +140,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 12,
       "ecc": "M",
-      "compressionMs": 0.341,
-      "decompressionMs": 1.531,
+      "compressionMs": 0.314,
+      "decompressionMs": 0.905,
       "lossless": true
     },
     {
@@ -158,8 +158,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 4.398,
-      "decompressionMs": 3.406,
+      "compressionMs": 2.487,
+      "decompressionMs": 3.976,
       "lossless": true
     }
   ]

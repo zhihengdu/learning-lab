@@ -7,6 +7,7 @@ import { ROOT, chromePath } from './helpers.mjs'
 import { fixtures, importImages } from './compat-helpers.mjs'
 const url = process.env.QR_PUBLIC_URL || 'https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/'
 const records = [], metadata = []
+const expectedVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'))).version
 const check = (name, value) => { assert.ok(value, name); records.push({ name, ok: true }); console.log('PASS ' + name) }
 try {
   for (const [engine, launcher] of Object.entries({ chromium, webkit })) {
@@ -28,7 +29,7 @@ try {
         return { version, cacheControl: response.headers.get('cache-control'), etag: response.headers.get('etag'), scope: registration.scope, sw: registration.active.scriptURL, manifest: await (await fetch('./manifest.webmanifest')).json(), runtime: window.__qms.build }
       })
       metadata.push({ engine, ...details })
-      check(engine + ' public version/JS/Build ID actual match', details.version.buildId === details.runtime.buildId && details.version.appVersion === '1.2.1')
+      check(engine + ' public version/JS/Build ID actual match', details.version.buildId === details.runtime.buildId && details.version.appVersion === expectedVersion)
       if (process.env.QR_EXPECT_COMMIT) check(engine + ' public commit matches deployed target', details.version.commit === process.env.QR_EXPECT_COMMIT)
       check(engine + ' public SW/manifest existing installation scope', details.scope === url && details.sw === url + 'sw.js' && details.manifest.start_url === './' && details.manifest.scope === './' && !details.manifest.id)
       const samples = await context.newPage()
@@ -71,4 +72,4 @@ try {
     } finally { await browser.close() }
   }
 } catch (error) { records.push({ ok: false, error: error.stack }); throw error }
-finally { fs.writeFileSync(path.join(ROOT, 'test-results/public-pwa.json'), JSON.stringify({ checkedAt: new Date().toISOString(), url, metadata, passed: records.filter(r => r.ok).length, failed: records.filter(r => !r.ok).length, records }, null, 2)) }
+finally { fs.mkdirSync(path.join(ROOT, 'test-results'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'test-results/public-pwa.json'), JSON.stringify({ checkedAt: new Date().toISOString(), url, metadata, passed: records.filter(r => r.ok).length, failed: records.filter(r => !r.ok).length, records }, null, 2)) }

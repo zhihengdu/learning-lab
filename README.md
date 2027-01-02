@@ -6,6 +6,8 @@
 [![Releases](https://img.shields.io/github/v/release/zhihengdu/learning-lab?label=releases&sort=semver)](https://github.com/zhihengdu/learning-lab/releases)
 [![Last commit](https://img.shields.io/github/last-commit/zhihengdu/learning-lab/master)](https://github.com/zhihengdu/learning-lab/commits/master)
 
+**二维码在线入口：** [生成二维码](https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/) · [扫码接收 / Android、iOS PWA 安装](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/) · [兼容性测试与对照原文](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/)
+
 ## 快速导航
 
 - [最新版本与下载](#最新版本与下载)

@@ -22,6 +22,10 @@ const releases = [
     'qrcode-multi-scanner-web-1.2.0.html': 'ac9508fccc4be6ee9e1593f29cd7e6d022ebe95fff5f2ccb7e288bb259a7569a',
     'qrcode-multi-scanner-web-1.2.0-pwa.zip': '85a28ec1514ecace408ced9da56598dfebf7513e20f6b52c8a2a27ff6de150d1',
   }],
+  ['scanner-1.2.1', 'qrcode-multi-scanner-web-v1.2.1', {
+    'qrcode-multi-scanner-web-1.2.1.html': '71213c209391d99793eef4a4decdfcf326d2cdb755768ca349e1d4c5a07be069',
+    'qrcode-multi-scanner-web-1.2.1-pwa.zip': '6de02d24f1457b13562a49de32968f7bda6c0150db94913d2759d35846cea7c4',
+  }],
   ['scanner-1.0.0', 'qrcode-multi-scanner-web-v1.0.0', {
     'qrcode-multi-scanner-web-v1.0.0-dist.zip': '4f1e0602bae40f4fb2d8639476905f00431f03d8989461115f35d0581b64ab80',
     'qrcode-multi-scanner-web-v1.0.0-single.html': 'cf8dc7c3b08072e1514635e1a44f94643bb64919538cc7c69cd2af612bb0e7e4',
@@ -47,7 +51,8 @@ for (const [dir, tag, assets] of releases) {
     }
   }
 }
-if (process.argv.includes('--download-only') || fs.existsSync(path.join(fixturesDir, 'manifest.json'))) process.exit(0)
+if (process.argv.includes('--download-only')) process.exit(0)
+if (fs.existsSync(path.join(fixturesDir, 'manifest.json')) && JSON.parse(fs.readFileSync(path.join(fixturesDir, 'manifest.json'))).fixtureVersion === 2) process.exit(0)
 fs.mkdirSync(fixturesDir, { recursive: true })
 let seed = 123456789
 const random = Array.from({ length: 5000 }, () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return String.fromCharCode(33 + (seed >>> 0) % 94) }).join('')
@@ -55,6 +60,7 @@ const cases = [
   { name: 'A-single-compressed', text: '  English 中文 😀\r\n'.repeat(80) + ' END  ', compression: 'd', single: true },
   { name: 'B-multi-compressed', text: random + '\r\n高重复文本😀'.repeat(400), compression: 'd', multi: true },
   { name: 'C-uncompressed', text: '  中文 😀\r\n\tEND  ', smart: false, compression: 'n' },
+  { name: 'C2-uncompressed-multi', text: random, smart: false, compression: 'n', multi: true },
   { name: 'english', text: 'English text and punctuation! '.repeat(70) },
   { name: 'chinese', text: '简体中文與繁體，保留原始数据。'.repeat(70) },
   { name: 'emoji', text: '😀👨‍👩‍👧‍👦🧪🚀'.repeat(70) },
@@ -63,6 +69,8 @@ const cases = [
   { name: 'crlf', text: ' \r\n中文😀\r\nEND  ' },
   { name: 'json', text: JSON.stringify(Array.from({ length: 100 }, (_, i) => ({ i, text: '中文😀' })), null, 2) },
   { name: 'javascript', text: 'const greeting = "你好😀";\r\nconsole.log(greeting);\r\n'.repeat(70) },
+  { name: 'sql', text: "SELECT '繁體🙂' AS text;\r\n\t-- SQL 原文  \n".repeat(80) },
+  { name: 'html-bom', text: '\uFEFF  <script>window.__qrInjected=1</script>\r\n<img src=x onerror=window.__qrInjected=1>\t繁體🙂\n  '.repeat(60) },
   { name: 'repeated', text: 'A'.repeat(20000), compression: 'd' },
   { name: 'random', text: random },
   { name: 'D-plain', text: '  历史纯文本 😀\r\nEND  ', legacy: true },
@@ -110,4 +118,4 @@ try {
     console.log('PASS published generator real PNG ' + item.name + ' (' + frames.length + ' frames)')
   }
 } finally { await browser.close() }
-fs.writeFileSync(path.join(fixturesDir, 'manifest.json'), JSON.stringify({ generator: releases[0][1], cases }, null, 2) + '\n')
+fs.writeFileSync(path.join(fixturesDir, 'manifest.json'), JSON.stringify({ fixtureVersion: 2, generator: releases[0][1], cases }, null, 2) + '\n')

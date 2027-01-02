@@ -218,6 +218,8 @@
             <p>构建标识：<span id="build-id"></span></p>
             <p>运行环境：<span id="runtime-environment"></span></p>
             <p>协议版本：QRT/1 · 自动解压：支持 · 自动更新：开启</p>
+            <p>服务器最新版本：<span id="remote-version">尚未核实</span></p>
+            <p>Service Worker：<span id="sw-state">等待注册</span></p>
             <p id="update-status" role="status">准备检查更新……</p>
             <div class="actions">
               <button id="btn-check-update" class="btn btn-secondary">检查更新</button>
@@ -226,6 +228,8 @@
               <button id="btn-copy-diagnostics" class="btn btn-secondary">复制诊断信息</button>
             </div>
             <pre id="protocol-test-result" class="field-hint" aria-live="polite"></pre>
+            <p id="receive-status" role="status">等待扫码</p>
+            <details><summary>本次接收诊断（不含内容）</summary><pre id="receive-diagnostics" class="field-hint"></pre></details>
             <p class="field-hint">自检调用正式接收模块，不代表摄像头实测通过。诊断不包含扫码原文或完整载荷。</p>
           </section>
           <div class="sheet-note">

@@ -87,7 +87,8 @@
           "tag": "router-title-jump-v1.1.0",
           "version": "1.1.0"
         }
-      ]
+      ],
+      "release_platform": "VS Code"
     },
     "api-debug-toolkit": {
       "name": "API Debug Toolkit",
@@ -100,7 +101,8 @@
           "tag": "api-debug-toolkit-v1.0.0",
           "version": "1.0.0"
         }
-      ]
+      ],
+      "release_platform": "Windows"
     },
     "vue-impact": {
       "name": "Vue Impact",
@@ -113,7 +115,8 @@
           "tag": "v0.2.0",
           "version": "0.2.0"
         }
-      ]
+      ],
+      "release_platform": "VS Code / Node.js"
     },
     "qrcode-multi-scanner-web": {
       "name": "二维码数据接收端（Web/PWA）",
@@ -123,6 +126,10 @@
       "platform_in_title": true,
       "title_platform": "Web/PWA",
       "releases": [
+        {
+          "tag": "qrcode-multi-scanner-web-v1.2.2",
+          "version": "1.2.2"
+        },
         {
           "tag": "qrcode-multi-scanner-web-v1.2.1",
           "version": "1.2.1"
@@ -136,7 +143,10 @@
           "version": "1.0.0"
         }
       ],
-      "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/"
+      "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+      "release_platform": "Web/PWA",
+      "release_name": "二维码数据接收端",
+      "compatibility": "QRT/1 自动恢复需新版接收端；1.0.0 不支持。Android/iOS 真机待验证。"
     },
     "qrcode-multi-scanner": {
       "name": "二维码扫描器",
@@ -150,7 +160,8 @@
           "tag": "v0.1.0",
           "version": "0.1.0"
         }
-      ]
+      ],
+      "release_platform": "Android 原生版"
     },
     "large-qrcode-transfer": {
       "name": "大容量二维码文本传输工具",
@@ -158,7 +169,8 @@
       "platforms": "macOS（Apple Silicon）/ Windows（x64）",
       "doc": "large-qrcode-transfer/README.md",
       "platform_in_title": false,
-      "releases": []
+      "releases": [],
+      "release_platform": "Windows / macOS"
     },
     "qrcode-transfer-web": {
       "name": "大容量二维码文本传输工具（Web 生成端）",
@@ -176,7 +188,10 @@
           "version": "1.0.0"
         }
       ],
-      "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/"
+      "online_url": "https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/",
+      "release_platform": "Web",
+      "release_name": "二维码生成传输工具",
+      "compatibility": "默认智能压缩开启，QRT/1 推荐接收端 1.2.2；旧 Web / 原生 Android 不支持。"
     },
     "instagram-downloader": {
       "name": "Instagram Downloader",
@@ -194,7 +209,8 @@
           "tag": "instagram-downloader-v1.0.0",
           "version": "1.0.0"
         }
-      ]
+      ],
+      "release_platform": "macOS"
     },
     "cocos-big-watermelon": {
       "name": "合成大西瓜",
@@ -208,7 +224,8 @@
           "tag": "v1.0.4-android",
           "version": "1.0.4"
         }
-      ]
+      ],
+      "release_platform": "Android"
     },
     "fmac-front": {
       "name": "FMAC Front",

@@ -1,6 +1,7 @@
 import { saveProgress, loadProgress, clearProgress } from './storage.js'
 import { setupOffline, BUILD } from './offline.js'
 import { runProtocolSelfTest, protocolError } from './self-test.js'
+import { ReceiveController, isReceiveError } from './receiver.js'
 import './styles.css'
 import { CameraController, describeCameraError, listCameras } from './camera.js'
 import { Scanner } from './scanner.js'
@@ -180,10 +181,12 @@ const state = {
   toastTimer: null,
   captureCanvas: null,
   captureCtx: null,
+  receiver: null,
   imageProcessing: false,
   // 纯文本协议下最近一次被判定为重复的摄像头内容；用户可手动「追加」它
   lastDuplicatePlain: null,
 }
+state.receiver = new ReceiveController(state.session)
 
 // ---------------------------------------------------------------------------
 // 小工具
@@ -631,10 +634,13 @@ function sleep(ms) {
 
 function handleDecoded(rawText, source) {
   if (state.updateLocked) return
-  const parsed = parseQrPayload(rawText)
-  const protocol = [KIND_FRAME, KIND_QRT].includes(parsed.kind)
+  const received = state.receiver.receive(rawText, { source, singlePlain: state.mode === 'single' && source === 'camera' })
+  const { parsed, protocol, accepted } = received
+  state.lastError = received.error
   if (state.mode === 'single' && source === 'camera' && !protocol) {
-    setSingleResult(rawText)
+    setSingleResult(received)
+    renderResultPanel()
+    renderReceiveDiagnostics()
     state.paused = true
     els.btnPause.textContent = '继续'
     setStatus('识别成功，已自动停止扫描')
@@ -643,23 +649,24 @@ function handleDecoded(rawText, source) {
   }
 
   // All sources deduplicate automatically; explicit append remains available for ambiguous legacy text.
-  const result = state.session.accept(rawText)
+  const result = received.acceptance
   // Keep the first fragment before changing modes. Camera and imported images
   // use this same session/recovery path.
-  const accepted = [ACCEPT_ADDED, ACCEPT_OTHER_TASK, ACCEPT_DUPLICATE].includes(result.status)
   if (state.mode === 'single' && protocol && accepted && !parsed.error && parsed.frame.total > 1) {
+    state.singleResult = null
     setMode('continuous')
     setStatus('检测到多分片协议，已保留当前分片并自动连续接收')
   }
   reactToAcceptResult(result, rawText, source)
-  if (parsed.error) state.lastError = { code: 'E03', stage: '协议字段检查' }
   if (state.mode === 'single') {
-    setSingleResult(rawText, parsed, protocol ? (accepted && result.taskId ? state.session.getResult(result.taskId) : { ok: false, error: result.reason }) : null, accepted ? result.taskId : null)
+    setSingleResult(received)
+    renderResultPanel()
     if (source === 'camera') {
       state.paused = true
       els.btnPause.textContent = '继续'
     }
   }
+  renderReceiveDiagnostics()
 }
 
 function reactToAcceptResult(result, rawText, source = 'camera') {
@@ -711,15 +718,11 @@ function reactToAcceptResult(result, rawText, source = 'camera') {
 // 单次结果
 // ---------------------------------------------------------------------------
 
-function setSingleResult(rawText, parsed = parseQrPayload(rawText), recovered = null, taskId = null) {
-  const bytes = new TextEncoder().encode(rawText).length
+function setSingleResult(received) {
   state.savedSingle = false
   state.singleResult = {
-    rawText,
-    parsed,
-    recovered,
-    taskId,
-    bytes,
+    ...received,
+    bytes: received.complete ? new TextEncoder().encode(received.decodedText).length : 0,
     at: new Date(),
   }
   renderSinglePanel()
@@ -733,19 +736,19 @@ function renderSinglePanel() {
     els.singlePanel.hidden = true
     return
   }
-  els.singleContent.textContent = sr.rawText
+  els.singleContent.textContent = sr.complete ? sr.decodedText : (sr.result.error || '正在接收，尚未恢复原文。')
+  els.singleContent.dataset.ok = sr.complete ? '1' : '0'
   els.singleMeta.innerHTML = ''
-  addMeta(els.singleMeta, '内容长度', `${sr.rawText.length} 字符 / ${formatSize(sr.bytes)}`)
+  if (sr.complete) addMeta(els.singleMeta, '内容长度', `${sr.decodedText.length} 字符 / ${formatSize(sr.bytes)}`)
   addMeta(els.singleMeta, '接收时间', sr.at.toLocaleTimeString())
 
   els.singleExtra.textContent = ''
-  els.btnSingleCopy.disabled = false
+  els.btnSingleCopy.disabled = !sr.complete
   if ([KIND_FRAME, KIND_QRT].includes(sr.parsed.kind)) {
     const frame = sr.parsed.frame
     const err = sr.parsed.error
     if (err) {
       els.singleContent.textContent = '协议数据无效，无法恢复原文。'
-      sr.copyText = null
       els.btnSingleCopy.disabled = true
       els.singleMeta.innerHTML = ''
       addMeta(els.singleMeta, '协议帧', '字段不合法', 'bad')
@@ -754,21 +757,21 @@ function renderSinglePanel() {
       addMeta(els.singleMeta, '协议', sr.parsed.kind === KIND_QRT ? 'QRT/1 · ' + (frame.compression === 'd' ? 'raw DEFLATE' : '无压缩') : 'JSON 帧 v' + frame.version)
       addMeta(els.singleMeta, '分片', `${frame.index} / ${frame.total}`)
       if (frame.total === 1) {
-        const out = sr.recovered
-        if (out?.ok) {
+        const out = sr.result
+        if (sr.complete) {
           els.singleContent.textContent = out.text
-          sr.copyText = out.text
           els.singleExtra.textContent = '单帧完整数据，已自动解码、解压并校验原文。'
           els.singleExtra.style.whiteSpace = 'pre-wrap'
         } else {
           els.singleContent.textContent = '数据恢复失败，未输出未经校验的内容。'
-          sr.copyText = null
           els.btnSingleCopy.disabled = true
           els.singleExtra.textContent = `恢复失败：${out?.error || '未知原因'}`
         }
       } else {
+        els.singleContent.textContent = sr.result.error || '正在等待其余分片，尚未恢复原文。'
+        els.btnSingleCopy.disabled = true
         els.singleExtra.textContent =
-          '这是一个多分片协议帧。请切换到「连续扫码」模式收集全部分片，或在连续任务的图片识别中批量导入。'
+          sr.accepted ? '已保留分片，自动连续接收。' : '本分片未接收；请重置不再需要的任务后重新扫描。'
       }
     }
   } else {
@@ -872,6 +875,26 @@ function renderSession() {
 }
 
 function renderResultPanel() {
+  if (isReceiveError(state.receiver.last?.state)) {
+    els.resultPanel.hidden = true
+    els.resultContent.textContent = ''
+    els.resultContent.dataset.ok = '0'
+    els.btnSaveTxt.disabled = els.btnCopyAll.disabled = els.btnShareFile.disabled = true
+    return
+  }
+  if (state.mode === 'single' && state.singleResult) {
+    const sr = state.singleResult
+    els.resultPanel.hidden = !sr.complete
+    els.resultContent.textContent = sr.complete ? sr.decodedText : ''
+    els.resultContent.dataset.ok = sr.complete ? '1' : '0'
+    els.resultBadge.textContent = sr.protocol ? '已恢复 · 校验通过' : '普通文本'
+    els.resultBadge.className = 'badge ' + (sr.protocol ? 'badge-ok' : 'badge-warn')
+    els.resultMeta.innerHTML = ''
+    if (sr.complete) addMeta(els.resultMeta, '文件大小', formatSize(sr.bytes))
+    els.btnSaveTxt.disabled = els.btnCopyAll.disabled = els.btnShareFile.disabled = !sr.complete
+    els.btnShareFile.hidden = !canShareFiles()
+    return
+  }
   const session = state.session
   const task = session.activeTask
   if (!task) {
@@ -912,6 +935,7 @@ function renderResultPanel() {
       els.btnSaveTxt.disabled = true
       els.btnCopyAll.disabled = true
     }
+    els.btnShareFile.disabled = !result.ok
     els.btnShareFile.hidden = !canShareFiles()
     return
   }
@@ -935,6 +959,7 @@ function renderResultPanel() {
   addMeta(els.resultMeta, '拼接方式', '按扫描顺序直接拼接')
   els.btnSaveTxt.disabled = false
   els.btnCopyAll.disabled = false
+  els.btnShareFile.disabled = false
   els.btnShareFile.hidden = !canShareFiles()
 }
 
@@ -954,6 +979,8 @@ async function resetTask() {
   )
   if (!ok) return
   state.session.removeTask()
+  state.receiver.clear()
+  state.singleResult = null
   state.switchPrompted.clear()
   persistProgress()
   renderSession()
@@ -1035,12 +1062,14 @@ function undoLastChunk() {
 // ---------------------------------------------------------------------------
 
 function currentResultText() {
+  if (isReceiveError(state.receiver.last?.state)) return null
+  if (state.mode === 'single' && state.singleResult) return state.singleResult.complete ? state.singleResult.decodedText : null
   const result = state.session.getResult()
   return result.ok ? result.text : null
 }
 
 async function saveTxt() {
-  const taskId = state.session.activeTaskId
+  const taskId = state.mode === 'single' ? state.singleResult?.taskId : state.session.activeTaskId
   const text = currentResultText()
   if (text == null) {
     toast('还没有可保存的结果')
@@ -1054,12 +1083,13 @@ async function saveTxt() {
 }
 
 async function shareFile() {
-  const taskId = state.session.activeTaskId
+  const taskId = state.mode === 'single' ? state.singleResult?.taskId : state.session.activeTaskId
   const text = currentResultText()
   if (text == null) return
   const blob = textBlob(text)
   const name = txtFileName(new Date())
   const ok = await shareBlob(blob, name)
+  if (ok === null) return // Cancelled: no download and no claim that data was saved.
   if (ok) markResultSaved(text, taskId)
   if (!ok) {
     await downloadBlob(blob, name)
@@ -1069,7 +1099,7 @@ async function shareFile() {
 }
 
 async function copyAll() {
-  const taskId = state.session.activeTaskId
+  const taskId = state.mode === 'single' ? state.singleResult?.taskId : state.session.activeTaskId
   const text = currentResultText()
   if (text == null) return
   const ok = await copyText(text)
@@ -1175,6 +1205,7 @@ function clearImageResults() {
 // ---------------------------------------------------------------------------
 
 function openSettings() {
+  renderReceiveDiagnostics()
   els.settingResolution.value = state.settings.resolution
   els.settingCropFirst.checked = state.settings.cropFirst
   els.settingVibrate.checked = state.settings.vibrate
@@ -1258,7 +1289,10 @@ function bindEvents() {
   // 单次结果
   els.btnSingleRescan.addEventListener('click', () => {
     state.singleResult = null
+    state.receiver.clear()
     els.singlePanel.hidden = true
+    els.resultPanel.hidden = true
+    els.resultContent.textContent = ''
     state.paused = false
     els.btnPause.textContent = '暂停'
     setStatus(defaultStatusText())
@@ -1267,14 +1301,18 @@ function bindEvents() {
   els.btnSingleCopy.addEventListener('click', async () => {
     if (!state.singleResult) return
     const sr = state.singleResult
-    if ([KIND_FRAME, KIND_QRT].includes(sr.parsed.kind) && sr.copyText == null) return
-    const ok = await copyText(sr.copyText ?? sr.rawText)
-    if (ok) { state.savedSingle = true; markResultSaved(sr.copyText ?? sr.rawText, sr.taskId) }
+    if (!sr.complete || sr.decodedText == null) return
+    const ok = await copyText(sr.decodedText)
+    if (ok) { state.savedSingle = true; markResultSaved(sr.decodedText, sr.taskId) }
     toast(ok ? '已复制到剪贴板' : '复制失败，请手动选中复制')
   })
   els.btnSingleToContinuous.addEventListener('click', () => {
     if (!state.singleResult) return
-    state.session.accept(state.singleResult.rawText, { force: true })
+    if (state.singleResult.protocol) {
+      setMode('continuous')
+      return
+    }
+    state.receiver.receive(state.singleResult.rawScanText, { source: state.singleResult.source })
     setMode('continuous')
     renderSession()
     toast('已加入连续扫码任务')
@@ -1293,6 +1331,7 @@ function bindEvents() {
     toast('已追加为一片')
   })
   els.taskSelect.addEventListener('change', () => {
+    state.receiver.clear()
     state.session.setActiveTask(els.taskSelect.value)
     renderSession()
   })
@@ -1376,7 +1415,7 @@ function persistProgress() {
 function hasUpdateActivity() {
   if (state.restorePending || state.cameraStarting || state.imageProcessing || state.confirmResolve) return true
   if (state.cameraReady && !state.paused) return true
-  if (state.singleResult && !state.savedSingle) return true
+  if (state.singleResult?.complete && !state.savedSingle) return true
   return state.session.listTasks().some(task => {
     if (task.kind === TASK_KIND_FRAME && task.recovery?.status !== RECOVERY_OK) return true
     return !state.savedTasks.has(task.id + ':' + task.updates)
@@ -1387,7 +1426,7 @@ function markResultSaved(text, taskId) {
   const task = taskId ? state.session.tasks.get(taskId) : null
   const result = task ? state.session.getResult(taskId) : null
   if (task && result.ok && result.text === text) state.savedTasks.add(task.id + ':' + task.updates)
-  if (state.singleResult && (state.singleResult.copyText ?? state.singleResult.rawText) === text) state.savedSingle = true
+  if (state.singleResult?.complete && state.singleResult.decodedText === text && state.singleResult.taskId === taskId) state.savedSingle = true
   state.updater?.activityChanged()
 }
 
@@ -1400,7 +1439,17 @@ function diagnostics() {
     offlineReady: state.updater?.info.offlineReady || false,
     automaticUpdate: true, lastRemoteCheck: state.updater?.info.lastCheck || null,
     lastError: state.lastError, selfTest: state.selfTest,
+    receive: state.receiver.diagnostics(),
+    decoder: { mode: state.scanner?.mainThread ? 'main-thread' : state.scanner ? 'worker' : 'not-started' },
+    update: { remoteVersion: state.updater?.info.remote?.appVersion || null, remoteBuildId: state.updater?.info.remote?.buildId || null, status: state.updater?.info.checkStatus || null, error: state.updater?.info.error || null },
   }
+}
+
+function renderReceiveDiagnostics() {
+  const d = state.receiver.diagnostics()
+  const label = { PLAIN_TEXT: '普通文本', PROTOCOL_RECEIVING: '协议接收中', PROTOCOL_COMPLETE: '原文已恢复', PROTOCOL_ERROR: '协议接收失败', UNSUPPORTED_PROTOCOL: '不支持的协议版本' }[d.state] || '等待扫码'
+  $('receive-status').textContent = label + (d.total ? ` · ${d.received}/${d.total}` : '') + (d.error ? ` · ${d.error.code} / ${d.error.stage}` : '')
+  $('receive-diagnostics').textContent = JSON.stringify(d, null, 2)
 }
 
 function bindVersionEvents() {

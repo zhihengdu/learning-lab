@@ -108,6 +108,7 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 - 支持平台：Web（PWA / 单文件 HTML）
 - [在线使用](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)
+- 兼容限制：QRT/1 自动恢复需新版接收端；1.0.0 不支持。Android/iOS 真机待验证。
 - 最新稳定版本：[v1.2.1](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1)（发布于 2027-01-02）
 - 最新预发布版本：无
 - 文档：[qrcode-multi-scanner-web/README.md](../qrcode-multi-scanner-web/README.md)
@@ -184,6 +185,7 @@ GitHub 自动生成的 Source code (zip) / (tar.gz) 不属于业务产物，未�
 
 - 支持平台：Web（单文件 HTML）
 - [在线使用](https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/)
+- 兼容限制：默认智能压缩开启，QRT/1 推荐接收端 1.2.2；旧 Web / 原生 Android 不支持。
 - 最新稳定版本：[v1.1.0](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-transfer-web-v1.1.0)（发布于 2027-01-01）
 - 最新预发布版本：无
 - 文档：[qrcode-transfer-web/README.md](../qrcode-transfer-web/README.md)

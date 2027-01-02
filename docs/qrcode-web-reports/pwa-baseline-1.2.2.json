@@ -1,0 +1,422 @@
+{
+  "checkedAt": "2027-01-02T03:47:52.800Z",
+  "realPhone": false,
+  "records": [
+    {
+      "engine": "chromium",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "A-single-compressed",
+      "equal": false,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "B-multi-compressed",
+      "equal": false,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 6
+    },
+    {
+      "engine": "chromium",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "C-uncompressed",
+      "equal": false,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "D-plain",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "E-json-gzip",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 2
+    },
+    {
+      "engine": "chromium",
+      "version": "1.0.0",
+      "source": "camera-single",
+      "equal": false,
+      "displayedProtocol": true
+    },
+    {
+      "engine": "chromium",
+      "version": "1.0.0",
+      "source": "camera-continuous",
+      "equal": false,
+      "displayedProtocol": true
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "A-single-compressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "B-multi-compressed",
+      "equal": true,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 6
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "C-uncompressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "D-plain",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "E-json-gzip",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 2
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.0",
+      "source": "camera-single",
+      "equal": true,
+      "displayedProtocol": false
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.0",
+      "source": "camera-continuous",
+      "equal": true,
+      "displayedProtocol": false
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "A-single-compressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "B-multi-compressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "continuous",
+      "received": 6
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "C-uncompressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "D-plain",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "E-json-gzip",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "continuous",
+      "received": 2
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "task-capacity-rejection",
+      "displayedProtocol": true,
+      "copyEnabled": true,
+      "taskCount": 4
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "second-single-result-outputs",
+      "displayEqual": true,
+      "copyAllEqual": false,
+      "exportedBytesEqual": false
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "camera-single",
+      "equal": true,
+      "displayedProtocol": false
+    },
+    {
+      "engine": "chromium",
+      "version": "1.2.1",
+      "source": "camera-continuous",
+      "equal": true,
+      "displayedProtocol": false
+    },
+    {
+      "engine": "webkit",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "A-single-compressed",
+      "equal": false,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "B-multi-compressed",
+      "equal": false,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 6
+    },
+    {
+      "engine": "webkit",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "C-uncompressed",
+      "equal": false,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "D-plain",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.0.0",
+      "source": "cached-PWA-images",
+      "case": "E-json-gzip",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 2
+    },
+    {
+      "engine": "webkit",
+      "version": "1.0.0",
+      "source": "camera-single",
+      "equal": false,
+      "displayedProtocol": true
+    },
+    {
+      "engine": "webkit",
+      "version": "1.0.0",
+      "source": "camera-continuous",
+      "equal": false,
+      "displayedProtocol": true
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "A-single-compressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "B-multi-compressed",
+      "equal": true,
+      "displayedProtocol": true,
+      "mode": "single",
+      "received": 6
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "C-uncompressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "D-plain",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.0",
+      "source": "cached-PWA-images",
+      "case": "E-json-gzip",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 2
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.0",
+      "source": "camera-single",
+      "equal": true,
+      "displayedProtocol": false
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.0",
+      "source": "camera-continuous",
+      "equal": true,
+      "displayedProtocol": false
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "A-single-compressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "B-multi-compressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "continuous",
+      "received": 6
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "C-uncompressed",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "D-plain",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "single",
+      "received": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "cached-PWA-images",
+      "case": "E-json-gzip",
+      "equal": true,
+      "displayedProtocol": false,
+      "mode": "continuous",
+      "received": 2
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "task-capacity-rejection",
+      "displayedProtocol": true,
+      "copyEnabled": true,
+      "taskCount": 4
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "second-single-result-outputs",
+      "displayEqual": true,
+      "copyAllEqual": false,
+      "exportedBytesEqual": false
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "camera-single",
+      "equal": true,
+      "displayedProtocol": false
+    },
+    {
+      "engine": "webkit",
+      "version": "1.2.1",
+      "source": "camera-continuous",
+      "equal": true,
+      "displayedProtocol": false
+    }
+  ]
+}

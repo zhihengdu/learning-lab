@@ -13,4 +13,11 @@
 <section><h2>C-uncompressed</h2><p>分片数：1；compression=n</p><p><a download href="C-uncompressed.txt">下载原始 TXT（保留 CRLF/首尾空格）</a></p><details><summary>查看原文</summary><pre>  中文 😀&#13;&#10;	END  </pre></details>
 <figure><figcaption>C-uncompressed-1.png</figcaption><a href="C-uncompressed-1.png" download>下载二维码图片</a><br><img alt="C-uncompressed-1.png" src="C-uncompressed-1.png"></figure>
 </section>
+<section><h2>Android / iOS 已安装 PWA 实测</h2>
+<ol><li>从原主屏幕图标联网启动接收端，设置中确认版本 1.2.2、Build ID、Service Worker 和离线资源状态。</li>
+<li>默认单次模式先扫 A，结果应为展开的 English / 中文 / Emoji 原文。任意顺序扫描 B 的全部图片，首帧应保留并自动连续接收。</li>
+<li>复制和导出 TXT，与对照 TXT 的原始字节比较。二维码识别成功和自检通过都不能替代最终结果比较。</li>
+<li>异常时在设置中复制诊断信息，报告来源、算法、分片数、解压、长度及 CRC32 状态；诊断不包含原文或完整载荷。</li></ol>
+<p>诊断中的 null 表示不适用或尚未确认。桌面浏览器自动化不等于手机真机。旧版 1.0.0 / 1.2.0 可能需要保存任务后关闭全部项目窗口，等待浏览器自然激活再重开，不默认要求卸载或清空数据。</p>
+<p><a href="../">打开扫码端 / 安装 PWA</a><a href="https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/">打开生成端</a></p></section>
 </html>

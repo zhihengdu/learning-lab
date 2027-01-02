@@ -103,3 +103,15 @@
 - 正式 qrcode-multi-scanner-web-v1.2.1 Tag 已解析到上述提交，非草稿、非预发布。草稿核验后公开，三个附件二次下载与 CI 一致，正式 HTML 和 ZIP 再测 20 项通过。[证据](qrcode-web-reports/pwa-release-1.2.1.json)。
 - 两端 README 随功能提交发布。根 README、下载中心、发布规范和配置另作纯文档与索引提交，update-release-index.py --check 通过。无需为索引重新构建 PWA。
 - 发布 Tag 同时触发了无关的 [fmac-front CI](https://github.com/zhihengdu/learning-lab/actions/runs/53238020046)，其 Prettier 检查指出 framework-migration-plan.md 格式问题。此工作流不参与二维码发布，按范围未改动该项目及其工作流。
+
+## 2027-01-02 再次真实复现（1.2.2）
+
+本轮用户反馈优先于旧报告，旧报告不构成手机问题已解决的证据。远程默认分支 master、当前正式接收端 1.2.1、生成端 1.1.0 已重新查询。独立 worktree 保护阅读器工作区。
+
+- Ego 正式生成端导出真实 d PNG，经正式 1.2.1 图片入口恢复 4,770 字节完全一致；不能据此否定手机反馈。
+- 真实历史 Release 1.0.0 / 1.2.0 / 1.2.1，双引擎缓存 PWA、图片和摄像头入口已重新观测。1.0.0 不支持 QRT/1；1.2.1 普通压缩入口未复现手机异常。
+- 确定缺陷一：1.2.1 四任务上限后多帧拒收，renderSinglePanel 的多帧分支仍显示原协议并启用复制。双引擎实际 PNG 复现。
+- 确定缺陷二：第二个单帧任务显示 B，currentResultText 仍取 activeTask A，一键复制和 TXT 实际字节错误。双引擎实际 PNG 复现。是否对应手机原反馈仍待验证。
+- ReceiveController 统一完成状态、decodedText 与脱敏阶段诊断；所有输出跟随当前已完成结果。取消分享不解除未保存保护。共享 QRT/1 及解压限制保留，生成端不改功能。
+- 新增独立 delivery.mjs 316 项已通过，包含双引擎视频帧业务入口和分享文件参数；历史完整回归继续执行。旧安装与后续更新专项 68 项通过，含正式 1.2.1 原地升级。
+- workflow 修复 fmac-front Tag 误触发，只为该工作流指定分支 push，不修改其业务。二维码发布同一工作流串联 verify / deploy / online / publish，防止 GITHUB_TOKEN 后续触发限制。最终 SHA、CI、站点和 Release 实况写入 pwa-delivery.md。

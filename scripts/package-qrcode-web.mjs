@@ -5,6 +5,7 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const output=path.join(root,'qrcode-web-shared/release')
+const manifest={commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),scanner:JSON.parse(await fs.readFile(path.join(root,'qrcode-multi-scanner-web/dist/version.json'),'utf8')),projects:{}}
 await fs.rm(output,{recursive:true,force:true})
 for(const project of ['qrcode-transfer-web','qrcode-multi-scanner-web']) {
   const base=path.join(root,project)
@@ -24,4 +25,7 @@ for(const project of ['qrcode-transfer-web','qrcode-multi-scanner-web']) {
     console.log(project,name,data.length,'bytes')
   }
   await fs.writeFile(path.join(dest,'SHA256SUMS.txt'),checksums.join('\n')+'\n')
+  manifest.projects[project]={}
+  for(const name of [...names,'SHA256SUMS.txt']) manifest.projects[project][name]=crypto.createHash('sha256').update(await fs.readFile(path.join(dest,name))).digest('hex')
 }
+await fs.writeFile(path.join(output,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n')

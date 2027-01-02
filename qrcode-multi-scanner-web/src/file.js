@@ -67,7 +67,7 @@ export async function shareBlob(blob, fileName) {
     return true
   } catch (err) {
     // AbortError = 用户取消分享，不算失败但要回退吗？取消时不应再弹下载。
-    if (err && err.name === 'AbortError') return true
+    if (err && err.name === 'AbortError') return null
     return false
   }
 }
