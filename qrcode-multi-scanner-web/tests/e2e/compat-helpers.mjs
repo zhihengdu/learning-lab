@@ -6,7 +6,7 @@ export const fixturesDir = path.resolve(ROOT, '../qrcode-web-shared/test-results
 export const fixtures = () => JSON.parse(fs.readFileSync(path.join(fixturesDir, 'manifest.json'))).cases
 export async function importImages(page, item, files = item.files) {
   const before = await page.locator('#image-results .image-row').count()
-  await page.setInputFiles('#image-input', files.map(file => path.join(fixturesDir, file)))
+  await page.setInputFiles('#image-input', files.map(file => typeof file === 'string' ? path.join(fixturesDir, file) : file))
   await page.waitForFunction(n => {
     const rows = [...document.querySelectorAll('#image-results .image-result')]
     return rows.length === n && rows.every(row => /已识别|未识别|失败/.test(row.textContent)) && !document.querySelector('#image-input').disabled

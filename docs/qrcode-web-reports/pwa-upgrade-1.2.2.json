@@ -1,24 +1,24 @@
 {
   "currentBuild": {
     "appVersion": "1.2.2",
-    "buildId": "1.2.2-6575a7b7-70b924eae6",
+    "buildId": "1.2.2-00296ac9-97bdb4ca94",
     "protocolVersions": [
       "QRT/1",
       "large-qrcode-transfer/1.0",
       "plain"
     ],
-    "commit": "6575a7b7c00afe5f56f737ab19c7a6870714fbdf",
-    "builtAt": "2027-01-02T04:28:00.571Z"
+    "commit": "00296ac9b1811226eb6f6659efb8c083ba52c1b4",
+    "builtAt": "2027-01-02T04:41:10.182Z"
   },
   "nextBuild": {
     "appVersion": "1.2.2",
-    "buildId": "1.2.2-6575a7b7-6eb0a49d19",
+    "buildId": "1.2.2-00296ac9-6eb0a49d19",
     "protocolVersions": [
       "QRT/1",
       "large-qrcode-transfer/1.0",
       "plain"
     ],
-    "commit": "6575a7b7c00afe5f56f737ab19c7a6870714fbdf",
+    "commit": "00296ac9b1811226eb6f6659efb8c083ba52c1b4",
     "builtAt": "2027-01-02T00:00:01.000Z"
   },
   "passed": 68,

@@ -96,8 +96,7 @@ try {
       for (const [id, field, value] of [['A13', 7, '00000000'], ['A14', 6, (parseInt(base[6], 36) + 1).toString(36)], ['A15', 8, 'AR'], ['A16', 8, 'AA'], ['A17', 0, 'QRT:2']]) {
         await page.goto(service.origin)
         const broken = [...base]; broken[field] = value
-        await page.setInputFiles('#image-input', { name: id + '.png', mimeType: 'image/png', buffer: await qrPngBuffer(broken.join('|'), 700) })
-        await page.waitForFunction(() => !document.querySelector('#image-input').disabled)
+        await importImages(page, { files: [{ name: id + '.png', mimeType: 'image/png', buffer: await qrPngBuffer(broken.join('|'), 700) }] })
         check(id, engine, 'invalid protocol cannot be copied/exported/shared', await page.locator('#btn-single-copy').isDisabled() && await page.locator('#btn-save-txt').isDisabled() && await page.locator('#btn-share-file').isDisabled())
         const d = await page.evaluate(() => window.__qms.diagnostics().receive)
         check(id, engine, 'explicit error state and diagnostic code', !d.resultFromCompletedTask && !!d.error?.code && d.state === (id === 'A17' ? 'UNSUPPORTED_PROTOCOL' : 'PROTOCOL_ERROR'))

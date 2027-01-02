@@ -1,0 +1,45 @@
+{
+  "controlledEventDelayMs": 250,
+  "engine": "webkit",
+  "phoneTested": false,
+  "before": {
+    "rows": 0,
+    "copyDisabled": false,
+    "saveDisabled": false,
+    "receive": {
+      "state": null,
+      "source": null,
+      "resultFromCompletedTask": false
+    }
+  },
+  "after": {
+    "rows": 1,
+    "copyDisabled": true,
+    "saveDisabled": true,
+    "receive": {
+      "state": "PROTOCOL_ERROR",
+      "source": "image",
+      "protocol": "QRT/1",
+      "protocolRecognized": true,
+      "compression": "d",
+      "total": 1,
+      "received": 1,
+      "decoded": false,
+      "resultFromCompletedTask": false,
+      "base64Decoded": true,
+      "decompressed": true,
+      "lengthVerified": true,
+      "crc32Verified": false,
+      "utf8Decoded": null,
+      "error": {
+        "code": "E07",
+        "stage": "完整性或 UTF-8 校验"
+      },
+      "transitions": [
+        "PROTOCOL_RECEIVING",
+        "PROTOCOL_DECODING",
+        "PROTOCOL_ERROR"
+      ]
+    }
+  }
+}

@@ -32,8 +32,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 4.304,
-      "decompressionMs": 2.329,
+      "compressionMs": 4.576,
+      "decompressionMs": 2.385,
       "lossless": true
     },
     {
@@ -50,8 +50,8 @@
       "qrVersionMin": 10,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.815,
-      "decompressionMs": 2.048,
+      "compressionMs": 0.806,
+      "decompressionMs": 2.674,
       "lossless": true
     },
     {
@@ -68,8 +68,8 @@
       "qrVersionMin": 9,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 1.212,
-      "decompressionMs": 0.729,
+      "compressionMs": 1.381,
+      "decompressionMs": 0.762,
       "lossless": true
     },
     {
@@ -86,8 +86,8 @@
       "qrVersionMin": 21,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.334,
-      "decompressionMs": 0.809,
+      "compressionMs": 0.3,
+      "decompressionMs": 0.646,
       "lossless": true
     },
     {
@@ -104,8 +104,8 @@
       "qrVersionMin": 16,
       "qrVersionMax": 16,
       "ecc": "M",
-      "compressionMs": 0.314,
-      "decompressionMs": 0.825,
+      "compressionMs": 0.309,
+      "decompressionMs": 0.813,
       "lossless": true
     },
     {
@@ -122,8 +122,8 @@
       "qrVersionMin": 19,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 0.291,
-      "decompressionMs": 1.648,
+      "compressionMs": 0.279,
+      "decompressionMs": 1.745,
       "lossless": true
     },
     {
@@ -140,8 +140,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 12,
       "ecc": "M",
-      "compressionMs": 0.285,
-      "decompressionMs": 0.685,
+      "compressionMs": 0.278,
+      "decompressionMs": 0.582,
       "lossless": true
     },
     {
@@ -158,8 +158,8 @@
       "qrVersionMin": 12,
       "qrVersionMax": 25,
       "ecc": "M",
-      "compressionMs": 2.428,
-      "decompressionMs": 3.877,
+      "compressionMs": 2.658,
+      "decompressionMs": 4.428,
       "lossless": true
     }
   ]

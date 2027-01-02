@@ -56,7 +56,10 @@ try {
         const build = await recv.evaluate(() => window.__qms.build); builds.push({ engine, case: item.name, ...build })
         if (process.env.QR_EXPECT_COMMIT) check(engine, item.name + ' deployed commit', build.commit === process.env.QR_EXPECT_COMMIT)
         await recv.setInputFiles('#image-input', pngs.map((buffer, i) => ({ name: item.name + '-' + i + '.png', mimeType: 'image/png', buffer })))
-        await recv.waitForFunction(() => !document.querySelector('#image-input').disabled, undefined, { timeout: 60000 })
+        await recv.waitForFunction(count => {
+          const rows = [...document.querySelectorAll('#image-results .image-result')]
+          return rows.length === count && rows.every(row => row.textContent.includes('已识别')) && !document.querySelector('#image-input').disabled
+        }, pngs.length, { timeout: 60000 })
         const selector = count === 1 ? '#single-content' : '#result-content'
         const actual = await recv.textContent(selector)
         check(engine, item.name + ' online image final text/bytes', actual === item.text && Buffer.from(actual).equals(Buffer.from(item.text)))

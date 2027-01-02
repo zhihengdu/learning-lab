@@ -1,0 +1,182 @@
+{
+  "runId": 53248779827,
+  "deployed": false,
+  "released": false,
+  "node": "v24.22.3",
+  "platform": "linux",
+  "jobs": [
+    {
+      "name": "published-fixtures",
+      "command": "node scripts/prepare-qrcode-compat.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 12974
+    },
+    {
+      "name": "generator-unit",
+      "command": "npm test",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1399
+    },
+    {
+      "name": "receiver-unit",
+      "command": "npm test",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 347
+    },
+    {
+      "name": "release-notes-unit",
+      "command": "python3 scripts/test-qrcode-release-notes.py",
+      "cwd": ".",
+      "code": 0,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 46
+    },
+    {
+      "name": "generator-build",
+      "command": "npm run build",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1104
+    },
+    {
+      "name": "receiver-build",
+      "command": "npm run build",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1600
+    },
+    {
+      "name": "artifact-audit",
+      "command": "node scripts/check-qrcode-artifacts.mjs",
+      "cwd": ".",
+      "code": 0,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 70
+    },
+    {
+      "name": "generator-smoke",
+      "command": "npm run test:smoke",
+      "cwd": "qrcode-transfer-web",
+      "code": 0,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 5129
+    },
+    {
+      "name": "receiver-image",
+      "command": "npm run test:e2e",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 9237
+    },
+    {
+      "name": "legacy-generator",
+      "command": "npm run test:real-generator",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 2053
+    },
+    {
+      "name": "camera-simulation",
+      "command": "npm run test:camera",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 23235
+    },
+    {
+      "name": "permission",
+      "command": "npm run test:permission",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 878
+    },
+    {
+      "name": "single-html",
+      "command": "npm run test:single",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1635
+    },
+    {
+      "name": "offline-pwa",
+      "command": "npm run test:offline",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 1531
+    },
+    {
+      "name": "compression-browsers",
+      "command": "node tests/e2e/compression.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 64,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 58253
+    },
+    {
+      "name": "pwa-compression-compat",
+      "command": "node tests/e2e/pwa-compat.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 0,
+      "passed": 301,
+      "failed": 0,
+      "skipped": 0,
+      "elapsedMs": 45778
+    },
+    {
+      "name": "delivery-original-text",
+      "command": "node tests/e2e/delivery.mjs",
+      "cwd": "qrcode-multi-scanner-web",
+      "code": 1,
+      "passed": 304,
+      "failed": 1,
+      "skipped": 0,
+      "elapsedMs": 34195
+    }
+  ],
+  "passed": 979,
+  "failed": 1,
+  "skipped": 0
+}
