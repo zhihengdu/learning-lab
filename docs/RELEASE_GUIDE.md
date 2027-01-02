@@ -170,3 +170,9 @@ publish 仅在默认分支工作，读取本次 verify 上传的 release-manifes
 历史 Release 整理用 python3 scripts/maintain-release-notes.py 预览，--apply 才应用。按 release-projects.json 的项目映射和实际 Release Assets 生成中文说明，保留原始正文档案、更正链接，并核对附件 ID、大小、digest 和发布时间未变；不修改 Tag 或历史二进制。
 
 Android/iOS 安装入口为在线扫码 PWA，ZIP 是自主部署目录，HTML 受本地浏览器权限限制，APK 属于独立原生 Android 项目。仓库 Latest 不能代表所有项目，下载中心分别标注稳定版。
+
+### 草稿续发与部署身份
+
+公开前用已授权的 Release 列表找到草稿，再用数字 ID 回读。公开 Tag 查询在此阶段可能返回 404。已有附件的草稿必须使用原运行的 qrcode-web-release 和对应部署提交，逐个校验已有文件，只补缺失项。若附件摘要不符，停止发布并调查来源。空草稿在 Tag 尚不存在时才可调整目标提交。
+
+只修改文档、发布脚本或工作流的 push 仍执行完整 verify，保留当前 Pages 与正式附件共同的 Build ID。应用、协议或构建代码变动仍走部署、线上验证及发布。需要明确重建时可手动运行 Pages 工作流，重新构建会产生新 Build ID，不会重写公开附件。

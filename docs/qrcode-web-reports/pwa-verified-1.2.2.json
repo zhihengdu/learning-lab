@@ -1,0 +1,1885 @@
+{
+  "run": 53279548422,
+  "local": {
+    "node": "v20.20.2",
+    "platform": "darwin",
+    "jobs": [
+      {
+        "name": "published-fixtures",
+        "command": "node scripts/prepare-qrcode-compat.mjs",
+        "cwd": ".",
+        "code": 0,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 44134
+      },
+      {
+        "name": "generator-unit",
+        "command": "npm test",
+        "cwd": "qrcode-transfer-web",
+        "code": 0,
+        "passed": 76,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 1271
+      },
+      {
+        "name": "receiver-unit",
+        "command": "npm test",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 53,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 246
+      },
+      {
+        "name": "release-notes-unit",
+        "command": "python3 scripts/test-qrcode-release-notes.py",
+        "cwd": ".",
+        "code": 0,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 98
+      },
+      {
+        "name": "generator-build",
+        "command": "npm run build",
+        "cwd": "qrcode-transfer-web",
+        "code": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 4199
+      },
+      {
+        "name": "receiver-build",
+        "command": "npm run build",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 1627
+      },
+      {
+        "name": "artifact-audit",
+        "command": "node scripts/check-qrcode-artifacts.mjs",
+        "cwd": ".",
+        "code": 0,
+        "passed": 38,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 62
+      },
+      {
+        "name": "generator-smoke",
+        "command": "npm run test:smoke",
+        "cwd": "qrcode-transfer-web",
+        "code": 0,
+        "passed": 23,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 3691
+      },
+      {
+        "name": "receiver-image",
+        "command": "npm run test:e2e",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 15168
+      },
+      {
+        "name": "legacy-generator",
+        "command": "npm run test:real-generator",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 1676
+      },
+      {
+        "name": "camera-simulation",
+        "command": "npm run test:camera",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 22233
+      },
+      {
+        "name": "permission",
+        "command": "npm run test:permission",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 1043
+      },
+      {
+        "name": "single-html",
+        "command": "npm run test:single",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 9675
+      },
+      {
+        "name": "offline-pwa",
+        "command": "npm run test:offline",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 4711
+      },
+      {
+        "name": "compression-browsers",
+        "command": "node tests/e2e/compression.mjs",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 64,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 39043
+      },
+      {
+        "name": "pwa-compression-compat",
+        "command": "node tests/e2e/pwa-compat.mjs",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 301,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 46039
+      },
+      {
+        "name": "delivery-original-text",
+        "command": "node tests/e2e/delivery.mjs",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 340,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 32310
+      },
+      {
+        "name": "installed-pwa-upgrade",
+        "command": "node tests/e2e/pwa-upgrade.mjs",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 68,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 19835
+      },
+      {
+        "name": "benchmark",
+        "command": "npm run benchmark",
+        "cwd": "qrcode-transfer-web",
+        "code": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 2226
+      },
+      {
+        "name": "pages-build",
+        "command": "node scripts/build-qrcode-pages.mjs",
+        "cwd": ".",
+        "code": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 1328
+      },
+      {
+        "name": "pages-offline",
+        "command": "node tests/e2e/offline.mjs --pages",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 6589
+      },
+      {
+        "name": "pages-camera",
+        "command": "node tests/e2e/camera.mjs --pages",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 22236
+      },
+      {
+        "name": "pages-update",
+        "command": "node tests/e2e/lifecycle.mjs",
+        "cwd": "qrcode-multi-scanner-web",
+        "code": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 1121
+      },
+      {
+        "name": "package",
+        "command": "node scripts/package-qrcode-web.mjs",
+        "cwd": ".",
+        "code": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 165
+      },
+      {
+        "name": "packaged-validation",
+        "command": "node scripts/verify-qrcode-release.mjs",
+        "cwd": ".",
+        "code": 0,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 5428
+      },
+      {
+        "name": "packaged-pwa-compat",
+        "command": "node scripts/verify-qrcode-pwa-release.mjs",
+        "cwd": ".",
+        "code": 0,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "elapsedMs": 9761
+      }
+    ],
+    "passed": 1150,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline": {
+    "checkedAt": "2027-01-02T09:43:16.001Z",
+    "realPhone": false,
+    "records": [
+      {
+        "engine": "chromium",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "A-single-compressed",
+        "equal": false,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "B-multi-compressed",
+        "equal": false,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 6
+      },
+      {
+        "engine": "chromium",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "C-uncompressed",
+        "equal": false,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "D-plain",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "E-json-gzip",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 2
+      },
+      {
+        "engine": "chromium",
+        "version": "1.0.0",
+        "source": "camera-single",
+        "equal": false,
+        "displayedProtocol": true
+      },
+      {
+        "engine": "chromium",
+        "version": "1.0.0",
+        "source": "camera-continuous",
+        "equal": false,
+        "displayedProtocol": true
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "A-single-compressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "B-multi-compressed",
+        "equal": true,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 6
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "C-uncompressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "D-plain",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "E-json-gzip",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 2
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.0",
+        "source": "camera-single",
+        "equal": true,
+        "displayedProtocol": false
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.0",
+        "source": "camera-continuous",
+        "equal": true,
+        "displayedProtocol": false
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "A-single-compressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "B-multi-compressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "continuous",
+        "received": 6
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "C-uncompressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "D-plain",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "E-json-gzip",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "continuous",
+        "received": 2
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "task-capacity-rejection",
+        "displayedProtocol": true,
+        "copyEnabled": true,
+        "taskCount": 4
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "second-single-result-outputs",
+        "displayEqual": true,
+        "copyAllEqual": false,
+        "exportedBytesEqual": false
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "camera-single",
+        "equal": true,
+        "displayedProtocol": false
+      },
+      {
+        "engine": "chromium",
+        "version": "1.2.1",
+        "source": "camera-continuous",
+        "equal": true,
+        "displayedProtocol": false
+      },
+      {
+        "engine": "webkit",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "A-single-compressed",
+        "equal": false,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "B-multi-compressed",
+        "equal": false,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 6
+      },
+      {
+        "engine": "webkit",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "C-uncompressed",
+        "equal": false,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "D-plain",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.0.0",
+        "source": "cached-PWA-images",
+        "case": "E-json-gzip",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 2
+      },
+      {
+        "engine": "webkit",
+        "version": "1.0.0",
+        "source": "camera-single",
+        "equal": false,
+        "displayedProtocol": true
+      },
+      {
+        "engine": "webkit",
+        "version": "1.0.0",
+        "source": "camera-continuous",
+        "equal": false,
+        "displayedProtocol": true
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "A-single-compressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "B-multi-compressed",
+        "equal": true,
+        "displayedProtocol": true,
+        "mode": "single",
+        "received": 6
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "C-uncompressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "D-plain",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.0",
+        "source": "cached-PWA-images",
+        "case": "E-json-gzip",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 2
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.0",
+        "source": "camera-single",
+        "equal": true,
+        "displayedProtocol": false
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.0",
+        "source": "camera-continuous",
+        "equal": true,
+        "displayedProtocol": false
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "A-single-compressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "B-multi-compressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "continuous",
+        "received": 6
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "C-uncompressed",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "D-plain",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "single",
+        "received": 1
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "cached-PWA-images",
+        "case": "E-json-gzip",
+        "equal": true,
+        "displayedProtocol": false,
+        "mode": "continuous",
+        "received": 2
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "task-capacity-rejection",
+        "displayedProtocol": true,
+        "copyEnabled": true,
+        "taskCount": 4
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "second-single-result-outputs",
+        "displayEqual": true,
+        "copyAllEqual": false,
+        "exportedBytesEqual": false
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "camera-single",
+        "equal": true,
+        "displayedProtocol": false
+      },
+      {
+        "engine": "webkit",
+        "version": "1.2.1",
+        "source": "camera-continuous",
+        "equal": true,
+        "displayedProtocol": false
+      }
+    ]
+  },
+  "online": {
+    "checkedAt": "2027-01-02T09:46:02.858Z",
+    "phoneTested": false,
+    "genUrl": "https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/",
+    "recvUrl": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+    "builds": [
+      {
+        "engine": "chromium",
+        "case": "single-d",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      },
+      {
+        "engine": "chromium",
+        "case": "multi-d",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      },
+      {
+        "engine": "chromium",
+        "case": "single-n",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      },
+      {
+        "engine": "chromium",
+        "case": "plain",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      },
+      {
+        "engine": "webkit",
+        "case": "single-d",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      },
+      {
+        "engine": "webkit",
+        "case": "multi-d",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      },
+      {
+        "engine": "webkit",
+        "case": "single-n",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      },
+      {
+        "engine": "webkit",
+        "case": "plain",
+        "appVersion": "1.2.2",
+        "buildId": "1.2.2-89a4fe9a-d55955acc2",
+        "protocolVersions": [
+          "QRT/1",
+          "large-qrcode-transfer/1.0",
+          "plain"
+        ],
+        "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+        "builtAt": "2027-01-02T09:39:47.067Z"
+      }
+    ],
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0,
+    "records": [
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-d online camera final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d exported PNG independent inspection 2",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d exported PNG independent inspection 3",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d exported PNG independent inspection 4",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d exported PNG independent inspection 5",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d exported PNG independent inspection 6",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d exported PNG independent inspection 7",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "multi-d online camera final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "single-n online camera final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "chromium",
+        "name": "plain online camera final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-d online camera final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d exported PNG independent inspection 2",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d exported PNG independent inspection 3",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d exported PNG independent inspection 4",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d exported PNG independent inspection 5",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d exported PNG independent inspection 6",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d exported PNG independent inspection 7",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "multi-d online camera final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "single-n online camera final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain generator compression default on",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain actual QR count",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain exported PNG independent inspection 1",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain deployed commit",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain online image final text/bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain online clipboard exact original",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain online TXT exact bytes",
+        "ok": true
+      },
+      {
+        "id": "A32",
+        "engine": "webkit",
+        "name": "plain online camera final text/bytes",
+        "ok": true
+      }
+    ]
+  },
+  "public": {
+    "checkedAt": "2027-01-02T09:45:39.372Z",
+    "url": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+    "metadata": [
+      {
+        "engine": "chromium",
+        "version": {
+          "appVersion": "1.2.2",
+          "buildId": "1.2.2-89a4fe9a-d55955acc2",
+          "protocolVersions": [
+            "QRT/1",
+            "large-qrcode-transfer/1.0",
+            "plain"
+          ],
+          "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+          "builtAt": "2027-01-02T09:39:47.067Z"
+        },
+        "cacheControl": "max-age=600",
+        "etag": "\"6b38c6f2-fe\"",
+        "scope": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+        "sw": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/sw.js",
+        "manifest": {
+          "name": "二维码扫描工具",
+          "short_name": "扫码工具",
+          "description": "完全离线的二维码数据接收工具，兼容 large-qrcode-transfer / qrcode-transfer-web 生成的二维码",
+          "lang": "zh-CN",
+          "start_url": "./",
+          "scope": "./",
+          "display": "standalone",
+          "orientation": "any",
+          "background_color": "#0b1220",
+          "theme_color": "#0f172a",
+          "icons": [
+            {
+              "src": "./icons/icon-192.png",
+              "sizes": "192x192",
+              "type": "image/png",
+              "purpose": "any maskable"
+            },
+            {
+              "src": "./icons/icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any maskable"
+            }
+          ]
+        },
+        "runtime": {
+          "appVersion": "1.2.2",
+          "buildId": "1.2.2-89a4fe9a-d55955acc2",
+          "protocolVersions": [
+            "QRT/1",
+            "large-qrcode-transfer/1.0",
+            "plain"
+          ],
+          "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+          "builtAt": "2027-01-02T09:39:47.067Z"
+        }
+      },
+      {
+        "engine": "webkit",
+        "version": {
+          "appVersion": "1.2.2",
+          "buildId": "1.2.2-89a4fe9a-d55955acc2",
+          "protocolVersions": [
+            "QRT/1",
+            "large-qrcode-transfer/1.0",
+            "plain"
+          ],
+          "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+          "builtAt": "2027-01-02T09:39:47.067Z"
+        },
+        "cacheControl": "max-age=600",
+        "etag": "\"6b38c6f2-fe\"",
+        "scope": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/",
+        "sw": "https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/sw.js",
+        "manifest": {
+          "name": "二维码扫描工具",
+          "short_name": "扫码工具",
+          "description": "完全离线的二维码数据接收工具，兼容 large-qrcode-transfer / qrcode-transfer-web 生成的二维码",
+          "lang": "zh-CN",
+          "start_url": "./",
+          "scope": "./",
+          "display": "standalone",
+          "orientation": "any",
+          "background_color": "#0b1220",
+          "theme_color": "#0f172a",
+          "icons": [
+            {
+              "src": "./icons/icon-192.png",
+              "sizes": "192x192",
+              "type": "image/png",
+              "purpose": "any maskable"
+            },
+            {
+              "src": "./icons/icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any maskable"
+            }
+          ]
+        },
+        "runtime": {
+          "appVersion": "1.2.2",
+          "buildId": "1.2.2-89a4fe9a-d55955acc2",
+          "protocolVersions": [
+            "QRT/1",
+            "large-qrcode-transfer/1.0",
+            "plain"
+          ],
+          "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+          "builtAt": "2027-01-02T09:39:47.067Z"
+        }
+      }
+    ],
+    "passed": 45,
+    "failed": 0,
+    "records": [
+      {
+        "name": "chromium public version/JS/Build ID actual match",
+        "ok": true
+      },
+      {
+        "name": "chromium public commit matches deployed target",
+        "ok": true
+      },
+      {
+        "name": "chromium public SW/manifest existing installation scope",
+        "ok": true
+      },
+      {
+        "name": "chromium diagnostics images and original text",
+        "ok": true
+      },
+      {
+        "name": "chromium real network latest-build result",
+        "ok": true
+      },
+      {
+        "name": "chromium public self-test 8 checks",
+        "ok": true
+      },
+      {
+        "name": "chromium public actual PNG A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public original copy A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public original export A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public actual PNG B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public original copy B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public original export B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public actual PNG C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public original copy C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public original export C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "chromium public actual PNG D-plain",
+        "ok": true
+      },
+      {
+        "name": "chromium public original copy D-plain",
+        "ok": true
+      },
+      {
+        "name": "chromium public original export D-plain",
+        "ok": true
+      },
+      {
+        "name": "chromium public actual PNG E-json-gzip",
+        "ok": true
+      },
+      {
+        "name": "chromium public original copy E-json-gzip",
+        "ok": true
+      },
+      {
+        "name": "chromium public original export E-json-gzip",
+        "ok": true
+      },
+      {
+        "name": "chromium public offline restart and compressed PNG",
+        "ok": true
+      },
+      {
+        "name": "chromium public no script or HTTP errors",
+        "ok": true
+      },
+      {
+        "name": "webkit public version/JS/Build ID actual match",
+        "ok": true
+      },
+      {
+        "name": "webkit public commit matches deployed target",
+        "ok": true
+      },
+      {
+        "name": "webkit public SW/manifest existing installation scope",
+        "ok": true
+      },
+      {
+        "name": "webkit diagnostics images and original text",
+        "ok": true
+      },
+      {
+        "name": "webkit real network latest-build result",
+        "ok": true
+      },
+      {
+        "name": "webkit public self-test 8 checks",
+        "ok": true
+      },
+      {
+        "name": "webkit public actual PNG A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public original copy A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public original export A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public actual PNG B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public original copy B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public original export B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public actual PNG C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public original copy C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public original export C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "webkit public actual PNG D-plain",
+        "ok": true
+      },
+      {
+        "name": "webkit public original copy D-plain",
+        "ok": true
+      },
+      {
+        "name": "webkit public original export D-plain",
+        "ok": true
+      },
+      {
+        "name": "webkit public actual PNG E-json-gzip",
+        "ok": true
+      },
+      {
+        "name": "webkit public original copy E-json-gzip",
+        "ok": true
+      },
+      {
+        "name": "webkit public original export E-json-gzip",
+        "ok": true
+      },
+      {
+        "name": "webkit public no script or HTTP errors",
+        "ok": true
+      }
+    ]
+  },
+  "pages": [
+    {
+      "path": "index.html",
+      "sha256": "8dfe614e5a06e73bdf5142a54f3955f917bc661b0748c563a3bdb8571b92c643",
+      "identical": true
+    },
+    {
+      "path": "qrcode-transfer-web/index.html",
+      "sha256": "dc6a1222b01ec6f8d67542b4a7bfb26f5c809f193337d201d44bc17558440a99",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/THIRD_PARTY_NOTICES.txt",
+      "sha256": "809d97a224968e718d9b3e5d0cb9756975eb50517795134cf3535bc36753d393",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/index.html",
+      "sha256": "811ea850476f671e1b04c737803d7241008e00834e1b57ccd67353d502944500",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/index.html",
+      "sha256": "5b3c87e9232a908c5930b66285cf85aee532da83681e4e89f0001c9b17141278",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/A-single-compressed.txt",
+      "sha256": "873a7444682c209916339edbf24ac301b356be78fd1695e4801b73c5cc3241a6",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/A-single-compressed-1.png",
+      "sha256": "5102eb51f6162cb8aeebee0deab2e64e72e29c776484489b410a351ef5bc187c",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/B-multi-compressed-3.png",
+      "sha256": "3a7684374de768432fb9d398845d7b6be560614ca7001df3cc4768b886b1a0a5",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/B-multi-compressed.txt",
+      "sha256": "617a544719b60e849966f59cc36addbd4b8c9bb089d1b8feb3173a4407a7f467",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/B-multi-compressed-6.png",
+      "sha256": "8cd099964d5d49d54b3a74fb11ec169e208678c934ebdddc35024cbc21186fdd",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/B-multi-compressed-5.png",
+      "sha256": "8687a6aff35a28e23b36c8ce6903af1ac82d2a500fe42b4d9b6e367e185867a2",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/provenance.json",
+      "sha256": "0f35b7e00dfc21bc51fc69d2f6ca72facb7b58a79dec286a8b91739308ddfc83",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/B-multi-compressed-2.png",
+      "sha256": "6c095e0910ba137821049711a6b7634d1415572c6f539c1f838ef4c66fb5cb5b",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/C-uncompressed-1.png",
+      "sha256": "0eef8b9c5b9324c99cbbfe6ce3d21c0aa6e5ade75ebd6e75c8b417024166d385",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/B-multi-compressed-1.png",
+      "sha256": "5373bcb355047b9f87777d639a6a01cd25f90215b9a7a86acce304b6d45666ff",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/B-multi-compressed-4.png",
+      "sha256": "074e5441a8ca7b1583418c0a2b58d47e36d9829f14511082549b15b6ef1b5238",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/diagnostics/C-uncompressed.txt",
+      "sha256": "c04c2943dad8c0b6b618228cad51f1bdfaf8d2280b6056c3f610652f0a05a410",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/assets/index-7XhZ5WID.js",
+      "sha256": "8e137068a5d09588e76ff2d37c81c278cbc870593a381150d3297799a9a0e7f3",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/assets/index-7MRSk3uR.css",
+      "sha256": "a68944e111823e0448d9bac59099dc02c0bd68a1152408d8b334164f170ea4e4",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/icons/icon-192.png",
+      "sha256": "08910a555c719ddb2809c4b384f9fe3016e6bca1d2f35ecdb2a42731edfc2fa8",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/icons/icon-512.png",
+      "sha256": "dcd43d4cbf499e74556a71ca8f65e3bd820c39d46f46f35652b4a92ecf84ca6f",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/icons/apple-touch-icon.png",
+      "sha256": "279612f8670c992341071dd367dd354464836f8b07e66bd8ba6695f6e67c5821",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/sw.js",
+      "sha256": "b80ef2c97fc65755d35d905dfe01c4bde5c5d6fd6aa4991352c17ed5fafe2aa3",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/version.json",
+      "sha256": "d9f4544afd4c6e115536445711a39d5e846168c002d05da1e5b6a9367d531a6c",
+      "identical": true
+    },
+    {
+      "path": "qrcode-multi-scanner-web/manifest.webmanifest",
+      "sha256": "dc49a2961840bdd1b6590899f71b2384774c38ac9e9332d562e076a316a6f0a6",
+      "identical": true
+    }
+  ],
+  "release": {
+    "checkedAt": "2027-01-02T09:48:58.971Z",
+    "build": {
+      "appVersion": "1.2.2",
+      "buildId": "1.2.2-89a4fe9a-d55955acc2",
+      "protocolVersions": [
+        "QRT/1",
+        "large-qrcode-transfer/1.0",
+        "plain"
+      ],
+      "commit": "89a4fe9a215e90c07737fe05a7aa93a7f8357d80",
+      "builtAt": "2027-01-02T09:39:47.067Z"
+    },
+    "passed": 20,
+    "failed": 0,
+    "records": [
+      {
+        "name": "Downloaded scanner SHA256 qrcode-multi-scanner-web-1.2.2.html",
+        "ok": true
+      },
+      {
+        "name": "Downloaded scanner SHA256 qrcode-multi-scanner-web-1.2.2-pwa.zip",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded single HTML compressed recovery A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded single HTML compressed recovery B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded single HTML compressed recovery C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded PWA self-test",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded PWA ZIP offline cold boot and compressed PNG",
+        "ok": true
+      },
+      {
+        "name": "chromium downloaded offline original copy",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded single HTML compressed recovery A-single-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded single HTML compressed recovery B-multi-compressed",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded single HTML compressed recovery C-uncompressed",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded HTML Build ID matches ZIP",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded PWA self-test",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded PWA ZIP offline cold boot and compressed PNG",
+        "ok": true
+      },
+      {
+        "name": "webkit downloaded offline original copy",
+        "ok": true
+      }
+    ]
+  },
+  "audit": [
+    {
+      "tag": "qrcode-multi-scanner-web-v1.2.2",
+      "title": "二维码数据接收端 · Web/PWA · v1.2.2",
+      "applied": true,
+      "assets_preserved": 3,
+      "body_sha256": "7a984fd9f827b4c9b1eda55b8997a2f346368fee51f9fd3b971b20f6ee946e10"
+    },
+    {
+      "tag": "qrcode-multi-scanner-web-v1.2.1",
+      "title": "二维码数据接收端 · Web/PWA · v1.2.1",
+      "applied": true,
+      "assets_preserved": 3,
+      "body_sha256": "3b8a2738063cb1b98bb8999974725e1c1f40d9a74d719df97a2f4bf322bc79a0"
+    },
+    {
+      "tag": "qrcode-transfer-web-v1.1.0",
+      "title": "二维码生成传输工具 · Web · v1.1.0",
+      "applied": true,
+      "assets_preserved": 3,
+      "body_sha256": "d41b744c2a6d392ac38024fcfd459616e5958f71196b2c97771929aead24f39b"
+    },
+    {
+      "tag": "qrcode-multi-scanner-web-v1.2.0",
+      "title": "二维码数据接收端 · Web/PWA · v1.2.0",
+      "applied": true,
+      "assets_preserved": 3,
+      "body_sha256": "45cda9e4a491745e5d6aaca7420f088c6a3ae32fda5865fb8a9119da82dc4588"
+    },
+    {
+      "tag": "qrcode-multi-scanner-web-v1.0.0",
+      "title": "二维码数据接收端 · Web/PWA · v1.0.0",
+      "applied": true,
+      "assets_preserved": 3,
+      "body_sha256": "6bd6b380b4c33b9d056b87a6ec5f130c74dd9d3c8ec26a071c38e6b0c2199499"
+    },
+    {
+      "tag": "router-title-jump-v1.1.0",
+      "title": "Router Title Jump · VS Code · v1.1.0",
+      "applied": true,
+      "assets_preserved": 1,
+      "body_sha256": "3474581f61bd225f26ba92df4fa4c846a223bef360a24b910ee29a0f6f5b5b0c"
+    },
+    {
+      "tag": "instagram-downloader-v1.1.0",
+      "title": "Instagram Downloader · macOS · v1.1.0",
+      "applied": true,
+      "assets_preserved": 2,
+      "body_sha256": "de25a531f97b2d464cd82617837842c6a38f0e4b2295e8dc56d67536e74a92ae"
+    },
+    {
+      "tag": "api-debug-toolkit-v1.0.0",
+      "title": "API Debug Toolkit · Windows · v1.0.0",
+      "applied": true,
+      "assets_preserved": 2,
+      "body_sha256": "96355911871b2505f4f6ba8fd5d11d02a2f6dedc1e3a8da47470b508f80f3b49"
+    },
+    {
+      "tag": "v1.0.4-android",
+      "title": "合成大西瓜 · Android · v1.0.4",
+      "applied": true,
+      "assets_preserved": 2,
+      "body_sha256": "2014af79ed5a1786b2b1da1cca4353786f675b9406f2499c26e6124ef687da2b"
+    },
+    {
+      "tag": "v0.1.0",
+      "title": "二维码扫描器 · Android 原生版 · v0.1.0",
+      "applied": true,
+      "assets_preserved": 1,
+      "body_sha256": "ff2e8570efe280d9758e14493648561c790023af36e204e3bb91ec0a468ee1df"
+    },
+    {
+      "tag": "v0.2.0",
+      "title": "Vue Impact · VS Code / Node.js · v0.2.0",
+      "applied": true,
+      "assets_preserved": 1,
+      "body_sha256": "458289a3357c1abc192ee6aba22d1049af4c0e47fc91ca382042b9d8b9a8403d"
+    },
+    {
+      "tag": "v1.0.0-web",
+      "title": "二维码生成传输工具 · Web · v1.0.0",
+      "applied": true,
+      "assets_preserved": 1,
+      "body_sha256": "0ad0a1d095041fe0d8577ce43d1228c6efa5de9d5b813c76a57f081d31c2d592"
+    },
+    {
+      "tag": "v1.0.0",
+      "title": "大容量二维码文本传输工具 + Router Title Jump · 桌面 / VS Code · v1.0.0（历史混合发布）",
+      "applied": true,
+      "assets_preserved": 4,
+      "body_sha256": "53afa592b189df982b49731add78cb9563b49360296dd3f3b59a09e04e3bc31c"
+    }
+  ]
+}

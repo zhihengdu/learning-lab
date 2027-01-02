@@ -115,3 +115,7 @@
 - ReceiveController 统一完成状态、decodedText 与脱敏阶段诊断；所有输出跟随当前已完成结果。取消分享不解除未保存保护。共享 QRT/1 及解压限制保留，生成端不改功能。
 - 新增独立 delivery.mjs 316 项已通过，包含双引擎视频帧业务入口和分享文件参数；历史完整回归继续执行。旧安装与后续更新专项 68 项通过，含正式 1.2.1 原地升级。
 - workflow 修复 fmac-front Tag 误触发，只为该工作流指定分支 push，不修改其业务。二维码发布同一工作流串联 verify / deploy / online / publish，防止 GITHUB_TOKEN 后续触发限制。最终 SHA、CI、站点和 Release 实况写入 pwa-delivery.md。
+
+## 2027-01-02 正式交付
+
+接收端 1.2.2 已发布，正式 Build ID 为 `1.2.2-89a4fe9a-d55955acc2`。[Actions](https://github.com/zhihengdu/learning-lab/actions/runs/53279548422) 四项作业已成功。已用正式下载文件及站点复测。Android 和 iOS 实机仍待用户验证，详见[交付报告](qrcode-web-reports/pwa-delivery.md)。

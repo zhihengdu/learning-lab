@@ -1,6 +1,6 @@
 # 二维码 Web/PWA 1.2.2 交付报告
 
-日期：2027-01-02。正式交付实况在发布后补齐；本报告不把历史报告或桌面模拟作为手机成功证据。1.2.1 的原报告已归档为 pwa-delivery-1.2.1.md。
+日期：2027-01-02。[正式版 1.2.2](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.2) 已发布。手机真机仍待验证。1.2.1 的原报告已归档为 pwa-delivery-1.2.1.md。
 
 ## 一、真实问题根因
 
@@ -34,7 +34,7 @@
 | 11 已有接收任务 | 四任务拒收、独立任务显示/输出错配已复现并修复；不混合任务 |
 | 12 协议版本混用 | 保留共享 QRT/1、历史 JSON/GZIP/MD5、纯文本；任务命名空间隔离 |
 | 13 陈旧缓存资源混用 | 新构建使用完整 SRI 缓存与多窗口协调；旧安装迁移回归通过；手机实际缓存待确认 |
-| 14 版本号与代码不符 | 正式基线一致；新版 CI/Pages/Release 将核对同提交和 Build ID，不只检查 UI |
+| 14 版本号与代码不符 | 正式基线一致；新版 CI/Pages/Release 已核对同提交和 Build ID，不只检查 UI |
 
 ## 二、本次代码修改
 
@@ -50,13 +50,21 @@
 
 ## 三、测试结果
 
-- 完整本地回归：26 阶段，1,130 通过、0 失败、0 跳过，Node 24.20.0 / macOS。证据 pwa-local-1.2.2.json。
-- 独立原文回归：340 检查通过，双引擎真实 PNG → 正式图片入口、真实视频帧 → 摄像头入口，检查最终字符串与 UTF-8 字节、剪贴板参数、TXT 实际字节、分享文件参数。含任务上限、多任务、连续导入不同普通码和取消分享。证据 pwa-original-text-1.2.2.json。
-- PWA 升级专项：68 检查通过，真实 1.0.0 / 1.2.0 / 1.2.1 原地升级、后续构建、多窗口、下载失败回退、待激活缓存保护、前台节流、离线恢复。证据 pwa-upgrade-1.2.2.json。
-- 正式基线为观测记录，保留预期历史失败，不将其计作新版通过或伪造成手机复现。证据 pwa-baseline-1.2.2.json。
-- Ego 可用，已使用正式线上生成端导出真实 PNG 并在正式接收端恢复；保留原 1.2.1 SW/Cache Storage 窗口用于真实站点更新核对。
-- Chromium/WebKit 为桌面自动化，视频为受控 canvas MediaStream；移动视口/standalone 为模拟。Android/iOS 真机摄像头、实际安装与操作系统分享面板未验证。
-- 测试期间修正两项测试环境问题：独立运行的旧脚本缺少报告目录，增加 mkdir；前后台断言改为检查实际 track 运行状态而非不相关的 cameraReady 字段，仍要求原分片及最终原文字节不丢失。首次本地线上脚本使用错误 Pages 子路径，改为正确 /learning-lab/ 挂载后重新执行；不作为应用失败或通过依据。
+本轮从 master 已有候选提交开始，先重新下载校验历史附件。两种引擎再次观测到第一节两项缺陷。正式发布前后记录见 [交付证据](pwa-verified-1.2.2.json)。不同测试集有重叠，不累加。
+
+| 环境与范围 | 通过 | 失败 | 跳过 |
+|---|---:|---:|---:|
+| 本机 macOS Node 20.20.2，完整 26 阶段 | 1150 | 0 | 0 |
+| Actions Ubuntu Node 24，发布构建 | 1150 | 0 | 0 |
+| 其中双引擎原文与输出专项 | 340 | 0 | 0 |
+| 其中旧版迁移和后续更新专项 | 68 | 0 | 0 |
+| 线上生成到接收，Chromium / WebKit | 76 | 0 | 0 |
+| 正式 Pages、旧生成端图片和自检 | 45 | 0 | 未单列 |
+| 公开后重新下载 HTML 与 ZIP | 20 | 0 | 未单列 |
+
+Ego 在原构建 1.2.2-89a4fe9a-86195f2011 上使用线上生成器创建 4,770 字节合成文本 PNG。独立识图确认 d/u 单帧。经图片入口恢复原文。部署后保留站点数据，手动更新检查出现 15 秒超时，原结果仍在。重开测试页面时首次导航也超时，延长导航等待后加载正式构建，SW 控制生效、离线就绪，再次导入同一 PNG，原文完全相同。没有清缓存，未证明网络慢时首次自动检查一定成功。
+
+Chromium 和 WebKit 使用实际 PNG、受控视频流、正式摄像头处理入口、剪贴板调用参数、TXT 文件及分享参数。手机安装、实体摄像头、系统分享面板和用户手机缓存均未受控验证。历史 1.2.1 的 Ego 记录和本轮 Ego 记录属于不同构建。
 
 ### A01–A32 验收映射
 
@@ -69,19 +77,28 @@ A30/A31 下载 HTML/PWA ZIP 实际运行由 verify-qrcode-pwa-release.mjs 验证
 
 ## 四、GitHub 交付状态
 
-- 默认分支：master，仓库 zhihengdu/learning-lab。
-- 功能修复提交：0a59704b6d2b0e2b50a9cd5860c240b06e36753a。历史说明修正提交：f67568b20c56f2bb83494ea85c68c6657c5b1e4b。此前两次均正常快进合入 master、SSH Push 成功并核对远程 SHA，没有 force push。普通图片组合修正提交：6575a7b7c00afe5f56f737ab19c7a6870714fbdf。最终发布提交待部署后记录。
-- 发布前三次流水线主动取消：53245465509 用于修正历史版本文案，53246003965 的 verify 已成功但在部署前补到普通图片组合回归而停止，53247864065 在预览中发现混合 Release 平台误标，修正逐附件映射后重新门禁；三次均未发布 1.2.2。最终状态、Pages 实际版本/Build ID、Release 与附件 SHA256 在下方补齐。
-- 修改 fmac-front 工作流本身使其正常触发一次 [53245465564](https://github.com/zhihengdu/learning-lab/actions/runs/53245465564)，既有 framework-migration-plan.md 格式检查失败；checkout/setup-node、依赖安装、架构守卫和 lint 均成功。此历史格式债务未修改，不属于二维码门禁，二维码 Tag 已由 branches 过滤排除。
+- 默认分支 master。接收控制器修复 0a59704b6d2b0e2b50a9cd5860c240b06e36753a，普通图片组合修复 6575a7b7c00afe5f56f737ab19c7a6870714fbdf。以上在本轮接手前已合入。
+- [发布构建 89a4fe9a215e90c07737fe05a7aa93a7f8357d80](https://github.com/zhihengdu/learning-lab/commit/89a4fe9a215e90c07737fe05a7aa93a7f8357d80) 与公开 Tag、Pages、下载 HTML、ZIP 一致。Build ID 为 `1.2.2-89a4fe9a-d55955acc2`。
+- [Actions 53279548422](https://github.com/zhihengdu/learning-lab/actions/runs/53279548422) 的 verify、deploy、online 成功后，publish 在验证附件后遇到 HTTP 404。此前 [53250091523](https://github.com/zhihengdu/learning-lab/actions/runs/53250091523) 也因按公开 Tag 查询草稿失败。修正脚本使用草稿数字 ID，从本次 CI 产物续发并重新下载验证。重跑失败作业后四个作业均成功，机器人将下载中心推送到 779a806c21f7507c83326ee559bd2b17e10ddf14。
+- 已正常推送 b2d68705169bb3d39ec02644f3f9fe0c640afe30 并核对远端。修正草稿查询、首页独立下载行、PWA ZIP 类型和接收端 README。仅维护文档与发布脚本时保留已部署版本，避免产生同版本不同 Build ID。[维护回归 53280761113](https://github.com/zhihengdu/learning-lab/actions/runs/53280761113) 完整 verify 成功，未再次执行 deploy、online、publish。
+- [qrcode-multi-scanner-web-v1.2.2](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.2) 公开附件如下。生成端保持 1.1.0。
+
+| 附件 | 字节 | SHA256 |
+|---|---:|---|
+| [qrcode-multi-scanner-web-1.2.2-pwa.zip](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.2/qrcode-multi-scanner-web-1.2.2-pwa.zip) | 1383528 | `4351f0bf6c968a3093b7de69b05dfa86d8e5fc1e9776a932bf8fe484b9df7cf8` |
+| [qrcode-multi-scanner-web-1.2.2.html](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.2/qrcode-multi-scanner-web-1.2.2.html) | 1540891 | `0c8568c671b35c751545b725cac6c17aa9953895a25b594445630fa673c7ba49` |
+| [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.2/SHA256SUMS.txt) | 207 | `df3bf4f9c56bcbced5f21d33eb46d45881050c59e158df8551999c5844225cc6` |
+
+实际下载 Pages 部署包，与在线 25 个文件逐一核对 SHA256，全部一致。manifest 沿用默认身份，start_url 和 scope 均为 ./。SW 位于接收端目录，Worker 和 WASM 随构建内嵌。自部署 ZIP 使用相对路径，Pages 使用站点路径，入口 HTML 及其 SW 完整性摘要相应不同。ZIP 额外包含 single.html，Pages 使用应用入口。
+
 - 安装入口：https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/
 - 生成端：https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/
 - 诊断样例：https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/
 - 原工作区存在阅读器等未提交改动，开发位于独立 worktree；未改动原生 Android 扫码器、Electron 传输工具或其他项目业务。
-- 原工作区未提交 diff SHA256 合并前后均为 80ab776a8ba09d806e552ff677db2b4024df5b7b1dd1c37b0d18388dc92f745d，状态指纹均为 32728bc75d9d763ceb0698e44fae0ab8033524d9c4400e85329dc0a53ae79b75。
 
 ## 五、历史 Release 整理
 
-已读取所有 12 个公开 Release、全部 Tag 和实际附件，生成统一中文说明预览；正式应用和附件/发布时间/Tag 保留核验将在新版验证后记录。
+已应用并回读 12 个历史版本和 1 个新版的中文正文。26 个历史附件的 ID、名称、大小、摘要和 URL 均未变，发布时间未变。远端 Tag 对比仅新增 1.2.2。共 13 个公开 Release，按项目索引为 14 条。没有待整理的公开版本。相关 Markdown 的本地路径和 GitHub 项目路径已核对，下载地址以 29 个真实附件和 13 个 Release 的 API 数据为准，其余 24 个外链检查返回 HTTP 200。已清除 1.2.0 错贴的生成端说明，修正 [53146146105](https://github.com/zhihengdu/learning-lab/actions/runs/53146146105) 链接末尾的中文句号。
 
 范围：接收端 1.0.0 / 1.2.0 / 1.2.1、生成端 1.1.0 / 1.0.0-web、原生 Android 0.1.0、Router Title Jump 1.1.0、Instagram Downloader 1.1.0、API Debug Toolkit 1.0.0、合成大西瓜 Android 1.0.4、Vue Impact 0.2.0、历史混合 v1.0.0。历史混合保持单个原 Tag，并在下载中心按两个项目独立索引。
 
@@ -100,4 +117,4 @@ A30/A31 下载 HTML/PWA ZIP 实际运行由 verify-qrcode-pwa-release.mjs 验证
 
 ### 远程门禁实际失败与修正
 
-Run 53248779827 在 A13 WebKit CRC 负例失败（979 通过 / 1 失败 / 0 跳过），部署、线上与发布均被阻止。该测试只等图片输入未禁用，不能保证 change 事件已开始。受控延迟 250ms 实测：旧等待返回时图片行数为 0、输出按钮仍为初始值；实际处理后 CRC32=false、PROTOCOL_ERROR、复制/保存禁用。现复用正式图片处理完成等待，保留所有原错误断言，并给线上脚本相同的正向等待；未改扫码运行代码。此为测试同步漏洞的受控证据，不冒称用户手机问题根因。此后本地完整重跑 1,130/0/0，双引擎本地 Pages 挂载的流程脚本另 76 项通过（不是正式线上证据）。最终 CI 重跑结果在交付状态补齐。
+Run 53248779827 在 A13 WebKit CRC 负例失败（979 通过 / 1 失败 / 0 跳过），部署、线上与发布均被阻止。该测试只等图片输入未禁用，不能保证 change 事件已开始。受控延迟 250ms 实测：旧等待返回时图片行数为 0、输出按钮仍为初始值；实际处理后 CRC32=false、PROTOCOL_ERROR、复制/保存禁用。现复用正式图片处理完成等待，保留所有原错误断言，并给线上脚本相同的正向等待；未改扫码运行代码。此为测试同步漏洞的受控证据，不冒称用户手机问题根因。此后本地完整重跑 1,130/0/0，双引擎本地 Pages 挂载的流程脚本另 76 项通过（不是正式线上证据）。正式交付结果见第四节。
