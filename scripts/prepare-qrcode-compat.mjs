@@ -34,9 +34,21 @@ const releases = [
 for (const [dir, tag, assets] of releases) {
   const target = path.join(published, dir)
   fs.mkdirSync(target, { recursive: true })
-  for (const [name, hash] of Object.entries(assets)) {
+  // Retired receiver releases are no longer downloadable. Verify the original
+  // ZIP before extracting the exact single.html shipped in that same build.
+  const retired = dir.startsWith('scanner-')
+  const zip = Object.keys(assets).find(name => name.endsWith('.zip'))
+  const names = retired ? [zip, ...Object.keys(assets).filter(name => name !== zip)] : Object.keys(assets)
+  for (const name of names) {
+    const hash = assets[name]
     const file = path.join(target, name)
-    if (!fs.existsSync(file)) {
+    if (retired) {
+      const bytes = name === zip
+        ? execFileSync('tar', ['-xOf', path.join(root, 'scripts/fixtures/qr-upgrade.tar'), name], { maxBuffer: 8 << 20 })
+        : fs.readFileSync(path.join(target, 'pwa/single.html'))
+      if (crypto.createHash('sha256').update(bytes).digest('hex') !== hash) throw new Error('Invalid upgrade fixture: ' + name)
+      fs.writeFileSync(file, bytes)
+    } else if (!fs.existsSync(file)) {
       for (let attempt = 0; ; attempt++) {
         try { execFileSync('gh', ['release', 'download', tag, '--repo', 'zhihengdu/learning-lab', '-p', name, '-D', target], { stdio: 'inherit', timeout: 90000 }); break }
         catch (error) { if (attempt === 2) throw error; await new Promise(r => setTimeout(r, 2000 * (attempt + 1))) }
@@ -44,7 +56,7 @@ for (const [dir, tag, assets] of releases) {
     }
     if (crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== hash) throw new Error('Frozen release SHA256 mismatch: ' + name)
     console.log('PASS published SHA256 ' + name)
-    if (name.endsWith('.zip') && !fs.existsSync(path.join(target, 'pwa/index.html'))) {
+    if (name.endsWith('.zip') && (retired || !fs.existsSync(path.join(target, 'pwa/index.html')))) {
       const entries = execFileSync('unzip', ['-Z1', file], { encoding: 'utf8' }).trim().split('\n')
       if (entries.some(n => n.startsWith('/') || n.split('/').includes('..'))) throw new Error('Unsafe archive')
       execFileSync('unzip', ['-qo', file, '-d', path.join(target, 'pwa')])

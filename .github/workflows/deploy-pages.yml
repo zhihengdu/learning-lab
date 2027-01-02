@@ -7,6 +7,7 @@ on:
       - 'qrcode-multi-scanner-web/**'
       - 'qrcode-web-shared/**'
       - 'scripts/*qrcode*.mjs'
+      - 'scripts/fixtures/qr-upgrade.tar'
       - 'scripts/test-qrcode-release-notes.py'
       - 'scripts/publish-qrcode-release.py'
       - 'scripts/maintain-release-notes.py'
@@ -17,6 +18,7 @@ on:
       - 'qrcode-multi-scanner-web/**'
       - 'qrcode-web-shared/**'
       - 'scripts/*qrcode*.mjs'
+      - 'scripts/fixtures/qr-upgrade.tar'
       - 'scripts/test-qrcode-release-notes.py'
       - 'scripts/publish-qrcode-release.py'
       - 'scripts/maintain-release-notes.py'
@@ -49,6 +51,7 @@ jobs:
         run: |
           if git diff --quiet "$BEFORE" "$GITHUB_SHA" -- . \
             ':(exclude)**/*.md' ':(exclude)README.md' ':(exclude)docs/**' \
+            ':(exclude)scripts/fixtures/qr-upgrade.tar' ':(exclude)scripts/prepare-qrcode-compat.mjs' \
             ':(exclude)scripts/*release*.py' ':(exclude).github/workflows/deploy-pages.yml'; then
             echo "metadata_only=true" >> "$GITHUB_OUTPUT"
           fi
