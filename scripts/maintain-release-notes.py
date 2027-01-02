@@ -40,12 +40,13 @@ def title_for(rel, pid):
         return '大容量二维码文本传输工具 + Router Title Jump · 桌面 / VS Code · v1.0.0（历史混合发布）'
     return f'{name} · {platform} · v{version}'
 
-def original_body(body):
+def original_body(body, scanner=False):
     if MARKER in body:
         match = re.search(r'<!-- original-release:start -->\n(.*?)\n<!-- original-release:end -->', body, re.S)
         return match.group(1) if match else ''
     # Remove the known generator paragraph copied into receiver 1.2.0.
-    body = re.sub(r'智能压缩在首次打开、清除设置后和单文件首次打开时默认开启，可在生成端取消并记忆选择。接收端自动识别新旧协议、解码和解压，数据仅在本机浏览器处理。\n*', '', body)
+    if scanner:
+        body = re.sub(r'智能压缩在首次打开、清除设置后和单文件首次打开时默认开启，可在生成端取消并记忆选择。接收端自动识别新旧协议、解码和解压，数据仅在本机浏览器处理。\n*', '', body)
     return re.sub(r'(https://github\.com/[^\s)<>]+/actions/runs/\d+)[。．]', r'\1', body).strip()
 
 def render(rel, releases, evidence=None):
@@ -66,13 +67,22 @@ def render(rel, releases, evidence=None):
     version = INDEX['version_of'](CFG, rel['tag_name'], pid)
     historic = rel['tag_name'] != latest['tag_name']
     scanner = pid == 'qrcode-multi-scanner-web'
+    description = project['description']
+    if scanner and version == '1.0.0':
+        description = '历史浏览器接收端，接收普通文本分片和 JSON/GZIP，支持本地图片、摄像头及离线 PWA；不支持 QRT/1，不具备后续版本的安全更新协调机制。'
+    elif scanner and version == '1.2.0':
+        description = '历史浏览器接收端，引入 QRT/1 恢复，保留普通文本和 JSON/GZIP；单次多帧入口曾有缺陷，安全更新能力以该版原始实现为准。'
+    elif scanner and version == '1.2.1':
+        description = '浏览器接收端，实现 QRT/1 和历史协议恢复、离线资源与安全更新协调；用户另报告手机 PWA 解压异常，详见下方已知问题。'
+    elif pid == 'qrcode-transfer-web' and version == '1.0.0':
+        description = '历史单文件 Web 生成端，将原文切成普通文本二维码；不支持后续 1.1.0 才引入的智能压缩和 QRT/1。'
     out = []
     if scanner:
         out += [f'在线安装地址：[二维码数据接收端（Web/PWA）]({SCANNER})', '', f'生成端地址：[二维码生成传输工具]({GENERATOR})', '',
                 'Android：Chrome 打开扫码端，选择「安装应用」或「添加到主屏幕」。', '',
                 'iOS：Safari 打开扫码端，分享菜单 → 添加到主屏幕。', '',
                 '首次联网从主屏幕启动，等待离线资源就绪；已有 PWA 联网检查更新，保存任务后安全应用更新。PWA 不需要 APK 或 IPA。', '']
-    out += [MARKER, '<!-- delivery-evidence:' + json.dumps(evidence, ensure_ascii=False) + ' -->' if evidence else '', '', '## 版本简介', '', f"{project['name']}，适用于 {project['platforms']}。{project['description']}", '',
+    out += [MARKER, '<!-- delivery-evidence:' + json.dumps(evidence, ensure_ascii=False) + ' -->' if evidence else '', '', '## 版本简介', '', f"{project['name']}，适用于 {project['platforms']}。{description}", '',
             f"本项目最新稳定版本：[v{INDEX['version_of'](CFG, latest['tag_name'], pid)}]({latest['html_url']})。仓库整体的 Latest 不代表所有子项目的最新版本。", '']
     if historic:
         out += ['> 历史版本：保留原始 Tag、发布日期和全部附件。新用户请使用上方本项目最新稳定版本。', '']
@@ -128,7 +138,7 @@ def render(rel, releases, evidence=None):
     out += ['## 相关文档', '', f"[项目 README]({BASE}/blob/master/{project['doc']}) · [下载中心]({BASE}/blob/master/docs/RELEASES.md) · [发布规范]({BASE}/blob/master/docs/RELEASE_GUIDE.md)", '']
     if scanner or pid == 'qrcode-transfer-web':
         out += [f'[QRT/1 协议]({BASE}/blob/master/docs/qrcode-web-protocol.md) · [本轮交付报告]({BASE}/blob/master/docs/qrcode-web-reports/pwa-delivery.md)', '']
-    original = original_body(rel.get('body') or '')
+    original = original_body(rel.get('body') or '', scanner=scanner)
     if original:
         out += ['<details><summary>原始版本记录（历史功能与发布时验证，以上方更正为准）</summary>', '', '<!-- original-release:start -->', original, '<!-- original-release:end -->', '', '</details>', '']
     return title_for(rel, pid), '\n'.join(out)
