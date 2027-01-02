@@ -61,6 +61,9 @@ async function cleanup() {
   const replies = await Promise.all(clients.map(c => ask(c, 'QMS_CLIENT_BUILD')))
   if (replies.some(r => r?.buildId !== build.buildId)) return
   for (const key of await caches.keys()) {
+    // An older tab may reopen and signal READY while the next build is
+    // installing or waiting for a busy tab. Its cache uses this same prefix.
+    if (self.registration.installing || self.registration.waiting) return
     if (key.startsWith(prefix) && key !== version) await caches.delete(key)
     // 1.0.0 cached arbitrary same-origin fetches in a scope-less cache.
     // Delete only this project's entries and preserve entries from other paths.
@@ -88,7 +91,7 @@ self.addEventListener('fetch', event => {
   const request = event.request
   if (request.method !== 'GET' || !request.url.startsWith(scope)) return
   const relative = new URL(request.url).pathname.slice(new URL(scope).pathname.length)
-  const path = './' + (relative || 'index.html')
+  const path = './' + (relative === 'diagnostics/' ? 'diagnostics/index.html' : relative || 'index.html')
   if (relative === 'version.json' && new URL(request.url).searchParams.has('check')) {
     event.respondWith(fetch(request, { cache: 'no-store' }))
     return

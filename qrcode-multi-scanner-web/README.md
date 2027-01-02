@@ -1,11 +1,29 @@
-# 二维码数据接收端 · Web
+# 二维码数据接收端（Web/PWA）
 
-当前源码版本 **1.2.1**（保留正式 1.0.0 / 1.2.0 的原地 PWA 升级路径）。所有摄像头画面、扫码内容、解码、解压和文本恢复均在本机浏览器完成，不引入后端。
+当前版本 **1.2.1**（保留正式 1.0.0 / 1.2.0 的原地 PWA 升级路径）。所有摄像头画面、扫码内容、解码、解压和文本恢复均在本机浏览器完成，不引入后端。
 
 - [GitHub Pages 接收端](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)
-- [生成端](https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/)
+- [大容量二维码文本传输工具（Web 生成端）](https://zhihengdu.github.io/learning-lab/qrcode-transfer-web/)
 - [Release：单文件 HTML / PWA ZIP / SHA256](https://github.com/zhihengdu/learning-lab/releases/tag/qrcode-multi-scanner-web-v1.2.1)
-- [协议](../docs/qrcode-web-protocol.md) · [benchmark](../docs/qrcode-web-reports/benchmark.md) · [CHANGELOG](CHANGELOG.md)
+- [协议](../docs/qrcode-web-protocol.md) · [版本下载中心](../docs/RELEASES.md) · [CHANGELOG](CHANGELOG.md)
+
+## 手机安装与升级
+
+手机请用浏览器打开[在线扫码](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/)，无需下载 APK。
+
+- **Android Chrome** 打开右上角菜单，选择「安装应用」或「添加到主屏幕」，按提示确认。菜单文字因浏览器版本而异。
+- **iOS Safari** 点系统分享按钮，选择「添加到主屏幕」，按系统提示添加。无需将 HTML 或 ZIP 存入「文件」。
+- **首次使用** 从主屏幕图标联网启动，在设置中确认「离线资源已就绪」，之后可断网扫码并自动解压。系统清理网站存储后，请重新联网准备资源。
+- **已装 1.0.0 或 1.2.0** 联网打开旧应用并等浏览器检查更新。先完成接收并保存结果，再关闭所有扫码端标签和主屏幕应用窗口。等浏览器激活新版后从原图标重开，在设置中确认版本 1.2.1、Build ID 和离线状态。无需卸载或清缓存。
+- **后续更新** 启动、返回前台或恢复网络时自动检查。也可在设置中点「检查更新」。收齐分片、暂停扫描并复制或导出后，等所有窗口都空闲再切换。完全关闭应用后无法保证后台即时更新。
+
+用[测试二维码与对照原文](https://zhihengdu.github.io/learning-lab/qrcode-multi-scanner-web/diagnostics/)复核单帧 A、多帧 B 和未压缩 C。生成端 1.1.0 已生成的压缩二维码可直接使用。
+
+## 下载与校验
+
+- [单文件 HTML](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1.html) 适用于可执行本地 HTML 的桌面浏览器，更新时重新下载。
+- [PWA ZIP](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/qrcode-multi-scanner-web-1.2.1-pwa.zip) 供自建 HTTPS 或 localhost 静态站点。ZIP 不能作为 APK 或 iOS 安装包使用。
+- [SHA256SUMS.txt](https://github.com/zhihengdu/learning-lab/releases/download/qrcode-multi-scanner-web-v1.2.1/SHA256SUMS.txt) 用于核对上述文件。将三者放在同一目录，在 macOS 执行 `shasum -a 256 -c SHA256SUMS.txt`，Linux 执行 `sha256sum -c SHA256SUMS.txt`。
 
 ## 扫码与恢复
 
@@ -27,11 +45,9 @@
 | QRT/1 无压缩 | 自动 Base64URL + CRC32 | 不能自动恢复 | 不能自动恢复 |
 | QRT/1 raw DEFLATE | 自动解码、解压、CRC32 | 不能自动恢复 | 不能自动恢复 |
 
-新生成端**智能压缩默认开启**，采用 pako raw DEFLATE level 6，先整体压缩再 Base64URL 编码和分片；无张数/密度收益自动回退未压缩。生成端取消勾选可完全关闭并记忆选择。旧扫码端需勾选生成端「旧版兼容模式」，输出历史纯文本，不会生成新压缩协议。
+新生成端**智能压缩默认开启**，采用 pako raw DEFLATE level 6，先整体压缩再 Base64URL 编码和分片；无张数/密度收益自动回退未压缩。生成端取消勾选可完全关闭并记忆选择。使用 Web 1.0/1.1 或原生 Android 接收端时需勾选生成端「旧版兼容模式」，输出历史纯文本，不会生成新压缩协议。
 
 实现直接共享 qrcode-web-shared/protocol.js，唯一压缩实现通过注入同版本 pako 使用。明确前缀 QRT:1，绝不按 Base64 外观猜测压缩。中文、简繁、Emoji、CRLF/LF、Tab、首尾空格与 BOM 按 UTF-8 保留。
-
-[实测报告](../docs/qrcode-web-reports/benchmark.md)列出 8 类输入、真实二维码矩阵张数/版本、纠错等级、协议和编码开销、压缩/解压耗时。32,768 B 固定随机字符串在均衡 M / ≤V25 下 关闭新协议压缩的 47 → 开启后的 39 张，减少 17.02%，逐字节恢复。真实 PNG 识别测试另覆盖 Chromium 和 WebKit；这些都不是物理摄像头识别率。
 
 ## Android、iOS、桌面与离线
 
@@ -45,9 +61,7 @@
 | macOS Safari | HTTPS / PWA，或支持执行 HTML 的本地环境 | 桌面 WebKit 自动化；Safari 应用未实测 |
 | Windows Chrome / Edge | 在线、PWA 或单文件 | Linux CI Chromium；Windows 应用未实测 |
 
-**iOS PWA 流程**：Safari 打开 HTTPS 接收端 → 分享 → 添加到主屏幕 → 从主屏幕图标联网启动 → 设置中查看「离线资源已就绪」→ 断网重新打开。系统可能清理网站存储，离线就绪后仍应在实际设备确认。
-
-**单文件**：下载 Release HTML 或本目录「二维码接收工具-单文件版.html」，用支持 JavaScript 的浏览器打开。全部 JS、pako 和 WASM 已内嵌，不从 CDN 下载。WebKit file:// 可能拒绝内联 Worker，本版本自动使用相同本地 ZXing 引擎的主线程降级；本地 Blob 图片受限时使用 FileReader/data URL 降级。
+**单文件**：下载上方 Release HTML，用支持 JavaScript 的浏览器打开。全部 JS、pako 和 WASM 已内嵌，不从 CDN 下载。WebKit file:// 可能拒绝内联 Worker，本版本自动使用相同本地 ZXing 引擎的主线程降级；本地 Blob 图片受限时使用 FileReader/data URL 降级。
 
 iOS「文件」App 的预览不等于 Safari 执行环境，不能承诺摄像头或完整网页运行权限。摄像头不可用时用 HTTPS/PWA，或在支持执行 HTML 的浏览器中通过图片识别。没有通过代码绕过系统权限。
 

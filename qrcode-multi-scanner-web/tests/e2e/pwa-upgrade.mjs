@@ -5,7 +5,7 @@ import http from 'node:http'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { chromium, webkit } from 'playwright-core'
-import { ROOT, chromePath } from './helpers.mjs'
+import { ROOT } from './helpers.mjs'
 import { published, fixtures, importImages } from './compat-helpers.mjs'
 const mount = '/learning-lab/qrcode-multi-scanner-web/'
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'qms-real-upgrade-'))
@@ -37,7 +37,12 @@ const url = origin + mount
 const records = []
 const check = (name, value) => { assert.ok(value, name); records.push({ name, ok: true }); console.log('PASS ' + name) }
 const ready = page => page.waitForFunction(() => window.__qms?.state.updater?.info.offlineReady, undefined, { timeout: 45000 })
-const waiting = page => page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state === 'installed', undefined, { timeout: 45000 })
+// Playwright 1.47 polls the truthiness of the predicate before resolving a
+// Promise. Keep waitForFunction predicates synchronous and inspect live objects.
+async function waiting(page) {
+  await page.evaluate(async () => { window.__registration = await navigator.serviceWorker.ready })
+  await page.waitForFunction(() => window.__registration.waiting?.state === 'installed', undefined, { timeout: 45000 })
+}
 const buildIs = async (page, build) => { try { await page.waitForFunction(id => window.__qms?.build?.buildId === id && window.__qms?.state.updater?.info.offlineReady, build.buildId, { timeout: 15000 }) } catch (error) { console.log('UPGRADE DIAGNOSTICS', await page.evaluate(async () => ({ build: window.__qms?.build, offline: document.querySelector('#offline-status')?.textContent, update: document.querySelector('#update-status')?.textContent, controlled: navigator.serviceWorker.controller?.state, registration: { active: (await navigator.serviceWorker.getRegistration())?.active?.state, waiting: (await navigator.serviceWorker.getRegistration())?.waiting?.state }, scripts: [...document.scripts].map(s => s.src), caches: await caches.keys() }))); throw error } }
 const nativeCheck = page => page.evaluate(async () => { window.__previousController = navigator.serviceWorker.controller; await (await navigator.serviceWorker.getRegistration()).update() })
 async function seedOtherCaches(page) {
@@ -46,7 +51,16 @@ async function seedOtherCaches(page) {
     await (await caches.open('qms-web-' + location.origin + '/other/|keep')).put('/other/asset.js', new Response('keep'))
   })
 }
-async function retained(page) { return page.evaluate(async () => (await caches.has('other-project-cache')) && (await caches.match('/other/index.html'))?.status === 200 && (await caches.keys()).some(k => k.endsWith('/other/|keep'))) }
+async function retained(page) {
+  return page.evaluate(async () => {
+    for (const [cacheName, url] of [['other-project-cache', '/other/index.html'], ['qms-web-' + location.origin + '/other/|keep', '/other/asset.js']]) {
+      if (!await caches.has(cacheName)) return false
+      const response = await caches.match(url, { cacheName })
+      if (response?.status !== 200 || await response.text() !== 'keep') return false
+    }
+    return true
+  })
+}
 async function offlineDecode(page) {
   state.offline = true
   await page.reload(); await ready(page)
@@ -66,7 +80,7 @@ function pwaContext(browser) {
 }
 try {
   for (const [engine, launcher] of Object.entries({ chromium, webkit }).filter(([name]) => !process.env.QR_TEST_ENGINE || name === process.env.QR_TEST_ENGINE)) {
-    const browser = await launcher.launch({ headless: true, ...(engine === 'chromium' ? { executablePath: chromePath() } : {}) })
+    const browser = await launcher.launch({ headless: true })
     try {
       for (const version of ['1.0.0', '1.2.0']) {
         state.dir = path.join(published, 'scanner-' + version, 'pwa'); state.offline = false; state.fail = null
@@ -74,11 +88,14 @@ try {
         let page = await context.newPage()
         // Keep the historical installation entry (1.0.0 used index.html).
         await page.goto(url + (version === '1.0.0' ? 'index.html' : ''))
-        await page.waitForFunction(async () => !!navigator.serviceWorker.controller && !!(await navigator.serviceWorker.ready).active)
+        // 1.0.0 deletes all other qms-web-* entries during activate.
+        // Seed the migration scenario only after that historical step finishes.
+        await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
         await page.reload()
         const before = await page.evaluate(() => caches.keys())
         check(engine + ' ' + version + ' real old installed SW and Cache Storage', before.some(k => k.startsWith('qms-web-')))
         await seedOtherCaches(page)
+        check(engine + ' ' + version + ' other project caches populated before update', await retained(page))
         const multi = fixtures().find(f => f.multi)
         await importImages(page, multi, [multi.files[0]])
         const oldController = await page.evaluate(() => navigator.serviceWorker.controller.scriptURL)
@@ -92,21 +109,34 @@ try {
         // actual registration. It cannot keep the old app controller in use.
         const observer = await context.newPage()
         await observer.goto(origin + '/upgrade-observer.html')
-        await observer.evaluate(async scope => { window.__oldActive = (await navigator.serviceWorker.getRegistration(scope)).active }, url)
-        await page.close()
-        await observer.waitForFunction(async scope => {
+        await observer.evaluate(async scope => {
           const reg = await navigator.serviceWorker.getRegistration(scope)
-          return reg.active && reg.active !== window.__oldActive && reg.active.state === 'activated' && !reg.waiting
-        }, url, { timeout: 20000 })
+          window.__registration = reg
+          window.__candidate = reg.waiting
+          if (!reg.active || !reg.waiting) throw new Error('Missing historical controller or waiting update')
+        }, url)
+        await page.close()
+        await observer.waitForFunction(() => {
+          const reg = window.__registration
+          return reg.active === window.__candidate && reg.active.state === 'activated' && !reg.waiting
+        }, undefined, { timeout: 20000 })
         page = await context.newPage(); await page.goto(url); await buildIs(page, currentBuild)
         await observer.close()
         check(engine + ' ' + version + ' same origin/scope reopen upgraded', await page.evaluate(() => navigator.serviceWorker.controller.scriptURL) === oldController)
+        // Await each asynchronous CacheStorage read, including a failed first poll.
+        const deadline = Date.now() + 30000
+        let cleaned = false
+        do {
+          cleaned = await page.evaluate(async () => {
+            const prefix = 'qms-web-' + new URL('./', location.href).href + '|'
+            const keys = await caches.keys()
+            return keys.filter(k => k.startsWith(prefix)).length === 1 &&
+              keys.includes(prefix + window.__qms.build.buildId) && !keys.includes('qms-web-5e80b4056e')
+          })
+          if (!cleaned) await new Promise(resolve => setTimeout(resolve, 100))
+        } while (!cleaned && Date.now() < deadline)
+        check(engine + ' ' + version + ' owned old cache cleaned after new clients ready', cleaned)
         check(engine + ' ' + version + ' other project caches retained', await retained(page))
-        await page.waitForFunction(async () => {
-          const prefix = 'qms-web-' + new URL('./', location.href).href + '|'
-          return (await caches.keys()).filter(k => k.startsWith(prefix)).length === 1 && !(await caches.keys()).includes('qms-web-5e80b4056e')
-        })
-        check(engine + ' ' + version + ' owned old cache cleaned after new clients ready', true)
         await offlineDecode(page)
         check(engine + ' ' + version + ' offline restart actual compressed PNG', await page.textContent('#result-content') === multi.text)
         await context.close()
@@ -139,6 +169,14 @@ try {
       check(engine + ' foreground update check is throttled', state.versionQueries - queries <= 1 && state.versionQueries > queries)
       await idle.waitForFunction(() => /正在扫码|未保存/.test(document.querySelector('#update-status').textContent))
       check(engine + ' another window receiving delays activation and retains first frame', await busy.evaluate(id => window.__qms.build.buildId === id && window.__qms.session.getProgress().received === 1, currentBuild.buildId))
+      // Reopening an old client sends QMS_CLIENT_READY to the active worker.
+      // Its cache cleanup must spare the verified update while another tab is busy.
+      await idle.reload(); await ready(idle)
+      await idle.waitForFunction(() => /正在扫码|未保存/.test(document.querySelector('#update-status').textContent))
+      check(engine + ' reopening old client preserves waiting cache', await idle.evaluate(async id => {
+        const cacheName = 'qms-web-' + new URL('./', location.href).href + '|' + id
+        return (await caches.match('./version.json', { cacheName }))?.ok
+      }, nextBuild.buildId))
       const legacy = await context.newPage(); await legacy.goto(url + 'unresponsive.html')
       await importImages(busy, multi, multi.files.slice(1))
       await busy.click('#btn-copy-all')

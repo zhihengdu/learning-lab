@@ -53,7 +53,13 @@
 
 ## CI / Pages / Release
 
-本轮未提交、未推送、未部署、未发布。历史状态如上；后续记录实际 SHA/链接/校验值。
+本轮源码已提交并推送，CI验证中；尚未部署或发布新Release。
+
+### 阶段十三 Git 实况
+
+- 功能提交 d4831d1e55834ccece7bb90e94082858b202311a，fix(qrcode-web): ensure mobile PWA compression compatibility and safe updates。
+- 原master以ff-only合入；原工作区35项未提交状态完全相同，git diff --binary SHA256前后均80ab776a8ba09d806e552ff677db2b4024df5b7b1dd1c37b0d18388dc92f745d。
+- 初次HTTPS push被GitHub拒绝：OAuth缺workflow scope（未推送成功）。按已有SSH认证改用单次git URL重写正常push；未force、未修改凭据或全局remote设置。SSH push成功，origin/master已前进到d4831d1。Actions 53227413760运行中，完整测试后才可deploy。
 
 ## 阶段四至九进展（尚未发布）
 
@@ -67,7 +73,7 @@
 - 首轮接收端Node测试51/51通过；新增真实图像专项229/229通过（Chromium/WebKit、移动视口、PWA模拟/单HTML、复制/导出/Worker降级/自检）。后续更新机制变更后仍需完整重跑。
 - 旧安装实验已确认：1.0.0/1.2.0新SW可安装waiting，旧窗口在接收时保持旧控制器。1.2.0极速关闭重开可能阻止自然激活，旧代码又无消息处理；最低迁移操作是联网检查后关闭所有本项目窗口、等待浏览器自然激活再重开（不卸载、不清缓存）。测试改为观察原生生命周期activate事件后重开，不把空context冒充升级。
 - 测试捕获并修复本轮实现中的两项问题：Vite配置独立求值导致Build时钟不同（现用进程共享构建时间并审计JS/SW/单HTML/version一致）；激活中controller需要statechange后验证。两项为开发期失败，未发布，不冒称原用户问题根因。
-- 完整回归23阶段672通过、0失败/0跳过（保留原344项及新增真实旧版样例、247前身245项图像专项、48项双引擎旧安装升级），摘要将随最终报告归档。一次本地系统Chrome新context卡住，仅终止本测试进程树后重跑成功；没有停止用户浏览器或删除断言。
+- 完整回归23阶段672通过、0失败/0跳过（保留原344项及新增真实旧版样例、245项图像专项、48项双引擎旧安装升级），摘要将随最终报告归档。一次本地系统Chrome新context卡住，仅终止本测试进程树后重跑成功；没有停止用户浏览器或删除断言。
 - 首次在线npm ci长时间无输出，有限等待后终止本次安装，改用已锁定缓存执行 npm ci --offline --no-audit --no-fund，两端成功；CI仍执行正常在线npm ci。
 - 独立ego-browser人工操作验证版本/自检/离线就绪，捕获同构建更新按钮残留并修复；最终专项正在重跑。审查另补保护：复制其他会话单次结果不能错误标记当前旧会话已保存，按实际文本和taskId确认保存，增加真实PNG回归。
 - 最终WebKit节流用例曾因离线启动检查尚未结束出现计数竞态；同步等待该检查完成后仍保留“多次前台事件只发一次远端请求”的原断言，正在重跑，未把失败描述成通过。
@@ -81,3 +87,11 @@
 - qrcode-web-shared：vectors.json（新增独立历史向量），compat-samples/（A/B/C原图和原文）。
 - 测试：tests/pwa-compat.test.mjs、tests/e2e/compat-helpers.mjs、pwa-compat.mjs、pwa-upgrade.mjs、reproduce-published.mjs，scripts/prepare-qrcode-compat.mjs、check-qrcode-artifacts.mjs、test-qrcode-web.mjs。
 - .github/workflows/deploy-pages.yml；本接力文档与docs/qrcode-web-reports/pwa-reproduction.json。
+
+## 2027-01-02 续接 · CI 定位及复现
+
+- [失败任务 164832230048](https://github.com/zhihengdu/learning-lab/actions/runs/53227413760/job/164832230048) 在 d4831d1 上 verify 失败、deploy 跳过。已取回完整 job 日志、失败步骤日志、jobs JSON 与 qrcode-web-test-reports（独立临时目录）。Ubuntu 24.04 / Node 22.23.5 的 test-qrcode-web.mjs 第 16 阶段 installed-pwa-upgrade，603 通过、1 失败、0 跳过。报告 pwa-upgrade.json 记录前 4 项通过，Chromium 1.0.0 other project caches retained 预期 true，实际 false，pwa-upgrade.mjs:104:9 调用 :38:41。六个历史附件散列、产物审计、真实图像均已通过，升级套件尚未到 WebKit。Node 20 提示与失败无关。
+- macOS 用 CI 锁定的 Chromium 129.0.6668.29 复现。Playwright 1.47 的 waitForFunction 在 await 之前判断 Promise 真值。CDP 观测到原测试 reload 时旧 SW 仍在 installing。1.0.0 原包 activate 会删除其他 qms-web-* 键，测试的 /other/|keep 在切到新版前就已消失，普通缓存仍返回 200。原来 macOS 使用系统 Chrome，时序不同。改用锁定 Chromium，等待真实 activated 后再放置测试数据。前后均验证两个缓存及内容，观察同一 waiting worker 自然接管，逐次 await 缓存清理结果。未修改旧附件或降低断言。
+- 独立复现另一个问题。新版本等待接收结束时重开旧窗口，旧控制器处理 READY 会把同前缀的候选缓存当成历史缓存清掉。增加安装和等待阶段保护，回归覆盖重开后保存结果再切换。修复 diagnostics/ 离线路径，补测原文。双引擎升级专项 54 项通过。
+- 首次联网实测公开版本仍为 1.2.0，已将公开站点的旧 SW 与缓存保存在独立持久化 Chrome 配置中。Pages 为 workflow，原 deployment 9005834091 对应 8dbddd6。无 1.2.1 Tag 或 Release。沿用 deploy-pages.yml 的 master 路径触发、手动入口、verify 前置与 deploy 专用权限。统一测试流程里的构建时间，校验 Pages、ZIP、单文件的构建信息和检出 SHA。仓库历史 dist 不能用作发布来源。
+- 两端 npm ci 使用锁定依赖，Playwright Chromium 1134 / WebKit 2070。macOS 完整回归 [24 阶段 706 通过，0 失败，0 跳过](qrcode-web-reports/pwa-local-1.2.1.json)，含图像 249、升级 54、产物审计 38、打包 8 + 20。复用已验 SHA 的历史附件与 16 组 PNG。跨端 64 项结束后系统 Chrome 的孤立 crashpad 占用输出管道，核对 lsof 后只结束了这次测试的辅助进程；测试自身正常退出 0。未动用户浏览器。

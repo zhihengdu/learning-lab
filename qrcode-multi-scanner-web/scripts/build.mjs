@@ -58,7 +58,7 @@ async function buildStandard() {
   if (pages) {
     await fs.writeFile(path.join(root, 'site/index.html'), `<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>learning-lab</title><h1>learning-lab</h1><a href="./${project}/">二维码扫描工具</a></html>`)
+<title>learning-lab</title><h1>learning-lab</h1><a href="./${project}/">二维码数据接收端（Web/PWA）</a></html>`)
     return
   }
 

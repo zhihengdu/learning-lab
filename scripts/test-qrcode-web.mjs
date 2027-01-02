@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const reports=path.join(root,'qrcode-web-shared/test-results')
 await fs.mkdir(reports,{recursive:true})
+// Both Vite targets belong to a single tested release build.
+process.env.QR_BUILD_TIME ||= new Date().toISOString()
 const jobs=[
   ['published-fixtures','.', ['node','scripts/prepare-qrcode-compat.mjs']],
   ['generator-unit','qrcode-transfer-web',['npm','test']],

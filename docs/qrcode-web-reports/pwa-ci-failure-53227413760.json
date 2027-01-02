@@ -1,0 +1,48 @@
+{
+  "currentBuild": {
+    "appVersion": "1.2.1",
+    "buildId": "1.2.1-d4831d1e-3bf0ef4dea",
+    "protocolVersions": [
+      "QRT/1",
+      "large-qrcode-transfer/1.0",
+      "plain"
+    ],
+    "commit": "d4831d1e55834ccece7bb90e94082858b202311a",
+    "builtAt": "2027-01-02T01:09:42.139Z"
+  },
+  "nextBuild": {
+    "appVersion": "1.2.1",
+    "buildId": "1.2.1-d4831d1e-27deea4b13",
+    "protocolVersions": [
+      "QRT/1",
+      "large-qrcode-transfer/1.0",
+      "plain"
+    ],
+    "commit": "d4831d1e55834ccece7bb90e94082858b202311a",
+    "builtAt": "2027-01-02T00:00:01.000Z"
+  },
+  "passed": 4,
+  "failed": 1,
+  "records": [
+    {
+      "name": "chromium 1.0.0 real old installed SW and Cache Storage",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 old client held safely, no forced takeover",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 reload still uses cached historical HTML while window open",
+      "ok": true
+    },
+    {
+      "name": "chromium 1.0.0 same origin/scope reopen upgraded",
+      "ok": true
+    },
+    {
+      "ok": false,
+      "error": "AssertionError [ERR_ASSERTION]: chromium 1.0.0 other project caches retained\n    at check (file:///home/runner/work/learning-lab/learning-lab/qrcode-multi-scanner-web/tests/e2e/pwa-upgrade.mjs:38:41)\n    at file:///home/runner/work/learning-lab/learning-lab/qrcode-multi-scanner-web/tests/e2e/pwa-upgrade.mjs:104:9"
+    }
+  ]
+}

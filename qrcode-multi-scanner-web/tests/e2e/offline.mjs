@@ -98,6 +98,11 @@ async function main() {
     record('断网后重新打开页面：由 Service Worker 缓存启动成功', true, `${Date.now() - t0}ms`)
     record('断网加载无 JS 报错', pageErrors.length === 0, pageErrors.join(' | ').slice(0, 200))
 
+    record('断网可打开诊断目录与原始样例', await page.evaluate(async () => {
+      const html = await (await fetch('./diagnostics/')).text()
+      return html.includes('B-multi-compressed-6.png') && (await fetch('./diagnostics/B-multi-compressed.txt')).ok
+    }))
+
     // 断网状态下解码一张真实二维码
     await page.setInputFiles('#image-input', pngPath)
     await page.waitForFunction(() => {

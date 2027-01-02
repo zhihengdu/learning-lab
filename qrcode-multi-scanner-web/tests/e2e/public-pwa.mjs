@@ -15,6 +15,9 @@ try {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
       await context.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.__copied = text } } }) })
       const page = await context.newPage(), errors = []
+      page.on('response', response => {
+        if (response.url().startsWith(url) && response.status() >= 400) errors.push(response.status() + ' ' + response.url())
+      })
       page.on('pageerror', error => errors.push(error.message))
       await page.goto(url)
       await page.waitForFunction(() => window.__qms?.state.updater?.info.offlineReady, undefined, { timeout: 90000 })
@@ -28,6 +31,14 @@ try {
       check(engine + ' public version/JS/Build ID actual match', details.version.buildId === details.runtime.buildId && details.version.appVersion === '1.2.1')
       if (process.env.QR_EXPECT_COMMIT) check(engine + ' public commit matches deployed target', details.version.commit === process.env.QR_EXPECT_COMMIT)
       check(engine + ' public SW/manifest existing installation scope', details.scope === url && details.sw === url + 'sw.js' && details.manifest.start_url === './' && details.manifest.scope === './' && !details.manifest.id)
+      const samples = await context.newPage()
+      const response = await samples.goto(url + 'diagnostics/')
+      check(engine + ' diagnostics images and original text', response.ok() && await samples.evaluate(async () => {
+        const images = [...document.images], texts = [...document.querySelectorAll('a[href$=".txt"]')]
+        return images.length === 8 && images.every(img => img.naturalWidth > 0) && texts.length === 3 &&
+          (await Promise.all(texts.map(async a => (await (await fetch(a.href)).text()).length > 0))).every(Boolean)
+      }))
+      await samples.close()
       await page.click('#btn-settings'); await page.click('#btn-check-update')
       await page.waitForFunction(() => document.querySelector('#update-status').textContent.includes('已联网核实'))
       check(engine + ' real network latest-build result', true)
@@ -54,7 +65,8 @@ try {
       }
       // WebKit offline is validated by stopping the real local origin in
       // pwa-upgrade.mjs, avoiding its automation FileReader/offline-flag defect.
-      check(engine + ' public no script errors', errors.length === 0)
+      assert.deepEqual(errors, [])
+      check(engine + ' public no script or HTTP errors', errors.length === 0)
       await context.close()
     } finally { await browser.close() }
   }
