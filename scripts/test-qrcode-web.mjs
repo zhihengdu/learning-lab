@@ -11,6 +11,7 @@ const jobs=[
   ['published-fixtures','.', ['node','scripts/prepare-qrcode-compat.mjs']],
   ['generator-unit','qrcode-transfer-web',['npm','test']],
   ['receiver-unit','qrcode-multi-scanner-web',['npm','test']],
+  ['release-notes-unit','.', ['python3','scripts/test-qrcode-release-notes.py']],
   ['generator-build','qrcode-transfer-web',['npm','run','build']],
   ['receiver-build','qrcode-multi-scanner-web',['npm','run','build']],
   ['artifact-audit','.', ['node','scripts/check-qrcode-artifacts.mjs']],

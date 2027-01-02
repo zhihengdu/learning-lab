@@ -86,6 +86,15 @@ def render(rel, releases, evidence=None):
             f"本项目最新稳定版本：[v{INDEX['version_of'](CFG, latest['tag_name'], pid)}]({latest['html_url']})。仓库整体的 Latest 不代表所有子项目的最新版本。", '']
     if historic:
         out += ['> 历史版本：保留原始 Tag、发布日期和全部附件。新用户请使用上方本项目最新稳定版本。', '']
+    mixed = CFG.get('release_overrides', {}).get(rel['tag_name'], {}).get('mixed', False)
+    if mixed:
+        entries, warnings = INDEX['collect_entries'](CFG, releases)
+        assert not warnings, warnings
+        out += ['这是历史混合发布，附件属于两个独立项目，不能互相安装：', '']
+        for mixed_pid in CFG['release_overrides'][rel['tag_name']]['projects']:
+            stable = INDEX['sort_entries']([e for e in entries[mixed_pid].values() if not e['prerelease']])[0]
+            out += [f"- {CFG['projects'][mixed_pid]['name']}：最新稳定 [v{stable['version']}]({stable['html_url']})。"]
+        out += ['']
     out += ['## 在线使用 / 安装', '']
     if scanner:
         out += [f'[打开扫码端]({SCANNER}) · [生成二维码]({GENERATOR}) · [兼容性测试与对照原文]({SCANNER}diagnostics/)', '']
@@ -101,7 +110,13 @@ def render(rel, releases, evidence=None):
     out += ['## 下载文件', '', '| 文件 | 平台 / 用途 | 大小 | 下载 |', '|---|---|---:|---|']
     for asset in rel['assets']:
         name = asset['name']
-        purpose = 'SHA256 校验' if 'SHA256' in name.upper() else '单文件 HTML' if name.endswith('.html') else '自主部署静态 PWA 目录（不是手机安装包）' if scanner and name.endswith('.zip') else project['platforms']
+        owner = pid
+        if mixed:
+            owner = next((p for p, spec in CFG['release_overrides'][rel['tag_name']]['projects'].items() if name in spec.get('assets', {})), pid)
+        platform, purpose, _ = INDEX['asset_meta'](CFG, owner, rel['tag_name'], asset, mixed)
+        if scanner and name.endswith('.zip'):
+            platform, purpose = 'Web/PWA', '自主部署静态目录（不是手机安装包）'
+        purpose = platform + ' · ' + purpose
         out.append(f"| `{name}` | {purpose} | {asset['size']:,} B | [下载]({asset['browser_download_url']}) |")
     out += ['', 'GitHub 自动生成的 Source code ZIP 仅为源码归档，不是安装入口。', '', '## 升级方式', '']
     if scanner:
@@ -113,16 +128,22 @@ def render(rel, releases, evidence=None):
         if version == '1.0.0':
             out += ['支持历史普通文本及 JSON/GZIP/Base64/MD5；不支持 QRT/1 自动解码或解压。默认开启智能压缩的生成端必须配合新版接收端。', '']
         else:
-            out += ['实现 QRT/1 n（未压缩）/ d（Raw DEFLATE）、Base64URL、长度与 CRC32 校验，保留历史普通文本和 JSON/GZIP。gZip、zlib 与 Raw DEFLATE 不能混用。', '']
+            out += ['实现 QRT/1 n（未压缩）/ d（Raw DEFLATE）、Base64URL、长度与 CRC32 校验，保留历史普通文本和 JSON/GZIP。gzip、zlib 与 Raw DEFLATE 不能混用。', '']
         out += ['PWA ZIP 供 HTTPS 自主部署，不是手机安装包。HTML 供能够执行本地 HTML 的浏览器使用，不保证 iOS「文件」App 能运行或调用摄像头。', '']
     elif pid == 'qrcode-transfer-web':
-        out += [f'新版 QRT/1 压缩或未压缩二维码推荐使用[当前稳定 Web/PWA 接收端]({SCANNER})；历史 Web 1.0.0 与原生 Android 扫码器不能恢复 QRT/1。旧版兼容模式按扫描顺序接收普通文本分片。', '']
+        scanner_peers = [r for r in releases if not r['draft'] and not r['prerelease'] and project_for(r) == 'qrcode-multi-scanner-web']
+        scanner_peers.sort(key=lambda r: INDEX['parse_version'](INDEX['version_of'](CFG, r['tag_name'], 'qrcode-multi-scanner-web')) or (0, 0, 0), reverse=True)
+        recommended = scanner_peers[0]
+        recommended_version = INDEX['version_of'](CFG, recommended['tag_name'], 'qrcode-multi-scanner-web')
+        out += [f"新版 QRT/1 压缩或未压缩二维码推荐使用[接收端 v{recommended_version}]({recommended['html_url']})（[在线安装]({SCANNER})）；历史 Web 1.0.0 与原生 Android 扫码器不能恢复 QRT/1。旧版兼容模式按扫描顺序接收普通文本分片。", '']
     elif pid == 'qrcode-multi-scanner':
         out += ['这是 Android 原生 APK，支持历史普通文本分片；不是 Web/PWA，不支持 QRT/1 自动解压。Web/PWA 使用独立在线安装入口。', '']
     else:
         out += [f"兼容范围以本版本原始说明和[项目文档]({BASE}/blob/master/{project['doc']})为准。", '']
     out += ['## 已知问题', '']
-    if scanner and version == '1.2.0':
+    if scanner and version == '1.0.0':
+        out += ['此历史版不支持 QRT/1，也没有新版的脱敏诊断和多窗口更新保护。请使用上方本项目最新稳定版本；不要把协议字符串当成恢复成功。', '']
+    elif scanner and version == '1.2.0':
         out += ['曾存在单次扫码多帧任务停止、第一帧未被接收，以及协议分片直接显示的问题；不要将二维码识别成功等同原文已恢复。', '']
     elif scanner and version == '1.2.1':
         out += ['用户报告 Android/iOS 已安装 PWA 仍有自动解压异常，手机上的具体原因尚未确证。独立复现另确认：任务达到上限时单次面板显示协议分片；多个单帧任务时保存/一键复制可能读取旧任务。正常桌面压缩路径通过不代表手机反馈已解决。', '']
